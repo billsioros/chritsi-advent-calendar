@@ -282,148 +282,200 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
    <image id="photo" x="0" y="0" width="100" height="95" preserveAspectRatio="xMidYMid slice" clip-path="url(#hc)"/>
   </svg></div>
   <div class="cap" id="cap"></div><div class="dl p0" style="--c:#ef6f7a"></div><div class="dr p0" style="--c:#ef6f7a"></div><div class="seal"><svg class="potion" viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="pc"><path d="M40 40V22H60V40C86 52 92 76 84 96C76 114 24 114 16 96C8 76 14 52 40 40Z"/></clipPath><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9ac1"/><stop offset="1" stop-color="#e0407a"/></linearGradient></defs><ellipse cx="50" cy="113" rx="34" ry="5" fill="rgba(0,0,0,.25)"/><g clip-path="url(#pc)"><rect class="lq" x="0" y="58" width="100" height="70" fill="url(#pg)"/><circle class="bb" cx="38" cy="98" r="3" fill="#fff" opacity=".7"/><circle class="bb" cx="60" cy="94" r="2.2" fill="#fff" style="animation-delay:.8s"/><circle class="bb" cx="50" cy="102" r="2.6" fill="#fff" style="animation-delay:1.5s"/></g><path d="M40 40V22H60V40C86 52 92 76 84 96C76 114 24 114 16 96C8 76 14 52 40 40Z" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M26 62Q22 76 28 90" stroke="#fff" stroke-width="3" fill="none" opacity=".75" stroke-linecap="round"/><rect x="36" y="6" width="28" height="17" rx="4" fill="#b07a4a" stroke="#6b4428" stroke-width="2"/><rect x="34" y="30" width="32" height="6" rx="3" fill="#ffd98a"/><path d="M50 90C34 79 36 67 44 66C48 65 50 68 50 71C50 68 52 65 56 66C64 67 66 79 50 90Z" fill="#fff"/></svg><small>Uncork me</small></div></div>
-  <!-- Footsteps: two animated SVG paths outside the card, meeting from each flap -->
-  <svg class="fps-svg" viewBox="0 0 420 560" aria-hidden="true" preserveAspectRatio="none"><defs>
-   <style>
-    .fp-trail{fill:none;stroke-linecap:round;stroke-linejoin:round}
-    .fp-dot{animation:fp-appear 4s ease-in-out infinite}
-    @keyframes fp-appear{0%,100%{opacity:0}20%,80%{opacity:.85}}
-   </style>
-  </defs>
-  <!-- Left person path (from left flap edge down toward bottom center) -->
-  <g opacity=".75" filter="url(#fp-blur)">
-   <!-- right foot prints - person 1 walking from left -->
-   <g style="animation:fp-walk1 4s linear infinite"><animateTransform attributeName="transform" type="translate" from="-420 0" to="0 0" dur="4s" repeatCount="indefinite"/>
-    <ellipse cx="30" cy="80" rx="5" ry="8" fill="#7a2540" transform="rotate(-20 30 80)"/>
-    <ellipse cx="22" cy="100" rx="5" ry="8" fill="#7a2540" transform="rotate(10 22 100)"/>
-    <ellipse cx="34" cy="122" rx="5" ry="8" fill="#7a2540" transform="rotate(-15 34 122)"/>
-    <ellipse cx="20" cy="144" rx="5" ry="8" fill="#7a2540" transform="rotate(10 20 144)"/>
-    <ellipse cx="36" cy="168" rx="5" ry="8" fill="#7a2540" transform="rotate(-18 36 168)"/>
-    <ellipse cx="22" cy="192" rx="5" ry="8" fill="#7a2540" transform="rotate(12 22 192)"/>
-    <ellipse cx="80" cy="260" rx="5" ry="8" fill="#7a2540" transform="rotate(-20 80 260)"/>
-    <ellipse cx="68" cy="282" rx="5" ry="8" fill="#7a2540" transform="rotate(10 68 282)"/>
-    <ellipse cx="84" cy="304" rx="5" ry="8" fill="#7a2540" transform="rotate(-15 84 304)"/>
-    <ellipse cx="70" cy="326" rx="5" ry="8" fill="#7a2540" transform="rotate(10 70 326)"/>
-    <ellipse cx="150" cy="400" rx="5" ry="8" fill="#7a2540" transform="rotate(-10 150 400)"/>
-    <ellipse cx="140" cy="422" rx="5" ry="8" fill="#7a2540" transform="rotate(8 140 422)"/>
-    <ellipse cx="158" cy="444" rx="5" ry="8" fill="#7a2540" transform="rotate(-10 158 444)"/>
-    <ellipse cx="144" cy="466" rx="5" ry="8" fill="#7a2540" transform="rotate(8 144 466)"/>
-    <ellipse cx="192" cy="510" rx="5" ry="8" fill="#7a2540" transform="rotate(-5 192 510)"/>
-    <ellipse cx="200" cy="532" rx="5" ry="8" fill="#7a2540" transform="rotate(5 200 532)"/>
-   </g>
-   <!-- Right person path (from right flap edge mirrored) -->
-   <g style="animation:fp-walk2 4s linear infinite"><animateTransform attributeName="transform" type="translate" from="420 0" to="0 0" dur="4s" repeatCount="indefinite"/>
-    <ellipse cx="390" cy="80" rx="5" ry="8" fill="#1f3470" transform="rotate(20 390 80)"/>
-    <ellipse cx="398" cy="100" rx="5" ry="8" fill="#1f3470" transform="rotate(-10 398 100)"/>
-    <ellipse cx="386" cy="122" rx="5" ry="8" fill="#1f3470" transform="rotate(15 386 122)"/>
-    <ellipse cx="400" cy="144" rx="5" ry="8" fill="#1f3470" transform="rotate(-10 400 144)"/>
-    <ellipse cx="384" cy="168" rx="5" ry="8" fill="#1f3470" transform="rotate(18 384 168)"/>
-    <ellipse cx="398" cy="192" rx="5" ry="8" fill="#1f3470" transform="rotate(-12 398 192)"/>
-    <ellipse cx="340" cy="260" rx="5" ry="8" fill="#1f3470" transform="rotate(20 340 260)"/>
-    <ellipse cx="352" cy="282" rx="5" ry="8" fill="#1f3470" transform="rotate(-10 352 282)"/>
-    <ellipse cx="336" cy="304" rx="5" ry="8" fill="#1f3470" transform="rotate(15 336 304)"/>
-    <ellipse cx="350" cy="326" rx="5" ry="8" fill="#1f3470" transform="rotate(-10 350 326)"/>
-    <ellipse cx="270" cy="400" rx="5" ry="8" fill="#1f3470" transform="rotate(10 270 400)"/>
-    <ellipse cx="280" cy="422" rx="5" ry="8" fill="#1f3470" transform="rotate(-8 280 422)"/>
-    <ellipse cx="262" cy="444" rx="5" ry="8" fill="#1f3470" transform="rotate(10 262 444)"/>
-    <ellipse cx="276" cy="466" rx="5" ry="8" fill="#1f3470" transform="rotate(-8 276 466)"/>
-    <ellipse cx="228" cy="510" rx="5" ry="8" fill="#1f3470" transform="rotate(5 228 510)"/>
-    <ellipse cx="220" cy="532" rx="5" ry="8" fill="#1f3470" transform="rotate(-5 220 532)"/>
-   </g>
-   <!-- Heart where they meet -->
-   <text x="210" y="556" text-anchor="middle" font-size="18" style="animation:fp-appear 4s ease-in-out infinite;animation-delay:2s">♥</text>
-  </g></svg>
+  <!-- Footsteps on card flaps: animated prints walking from outer edges to center -->
+  <svg class="fps-svg" viewBox="0 0 420 560" aria-hidden="true" preserveAspectRatio="none">
+   <defs>
+    <!-- Foot shape: heel oval + 3 toe circles -->
+    <g id="foot-l">
+     <ellipse cx="0" cy="0" rx="5" ry="8" fill="currentColor"/>
+     <circle cx="-4" cy="-10" r="2.8" fill="currentColor"/>
+     <circle cx="-1" cy="-11.5" r="2.8" fill="currentColor"/>
+     <circle cx="3" cy="-10.5" r="2.8" fill="currentColor"/>
+    </g>
+    <g id="foot-r">
+     <ellipse cx="0" cy="0" rx="5" ry="8" fill="currentColor"/>
+     <circle cx="4" cy="-10" r="2.8" fill="currentColor"/>
+     <circle cx="1" cy="-11.5" r="2.8" fill="currentColor"/>
+     <circle cx="-3" cy="-10.5" r="2.8" fill="currentColor"/>
+    </g>
+    <style>
+     .fp1 { color: #7a2540; opacity: 0; animation: fp-appear 7s ease-in-out infinite; }
+     .fp2 { color: #1f3470; opacity: 0; animation: fp-appear 7s ease-in-out infinite; }
+     @keyframes fp-appear { 0%,100%{opacity:0} 15%,85%{opacity:.82} }
+    </style>
+   </defs>
+   <!-- LEFT FLAP: person 1 walks from top-left corner toward center-bottom -->
+   <!-- right foot, left foot alternating, walking diagonally inward -->
+   <use href="#foot-r" class="fp1" transform="translate(28,55) rotate(30)"  style="animation-delay:0s"/>
+   <use href="#foot-l" class="fp1" transform="translate(18,80) rotate(28)"  style="animation-delay:.18s"/>
+   <use href="#foot-r" class="fp1" transform="translate(34,105) rotate(25)" style="animation-delay:.36s"/>
+   <use href="#foot-l" class="fp1" transform="translate(24,130) rotate(22)" style="animation-delay:.54s"/>
+   <use href="#foot-r" class="fp1" transform="translate(40,158) rotate(18)" style="animation-delay:.72s"/>
+   <use href="#foot-l" class="fp1" transform="translate(30,184) rotate(15)" style="animation-delay:.90s"/>
+   <use href="#foot-r" class="fp1" transform="translate(50,212) rotate(10)" style="animation-delay:1.08s"/>
+   <use href="#foot-l" class="fp1" transform="translate(40,240) rotate(8)"  style="animation-delay:1.26s"/>
+   <use href="#foot-r" class="fp1" transform="translate(62,268) rotate(5)"  style="animation-delay:1.44s"/>
+   <use href="#foot-l" class="fp1" transform="translate(52,296) rotate(3)"  style="animation-delay:1.62s"/>
+   <use href="#foot-r" class="fp1" transform="translate(76,324) rotate(0)"  style="animation-delay:1.80s"/>
+   <use href="#foot-l" class="fp1" transform="translate(66,352) rotate(-2)" style="animation-delay:1.98s"/>
+   <use href="#foot-r" class="fp1" transform="translate(90,380) rotate(-4)" style="animation-delay:2.16s"/>
+   <use href="#foot-l" class="fp1" transform="translate(80,410) rotate(-5)" style="animation-delay:2.34s"/>
+   <use href="#foot-r" class="fp1" transform="translate(100,440) rotate(-6)"style="animation-delay:2.52s"/>
+   <use href="#foot-l" class="fp1" transform="translate(90,470) rotate(-7)" style="animation-delay:2.70s"/>
+   <!-- RIGHT FLAP: person 2 walks from top-right corner toward center-bottom -->
+   <use href="#foot-l" class="fp2" transform="translate(392,55) rotate(-30)"  style="animation-delay:0s"/>
+   <use href="#foot-r" class="fp2" transform="translate(402,80) rotate(-28)"  style="animation-delay:.18s"/>
+   <use href="#foot-l" class="fp2" transform="translate(386,105) rotate(-25)" style="animation-delay:.36s"/>
+   <use href="#foot-r" class="fp2" transform="translate(396,130) rotate(-22)" style="animation-delay:.54s"/>
+   <use href="#foot-l" class="fp2" transform="translate(380,158) rotate(-18)" style="animation-delay:.72s"/>
+   <use href="#foot-r" class="fp2" transform="translate(390,184) rotate(-15)" style="animation-delay:.90s"/>
+   <use href="#foot-l" class="fp2" transform="translate(370,212) rotate(-10)" style="animation-delay:1.08s"/>
+   <use href="#foot-r" class="fp2" transform="translate(380,240) rotate(-8)"  style="animation-delay:1.26s"/>
+   <use href="#foot-l" class="fp2" transform="translate(358,268) rotate(-5)"  style="animation-delay:1.44s"/>
+   <use href="#foot-r" class="fp2" transform="translate(368,296) rotate(-3)"  style="animation-delay:1.62s"/>
+   <use href="#foot-l" class="fp2" transform="translate(344,324) rotate(0)"   style="animation-delay:1.80s"/>
+   <use href="#foot-r" class="fp2" transform="translate(354,352) rotate(2)"   style="animation-delay:1.98s"/>
+   <use href="#foot-l" class="fp2" transform="translate(330,380) rotate(4)"   style="animation-delay:2.16s"/>
+   <use href="#foot-r" class="fp2" transform="translate(340,410) rotate(5)"   style="animation-delay:2.34s"/>
+   <use href="#foot-l" class="fp2" transform="translate(320,440) rotate(6)"   style="animation-delay:2.52s"/>
+   <use href="#foot-r" class="fp2" transform="translate(330,470) rotate(7)"   style="animation-delay:2.70s"/>
+   <!-- Meeting point heart -->
+   <text x="210" y="530" text-anchor="middle" font-size="22" fill="#c4455a"
+    style="opacity:0;animation:fp-appear 7s ease-in-out infinite;animation-delay:3.2s">♥</text>
+  </svg>
   <!-- Map caption shows before opening -->
   <div class="mapcap">I solemnly swear that I am up to no good</div>
   <div id="player"><div class="prow"><a class="sb gd" id="spl" target="_blank" rel="noopener">🎵 Play this song on Spotify</a><button class="sb" id="shut">✕ Close card</button></div><small>A new random Christmas song is picked every time you open the card.</small></div></div>
-  <div class="letter rv"><div class="dragon-wrap"><svg viewBox="0 0 80 80" aria-hidden="true" style="overflow:visible"><g shape-rendering="crispEdges" class="dragon-body">
-<!-- 16×18 pixel dragon, unit=4px, perched facing right -->
-<!-- Row 0  -->
-<rect x="28" y="0" width="4" height="4" fill="#1e3a6e"/>
-<rect x="32" y="0" width="4" height="4" fill="#1e3a6e"/>
-<!-- Row 1 -->
-<rect x="24" y="4" width="4" height="4" fill="#1e3a6e"/>
-<rect x="28" y="4" width="4" height="4" fill="#4a7bbf"/>
-<rect x="32" y="4" width="4" height="4" fill="#4a7bbf"/>
-<rect x="36" y="4" width="4" height="4" fill="#1e3a6e"/>
-<!-- Row 2 horns+head top -->
+  <div class="letter rv"><div class="dragon-wrap"><svg viewBox="0 0 108 92" aria-hidden="true" style="overflow:visible"><g shape-rendering="crispEdges" class="dragon-body">
+<!-- 27col×23row pixel dragon, unit=4, side-view perched right, wings up, fire breath -->
+<!-- B=dark navy outline  D=mid-blue body  L=light blue belly  S=sky highlight  Y=yellow eye  F=orange fire  G=gold fire  W=white fire tip  P=purple wing  .=transparent -->
+<!-- Row 0: wing tip -->
+<rect x="0" y="0" width="4" height="4" fill="#1e3a6e"/>
+<rect x="4" y="0" width="4" height="4" fill="#3a6cb0"/>
+<rect x="8" y="0" width="4" height="4" fill="#5a8ed4"/>
+<!-- Row 1: wing -->
+<rect x="0" y="4" width="4" height="4" fill="#1e3a6e"/>
+<rect x="4" y="4" width="4" height="4" fill="#3a6cb0"/>
+<rect x="8" y="4" width="4" height="4" fill="#3a6cb0"/>
+<rect x="12" y="4" width="4" height="4" fill="#5a8ed4"/>
+<rect x="16" y="4" width="4" height="4" fill="#1e3a6e"/>
+<!-- Row 2: wing body -->
+<rect x="0" y="8" width="4" height="4" fill="#1e3a6e"/>
+<rect x="4" y="8" width="4" height="4" fill="#3a6cb0"/>
+<rect x="8" y="8" width="4" height="4" fill="#5a8ed4"/>
+<rect x="12" y="8" width="4" height="4" fill="#5a8ed4"/>
+<rect x="16" y="8" width="4" height="4" fill="#3a6cb0"/>
 <rect x="20" y="8" width="4" height="4" fill="#1e3a6e"/>
-<rect x="24" y="8" width="4" height="4" fill="#4a7bbf"/>
-<rect x="28" y="8" width="4" height="4" fill="#8abbe0"/>
-<rect x="32" y="8" width="4" height="4" fill="#ffd54a"/><!-- eye -->
-<rect x="36" y="8" width="4" height="4" fill="#4a7bbf"/>
-<rect x="40" y="8" width="4" height="4" fill="#1e3a6e"/>
-<!-- Row 3 head -->
-<rect x="20" y="12" width="4" height="4" fill="#1e3a6e"/>
-<rect x="24" y="12" width="4" height="4" fill="#4a7bbf"/>
-<rect x="28" y="12" width="4" height="4" fill="#4a7bbf"/>
-<rect x="32" y="12" width="4" height="4" fill="#4a7bbf"/>
-<rect x="36" y="12" width="4" height="4" fill="#4a7bbf"/>
-<rect x="40" y="12" width="4" height="4" fill="#8abbe0"/><!-- snout -->
-<rect x="44" y="12" width="4" height="4" fill="#1e3a6e"/>
-<!-- Row 4 snout + flame -->
-<rect x="40" y="16" width="4" height="4" fill="#8abbe0"/>
-<rect x="44" y="16" width="4" height="4" fill="#f07820"/><!-- flame -->
-<rect x="48" y="16" width="4" height="4" fill="#ffd54a"/>
-<rect x="52" y="16" width="4" height="4" fill="#f07820"/>
-<!-- Row 5 neck -->
-<rect x="16" y="20" width="4" height="4" fill="#1e3a6e"/>
-<rect x="20" y="20" width="4" height="4" fill="#4a7bbf"/><!-- wing start -->
-<rect x="24" y="20" width="4" height="4" fill="#8abbe0"/>
-<rect x="28" y="20" width="4" height="4" fill="#8abbe0"/><!-- neck -->
-<rect x="32" y="20" width="4" height="4" fill="#4a7bbf"/>
-<!-- Row 6 wing tip -->
-<rect x="8" y="24" width="4" height="4" fill="#1e3a6e"/>
-<rect x="12" y="24" width="4" height="4" fill="#6490cc"/><!-- wing mem -->
-<rect x="16" y="24" width="4" height="4" fill="#6490cc"/>
-<rect x="20" y="24" width="4" height="4" fill="#4a7bbf"/>
-<rect x="24" y="24" width="4" height="4" fill="#8abbe0"/>
-<rect x="28" y="24" width="4" height="4" fill="#8abbe0"/><!-- body -->
-<rect x="32" y="24" width="4" height="4" fill="#4a7bbf"/>
+<!-- Row 3: wing spine -->
+<rect x="4" y="12" width="4" height="4" fill="#1e3a6e"/>
+<rect x="8" y="12" width="4" height="4" fill="#3a6cb0"/>
+<rect x="12" y="12" width="4" height="4" fill="#5a8ed4"/>
+<rect x="16" y="12" width="4" height="4" fill="#5a8ed4"/>
+<rect x="20" y="12" width="4" height="4" fill="#3a6cb0"/>
+<rect x="24" y="12" width="4" height="4" fill="#1e3a6e"/>
+<!-- Row 4: wing lower + neck top -->
+<rect x="4" y="16" width="4" height="4" fill="#1e3a6e"/>
+<rect x="8" y="16" width="4" height="4" fill="#3a6cb0"/>
+<rect x="12" y="16" width="4" height="4" fill="#3a6cb0"/>
+<rect x="16" y="16" width="4" height="4" fill="#3a6cb0"/>
+<rect x="20" y="16" width="4" height="4" fill="#3a6cb0"/>
+<rect x="24" y="16" width="4" height="4" fill="#1e3a6e"/>
+<rect x="28" y="16" width="4" height="4" fill="#1e3a6e"/>
+<!-- Row 5: neck spine + head start -->
+<rect x="8" y="20" width="4" height="4" fill="#1e3a6e"/>
+<rect x="12" y="20" width="4" height="4" fill="#3a6cb0"/>
+<rect x="16" y="20" width="4" height="4" fill="#5a8ed4"/>
+<rect x="20" y="20" width="4" height="4" fill="#3a6cb0"/>
+<rect x="24" y="20" width="4" height="4" fill="#1e3a6e"/>
+<rect x="28" y="20" width="4" height="4" fill="#1e3a6e"/><!-- horn -->
+<rect x="32" y="20" width="4" height="4" fill="#1e3a6e"/><!-- horn -->
+<!-- Row 6: head -->
+<rect x="12" y="24" width="4" height="4" fill="#1e3a6e"/>
+<rect x="16" y="24" width="4" height="4" fill="#3a6cb0"/>
+<rect x="20" y="24" width="4" height="4" fill="#5a8ed4"/>
+<rect x="24" y="24" width="4" height="4" fill="#f5c518"/><!-- eye -->
+<rect x="28" y="24" width="4" height="4" fill="#3a6cb0"/>
+<rect x="32" y="24" width="4" height="4" fill="#3a6cb0"/>
 <rect x="36" y="24" width="4" height="4" fill="#1e3a6e"/>
-<!-- Row 7 body + wing -->
-<rect x="8" y="28" width="4" height="4" fill="#1e3a6e"/>
-<rect x="12" y="28" width="4" height="4" fill="#6490cc"/>
-<rect x="16" y="28" width="4" height="4" fill="#6490cc"/>
-<rect x="20" y="28" width="4" height="4" fill="#4a7bbf"/>
-<rect x="24" y="28" width="4" height="4" fill="#f8f0d8"/><!-- belly -->
-<rect x="28" y="28" width="4" height="4" fill="#f8f0d8"/>
-<rect x="32" y="28" width="4" height="4" fill="#8abbe0"/>
-<rect x="36" y="28" width="4" height="4" fill="#4a7bbf"/>
-<rect x="40" y="28" width="4" height="4" fill="#1e3a6e"/>
-<!-- Row 8 spine ridge -->
-<rect x="12" y="32" width="4" height="4" fill="#1e3a6e"/>
-<rect x="16" y="32" width="4" height="4" fill="#4a7bbf"/>
-<rect x="20" y="32" width="4" height="4" fill="#f8f0d8"/>
-<rect x="24" y="32" width="4" height="4" fill="#f8f0d8"/>
-<rect x="28" y="32" width="4" height="4" fill="#f8f0d8"/>
-<rect x="32" y="32" width="4" height="4" fill="#4a7bbf"/>
-<rect x="36" y="32" width="4" height="4" fill="#1e3a6e"/>
-<rect x="40" y="32" width="4" height="4" fill="#1e3a6e"/><!-- back spike -->
-<!-- Row 9 tail start + legs -->
-<rect x="4"  y="36" width="4" height="4" fill="#1e3a6e"/>
-<rect x="8"  y="36" width="4" height="4" fill="#4a7bbf"/>
-<rect x="12" y="36" width="4" height="4" fill="#4a7bbf"/>
-<rect x="16" y="36" width="4" height="4" fill="#f8f0d8"/>
-<rect x="20" y="36" width="4" height="4" fill="#f8f0d8"/>
-<rect x="24" y="36" width="4" height="4" fill="#f8f0d8"/>
-<rect x="28" y="36" width="4" height="4" fill="#4a7bbf"/>
+<!-- Row 7: head lower + snout -->
+<rect x="12" y="28" width="4" height="4" fill="#1e3a6e"/>
+<rect x="16" y="28" width="4" height="4" fill="#3a6cb0"/>
+<rect x="20" y="28" width="4" height="4" fill="#5a8ed4"/>
+<rect x="24" y="28" width="4" height="4" fill="#5a8ed4"/>
+<rect x="28" y="28" width="4" height="4" fill="#3a6cb0"/>
+<rect x="32" y="28" width="4" height="4" fill="#5a8ed4"/><!-- snout -->
+<rect x="36" y="28" width="4" height="4" fill="#1e3a6e"/>
+<!-- Row 8: snout + jaw + fire -->
+<rect x="16" y="32" width="4" height="4" fill="#1e3a6e"/>
+<rect x="20" y="32" width="4" height="4" fill="#3a6cb0"/>
+<rect x="24" y="32" width="4" height="4" fill="#5a8ed4"/>
+<rect x="28" y="32" width="4" height="4" fill="#5a8ed4"/>
+<rect x="32" y="32" width="4" height="4" fill="#5a8ed4"/>
+<rect x="36" y="32" width="4" height="4" fill="#e07820"/><!-- fire start -->
+<rect x="40" y="32" width="4" height="4" fill="#f5a020"/>
+<rect x="44" y="32" width="4" height="4" fill="#f5c518"/>
+<rect x="48" y="32" width="4" height="4" fill="#fff8c0"/>
+<!-- Row 9: body top + spine spikes -->
+<rect x="8"  y="36" width="4" height="4" fill="#1e3a6e"/><!-- spike -->
+<rect x="16" y="36" width="4" height="4" fill="#1e3a6e"/>
+<rect x="20" y="36" width="4" height="4" fill="#3a6cb0"/>
+<rect x="24" y="36" width="4" height="4" fill="#5a8ed4"/>
+<rect x="28" y="36" width="4" height="4" fill="#c8dff5"/><!-- belly -->
 <rect x="32" y="36" width="4" height="4" fill="#1e3a6e"/>
-<rect x="36" y="36" width="4" height="4" fill="#1e3a6e"/><!-- leg -->
-<!-- Row 10 tail tip + claws -->
-<rect x="0"  y="40" width="4" height="4" fill="#1e3a6e"/>
-<rect x="4"  y="40" width="4" height="4" fill="#4a7bbf"/>
-<rect x="8"  y="40" width="4" height="4" fill="#4a7bbf"/>
-<rect x="12" y="40" width="4" height="4" fill="#8abbe0"/>
-<rect x="16" y="40" width="4" height="4" fill="#f8f0d8"/>
-<rect x="20" y="40" width="4" height="4" fill="#8abbe0"/>
-<rect x="24" y="40" width="4" height="4" fill="#1e3a6e"/>
-<rect x="28" y="40" width="4" height="4" fill="#1e3a6e"/><!-- claw -->
-<rect x="36" y="40" width="4" height="4" fill="#1e3a6e"/><!-- claw -->
-<rect x="40" y="40" width="4" height="4" fill="#1e3a6e"/>
-<!-- tail tip -->
-<rect x="0"  y="44" width="4" height="4" fill="#4a7bbf"/>
-<rect x="4"  y="44" width="4" height="4" fill="#1e3a6e"/>
+<!-- Row 10: body -->
+<rect x="4"  y="40" width="4" height="4" fill="#1e3a6e"/><!-- spike -->
+<rect x="12" y="40" width="4" height="4" fill="#1e3a6e"/>
+<rect x="16" y="40" width="4" height="4" fill="#3a6cb0"/>
+<rect x="20" y="40" width="4" height="4" fill="#5a8ed4"/>
+<rect x="24" y="40" width="4" height="4" fill="#c8dff5"/>
+<rect x="28" y="40" width="4" height="4" fill="#c8dff5"/>
+<rect x="32" y="40" width="4" height="4" fill="#3a6cb0"/>
+<rect x="36" y="40" width="4" height="4" fill="#1e3a6e"/>
+<!-- Row 11: body wider -->
+<rect x="8"  y="44" width="4" height="4" fill="#1e3a6e"/>
+<rect x="12" y="44" width="4" height="4" fill="#3a6cb0"/>
+<rect x="16" y="44" width="4" height="4" fill="#5a8ed4"/>
+<rect x="20" y="44" width="4" height="4" fill="#c8dff5"/>
+<rect x="24" y="44" width="4" height="4" fill="#c8dff5"/>
+<rect x="28" y="44" width="4" height="4" fill="#c8dff5"/>
+<rect x="32" y="44" width="4" height="4" fill="#5a8ed4"/>
+<rect x="36" y="44" width="4" height="4" fill="#3a6cb0"/>
+<rect x="40" y="44" width="4" height="4" fill="#1e3a6e"/>
+<!-- Row 12: body + front arm -->
+<rect x="8"  y="48" width="4" height="4" fill="#1e3a6e"/>
+<rect x="12" y="48" width="4" height="4" fill="#3a6cb0"/>
+<rect x="16" y="48" width="4" height="4" fill="#c8dff5"/>
+<rect x="20" y="48" width="4" height="4" fill="#c8dff5"/>
+<rect x="24" y="48" width="4" height="4" fill="#c8dff5"/>
+<rect x="28" y="48" width="4" height="4" fill="#5a8ed4"/>
+<rect x="32" y="48" width="4" height="4" fill="#5a8ed4"/>
+<rect x="36" y="48" width="4" height="4" fill="#3a6cb0"/>
+<rect x="40" y="48" width="4" height="4" fill="#1e3a6e"/>
+<!-- Row 13: tail start + hind legs -->
+<rect x="4"  y="52" width="4" height="4" fill="#1e3a6e"/>
+<rect x="8"  y="52" width="4" height="4" fill="#3a6cb0"/>
+<rect x="12" y="52" width="4" height="4" fill="#c8dff5"/>
+<rect x="16" y="52" width="4" height="4" fill="#c8dff5"/>
+<rect x="20" y="52" width="4" height="4" fill="#5a8ed4"/>
+<rect x="24" y="52" width="4" height="4" fill="#3a6cb0"/>
+<rect x="28" y="52" width="4" height="4" fill="#1e3a6e"/>
+<rect x="32" y="52" width="4" height="4" fill="#1e3a6e"/><!-- hind leg -->
+<rect x="40" y="52" width="4" height="4" fill="#1e3a6e"/><!-- front arm -->
+<!-- Row 14: tail -->
+<rect x="0"  y="56" width="4" height="4" fill="#1e3a6e"/>
+<rect x="4"  y="56" width="4" height="4" fill="#3a6cb0"/>
+<rect x="8"  y="56" width="4" height="4" fill="#5a8ed4"/>
+<rect x="12" y="56" width="4" height="4" fill="#3a6cb0"/>
+<rect x="16" y="56" width="4" height="4" fill="#1e3a6e"/>
+<rect x="28" y="56" width="4" height="4" fill="#1e3a6e"/><!-- hind claw -->
+<rect x="32" y="56" width="4" height="4" fill="#1e3a6e"/>
+<rect x="36" y="56" width="4" height="4" fill="#1e3a6e"/>
+<rect x="40" y="56" width="4" height="4" fill="#1e3a6e"/><!-- front claw -->
+<rect x="44" y="56" width="4" height="4" fill="#1e3a6e"/>
+<rect x="48" y="56" width="4" height="4" fill="#1e3a6e"/>
+<!-- Row 15: tail tip + claw details -->
+<rect x="0"  y="60" width="4" height="4" fill="#3a6cb0"/>
+<rect x="4"  y="60" width="4" height="4" fill="#1e3a6e"/>
 </g></svg></div>
 <h2 id="ltitle"></h2><div id="ltext"></div><svg class="quill" id="quill" viewBox="0 0 140 130" aria-hidden="true"><path d="M8 100Q8 80 28 76H46Q62 78 60 102Q58 118 38 118H28Q8 118 8 100Z" fill="#34357a" stroke="#7d83d9" stroke-width="3"/><rect x="22" y="68" width="26" height="10" rx="3" fill="#2a2a30"/><g class="qf"><path d="M46 100L126 6" stroke="#2a2a33" stroke-width="2.5" stroke-linecap="round"/><path d="M126 6C112 14 100 30 92 44C80 62 66 78 54 90L50 82C62 56 84 26 126 6Z" fill="#17171f"/><path d="M104 28l-9 4M96 42l-11 4M86 56l-11 4" stroke="#d9b86a" stroke-width="2" stroke-linecap="round"/><circle cx="108" cy="22" r="1.4" fill="#fff"/><circle cx="100" cy="36" r="1.4" fill="#fff"/><circle cx="90" cy="50" r="1.4" fill="#fff"/></g></svg></div>
  </div>
@@ -663,27 +715,36 @@ function castle(ox,oy){let g=`<path d='M${ox-40} ${oy+90}L${ox-6} ${oy+4}H${ox+3
 
  // ── pixel-art owl on rooftop ──
  const PX_OWL=(function(){
-  const u=3,ox=793,oy=345;
-  // 13 cols × 14 rows, using colours: W=white, B=black, Y=yellow, G=grey, O=orange, .=transparent
+  // 20col×22row pixel owl, unit=3px, front-facing with large eyes, ear tufts, brown plumage
+  // B=black outline  T=dark brown  R=rust/orange-brown  W=warm white  Y=yellow eye  P=pupil(black)  K=tan/beak  G=grey  O=orange feet  .=transparent
+  const u=3,ox=793,oy=340;
   const rows=[
-   '....BBBBB....',
-   '...BWWWWWB...',
-   '..BWYYBYYWB..',
-   '..BWYYBYYWB..',
-   '..BWWWWWWWB..',
-   '...BWOOWWB...',
-   '..BBWOOOWBB..',
-   '.BWWWWWWWWWB.',
-   '.BWWWWWWWWWB.',
-   '.BWWWGGWWWWB.',
-   '..BBBBGBBBBB.',
-   '....BGGB.....',
-   '...BGBBGB....',
-   '...B...B.....',
+    '........BTTB........',  // 0  ear tufts
+    '.......BTTTTTB......',  // 1
+    '......BTTTTTTTTB....',  // 2  top head
+    '.....BTTRRTTRRTTB...',  // 3  head
+    '....BTTRRRRRRRRTTB..',  // 4
+    '...BTTRRWWRWWRRRTTB.',  // 5  face disc start
+    '..BTTRRWWYYWYYWWRTTB',  // 6  eyes (Y=iris)
+    '..BTTRRWYBBYYBYWRTTB',  // 7  pupils (B in middle of Y)
+    '..BTTRRWWYYWYYWWRTTB',  // 8
+    '..BTTRRRRWWKWWRRRTTB',  // 9  beak (K)
+    '..BTTRRRRRRRRRRRRTTB',  // 10
+    '...BTTRRRRRRRRRRTTB.',  // 11 body
+    '..BTTRRRRRRRRRRRTTB.',  // 12
+    '.BTTRRRRRRRRRRRRRTB.',  // 13
+    '.BTTRRWWWWWWWWRRRTB.',  // 14 belly
+    '.BTTRRWWWWWWWWRRRTB.',  // 15
+    '.BTTRRRRRRRRRRRRTTB.',  // 16
+    '..BTTTRRRRRRRRRTTTB.',  // 17 lower body
+    '...BBBBTTTTTTTBBBB..',  // 18 feet top
+    '..BOGOBBBBBBBOBOGOB.',  // 19 feet (O=orange)
+    '.BOGGGOBBBBBOBGGGOB.',  // 20
+    '...BBBB.....BBBBB...',  // 21 claw tips
   ];
-  const pal={B:'#1a1410',W:'#f0ead8',Y:'#ffd54a',G:'#c8b878',O:'#f07820'};
+  const pal={B:'#1a1208',T:'#5c3a1e',R:'#a06030',W:'#f5e8cc',Y:'#f5c518',K:'#e08020',G:'#c8a060',O:'#d06818'};
   let g=`<g shape-rendering='crispEdges'>`;
-  rows.forEach((r,j)=>{[...r].forEach((c,i)=>{if(pal[c])g+=`<rect x='${ox+i*u}' y='${oy+j*u}' width='${u}' height='${u}' fill='${pal[c]}'/>`;})});
+  rows.forEach((r,j)=>[...r].forEach((c,i)=>{if(pal[c])g+=`<rect x='${ox+i*u}' y='${oy+j*u}' width='${u}' height='${u}' fill='${pal[c]}'/>` }));
   g+=`</g>`;
   return g;
  })();
@@ -705,7 +766,7 @@ ADVENT_DAYS.forEach((d,i)=>{const n=i+1,b=document.createElement("button");b.cla
 const doors=[...grid.children],isOpen=n=>opened.includes(n);
 function paint(){const t=today();doors.forEach(b=>{const n=+b.dataset.n;b.classList.toggle("open",isOpen(n));b.classList.toggle("lock",!preview&&n>t&&!isOpen(n));b.classList.toggle("today",n===t)});
  $("calSub").textContent=preview?"Preview mode: every door is open to peek at.":(t>=1&&t<=24?"Today is door "+t+". Every door up to today is waiting for you.":"Each door opens on its date in December.");
- const f=ADVENT_DAYS.filter((d,i)=>d.gift&&isOpen(i+1)).length;$("found").textContent=f?"Gifts found: "+f:"No gifts found yet"}
+ const f=ADVENT_DAYS.filter((d,i)=>d.gift&&(isOpen(i+1)||doors[i].classList.contains("open"))).length;$("found").textContent=f?"Gifts found: "+f:"No gifts found yet"}
 const budget=()=>ADVENT_DAYS.reduce((s,d,i)=>s+(d.gift&&isOpen(i+1)?d.gift.amount:0),0);
 function setLevel(v){$("liq").setAttribute("y",184-168*Math.min(1,v/GOAL));$("money").textContent="€"+Math.round(v)}
 function animMoney(){const to=budget(),from=shown,t0=performance.now();
@@ -715,7 +776,7 @@ function openDoor(n,b){
  if(b.classList.contains("open")){b.classList.remove("open");if(isOpen(n))setTimeout(()=>b.classList.add("open"),1200);return}
  if(!preview&&n>today()){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");toast("Patience, my love. Door "+n+" opens on December "+n+".");return}
  const r=b.getBoundingClientRect(),g=ADVENT_DAYS[n-1].gift;
- if(preview){b.classList.add("open");if(g)animMoney()}else{opened.push(n);save();paint();if(g)animMoney()}
+ if(preview){b.classList.add("open");paint();if(g)animMoney()}else{opened.push(n);save();paint();if(g)animMoney()}
  burst(r.left+r.width/2,r.top+r.height/2,g?70:34)}
 $("prev").onclick=e=>{preview=!preview;e.currentTarget.setAttribute("aria-pressed",preview);paint();toast(preview?"Preview on: opens aren’t saved":"Preview off")};
 $("reset").onclick=()=>{opened=[];save();shown=0;setLevel(0);$("win").classList.remove("on");$("msg").textContent="Some doors hide a gift. Keep opening to fill the globe.";paint();toast("Calendar reset")};
