@@ -1275,9 +1275,12 @@ const flakeReadyP=new Promise(res=>{
 });
 flakeImg.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(FLAKE_SVG);
 // px/s physics: a fast outward pop that drags out, then drifts down like snow
-function snowBurst(x,y,n){for(let i=0;i<n;i++){const a=R()*6.28,v=R()*300+140,s=R()*18+10;
- parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,d:1/(1.25+R()*.55),size:s,rot:R()*6.28,vr:(R()-.5)*1.6,ph:R()*6.28,sway:R()*12+4,snow:true})}}
-function snowDraw(q){if(!flakeSpr)return;const s=q.size;cx.save();cx.translate(q.x,q.y);cx.rotate(q.rot);cx.globalAlpha=Math.min(1,q.life*2.6);cx.drawImage(flakeSpr,-s/2,-s/2,s,s);cx.restore()}
+// px/s physics: the sparkle-style outward explosion, then a fast settle into falling snow
+function snowBurst(x,y,n){for(let i=0;i<n;i++){const a=R()*6.28,v=R()*700+380,s=R()*18+10,o=R()*10;
+ parts.push({x:x+Math.cos(a)*o,y:y+Math.sin(a)*o,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,d:1/(1.05+R()*.45),size:s,rot:R()*6.28,vr:(R()-.5)*1.6,ph:R()*6.28,sway:R()*10+3,snow:true})}}
+function snowDraw(q){if(!flakeSpr)return;const s=q.size,age=(1-q.life)/q.d,out=Math.min(1,q.life/.5);
+ const a=Math.min(1,age/.1)*out*out*(3-2*out);if(a<=0)return;
+ cx.save();cx.translate(q.x,q.y);cx.rotate(q.rot);cx.globalAlpha=a;cx.drawImage(flakeSpr,-s/2,-s/2,s,s);cx.restore()}
 // sleigh-bell jingle when an advent door opens (served from the repo so it works on Pages too)
 const jingle=new Audio("https://raw.githubusercontent.com/billsioros/chritsi-advent-calendar/master/assets/sounds/christmas-sleigh-bells-jingling.mp3");
 jingle.preload="auto";
@@ -1325,7 +1328,7 @@ function frame(t){const dt=Math.min(.05,pt?(t-pt)/1000:1/60);pt=t;cx.clearRect(0
  flakes.forEach(f=>{f.y+=f.s;f.x+=Math.sin(t/1500+f.p)*.35;if(f.y>H+5){f.y=-5;f.x=R()*W}if(f.x>W+5)f.x=-5;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.28);cx.fill()});
  parts=parts.filter(q=>q.life>0);parts.forEach(q=>{
   if(q.snow){q.life-=q.d*dt;q.ph+=dt*2.6;q.rot+=q.vr*dt;
-   const dr=Math.exp(-2.6*dt);q.vx*=dr;q.vy*=dr;q.vy+=420*dt;
+   const dr=Math.exp(-1.5*dt);q.vx*=dr;q.vy*=dr;q.vy+=520*dt;
    q.x+=(q.vx+Math.sin(q.ph)*q.sway)*dt;q.y+=q.vy*dt;snowDraw(q);cx.globalAlpha=1;return}
   q.life-=q.d;q.x+=q.vx;q.y+=q.vy;q.vy+=q.g;q.vx*=.989;q.vy*=.989;cx.globalAlpha=Math.max(0,q.life);cx.fillStyle=q.c;
   if(q.star){cx.fillRect(q.x-q.r,q.y-.5,q.r*2,1);cx.fillRect(q.x-.5,q.y-q.r,1,q.r*2)}else{cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.28);cx.fill()}});
