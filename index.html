@@ -1163,7 +1163,8 @@ function openDoor(n,b){
  if(!preview&&n>today()){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");toast("Patience, my love. Door "+n+" opens on December "+n+".");return}
  const r=b.getBoundingClientRect(),g=ADVENT_DAYS[n-1].gift;
  if(preview){b.classList.add("open");paint();if(g)animMoney()}else{opened.push(n);save();paint();if(g)animMoney()}
- burst(r.left+r.width/2,r.top+r.height/2,g?70:34)}
+ playJingle();
+ sparkBurst(r.left+r.width/2,r.top+r.height/2,g?240:150)}
 $("prev").onclick=e=>{preview=!preview;e.currentTarget.setAttribute("aria-pressed",preview);paint();toast(preview?"Preview on: opens aren’t saved":"Preview off")};
 $("reset").onclick=()=>{opened=[];save();shown=0;setLevel(0);$("win").classList.remove("on");$("msg").textContent="Some doors hide a gift. Keep opening to fill the globe.";paint();toast("Calendar reset")};
 $("todayBtn").onclick=()=>{const t=today();if(t<1){toast("The first door opens on December 1.");$("calendar").scrollIntoView();return}
@@ -1264,6 +1265,11 @@ size();addEventListener("resize",size);
 const flakes=Array.from({length:innerWidth<640?55:100},()=>({x:R()*2000,y:R()*1200,r:R()*2.4+.8,s:R()*.7+.3,p:R()*6}));
 let parts=[];
 function burst(x,y,n){const c=["#ffd98a","#f4a7b9","#8fd3c0","#fff","#ef6f7a","#6d8fe8"];for(let i=0;i<n;i++){const a=R()*6.28,v=R()*6+2;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,life:1,d:.014+R()*.01,c:c[i%c.length],r:R()*3+1.5,g:.18})}}
+function sparkBurst(x,y,n){const c=["#fbbf24","#ffffff","#f472b6","#34d399","#fde047","#fb7185"];for(let i=0;i<n;i++){const a=R()*6.28,v=R()*7+1.5;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2.5,life:1,d:.006+R()*.006,c:c[i%c.length],r:R()*3+2,t:R()*1.8+1.2,rot:R()*6.28,vr:(R()-.5)*.4,g:.11,spark:true})}}
+// sleigh-bell jingle when an advent door opens (served from the repo so it works on Pages too)
+const jingle=new Audio("https://raw.githubusercontent.com/billsioros/chritsi-advent-calendar/master/assets/sounds/christmas-sleigh-bells-jingling.mp3");
+jingle.preload="auto";
+function playJingle(){try{jingle.currentTime=0;const p=jingle.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 // sleigh + parallax
 const sl=$("sleigh"),mt=$("mt"),vil=$("vil");let sx=-300,sy=0,lastX=-300,mx=0,my=0,tx=0,ty=0;
 const CT=19;
@@ -1305,8 +1311,12 @@ function frame(t){cx.clearRect(0,0,W,H);
  lastX=sx;
  cx.fillStyle="rgba(255,255,255,.85)";
  flakes.forEach(f=>{f.y+=f.s;f.x+=Math.sin(t/1500+f.p)*.35;if(f.y>H+5){f.y=-5;f.x=R()*W}if(f.x>W+5)f.x=-5;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.28);cx.fill()});
- parts=parts.filter(q=>q.life>0);parts.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=q.g;q.life-=q.d;cx.globalAlpha=Math.max(0,q.life);cx.fillStyle=q.c;
-  if(q.star){cx.fillRect(q.x-q.r,q.y-.5,q.r*2,1);cx.fillRect(q.x-.5,q.y-q.r,1,q.r*2)}else{cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.28);cx.fill()}});
+ parts=parts.filter(q=>q.life>0);parts.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=q.g;q.vx*=.989;q.vy*=.989;q.life-=q.d;cx.globalAlpha=Math.max(0,q.life);cx.fillStyle=q.c;
+  if(q.spark){q.rot+=q.vr;const s=Math.round(q.r*2.7),w=Math.round(q.t);cx.save();cx.translate(q.x|0,q.y|0);
+   cx.globalAlpha*=.16;cx.beginPath();cx.arc(0,0,s*1.05,0,6.28);cx.fill();
+   cx.globalAlpha=Math.max(0,q.life);cx.rotate(q.rot);
+   cx.fillRect(-s,-Math.ceil(w/2),s*2,w);cx.fillRect(-Math.ceil(w/2),-s,w,s*2);cx.restore()}
+  else if(q.star){cx.fillRect(q.x-q.r,q.y-.5,q.r*2,1);cx.fillRect(q.x-.5,q.y-q.r,1,q.r*2)}else{cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.28);cx.fill()}});
  cx.globalAlpha=1;requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 </script>
