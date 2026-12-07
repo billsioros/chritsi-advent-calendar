@@ -1164,7 +1164,7 @@ function openDoor(n,b){
  const r=b.getBoundingClientRect(),g=ADVENT_DAYS[n-1].gift;
  if(preview){b.classList.add("open");paint();if(g)animMoney()}else{opened.push(n);save();paint();if(g)animMoney()}
  playJingle();
- const bx=r.left+r.width/2,by=r.top+r.height/2,m=g?130:90;
+ const bx=r.left+r.width/2,by=r.top+r.height/2,m=g?200:145;
  if(flakeReady)snowBurst(bx,by,m);else flakeReadyP.then(()=>snowBurst(bx,by,m))}
 $("prev").onclick=e=>{preview=!preview;e.currentTarget.setAttribute("aria-pressed",preview);paint();toast(preview?"Preview on: opens aren’t saved":"Preview off")};
 $("reset").onclick=()=>{opened=[];save();shown=0;setLevel(0);$("win").classList.remove("on");$("msg").textContent="Some doors hide a gift. Keep opening to fill the globe.";paint();toast("Calendar reset")};
@@ -1270,13 +1270,13 @@ const FLAKE_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><
 const flakeImg=new Image();let flakeReady=false,flakeSpr=null;
 // Rasterise the SVG once: drawing the SVG-backed image per particle is ~15x slower than a small bitmap.
 const flakeReadyP=new Promise(res=>{
- const prep=()=>{const n=128,c=document.createElement("canvas");c.width=c.height=n;const g=c.getContext("2d");g.drawImage(flakeImg,0,0,n,n);g.getImageData(0,0,1,1);flakeSpr=c;flakeReady=true;res()};
+ const prep=()=>{const n=96,c=document.createElement("canvas");c.width=c.height=n;const g=c.getContext("2d");g.drawImage(flakeImg,0,0,n,n);g.getImageData(0,0,1,1);flakeSpr=c;flakeReady=true;res()};
  flakeImg.onload=prep;flakeImg.onerror=res
 });
 flakeImg.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(FLAKE_SVG);
 // px/s physics: a fast outward pop that drags out, then drifts down like snow
-function snowBurst(x,y,n){for(let i=0;i<n;i++){const a=R()*6.28,v=R()*330+150,s=R()*20+11;
- parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,d:1/(1.9+R()*.9),size:s,rot:R()*6.28,vr:(R()-.5)*1.6,ph:R()*6.28,sway:R()*14+5,snow:true})}}
+function snowBurst(x,y,n){for(let i=0;i<n;i++){const a=R()*6.28,v=R()*300+140,s=R()*18+10;
+ parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,d:1/(1.25+R()*.55),size:s,rot:R()*6.28,vr:(R()-.5)*1.6,ph:R()*6.28,sway:R()*12+4,snow:true})}}
 function snowDraw(q){if(!flakeSpr)return;const s=q.size;cx.save();cx.translate(q.x,q.y);cx.rotate(q.rot);cx.globalAlpha=Math.min(1,q.life*2.6);cx.drawImage(flakeSpr,-s/2,-s/2,s,s);cx.restore()}
 // sleigh-bell jingle when an advent door opens (served from the repo so it works on Pages too)
 const jingle=new Audio("https://raw.githubusercontent.com/billsioros/chritsi-advent-calendar/master/assets/sounds/christmas-sleigh-bells-jingling.mp3");
@@ -1325,7 +1325,7 @@ function frame(t){const dt=Math.min(.05,pt?(t-pt)/1000:1/60);pt=t;cx.clearRect(0
  flakes.forEach(f=>{f.y+=f.s;f.x+=Math.sin(t/1500+f.p)*.35;if(f.y>H+5){f.y=-5;f.x=R()*W}if(f.x>W+5)f.x=-5;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.28);cx.fill()});
  parts=parts.filter(q=>q.life>0);parts.forEach(q=>{
   if(q.snow){q.life-=q.d*dt;q.ph+=dt*2.6;q.rot+=q.vr*dt;
-   const dr=Math.exp(-2*dt);q.vx*=dr;q.vy*=dr;q.vy+=170*dt;
+   const dr=Math.exp(-2.6*dt);q.vx*=dr;q.vy*=dr;q.vy+=420*dt;
    q.x+=(q.vx+Math.sin(q.ph)*q.sway)*dt;q.y+=q.vy*dt;snowDraw(q);cx.globalAlpha=1;return}
   q.life-=q.d;q.x+=q.vx;q.y+=q.vy;q.vy+=q.g;q.vx*=.989;q.vy*=.989;cx.globalAlpha=Math.max(0,q.life);cx.fillStyle=q.c;
   if(q.star){cx.fillRect(q.x-q.r,q.y-.5,q.r*2,1);cx.fillRect(q.x-.5,q.y-q.r,1,q.r*2)}else{cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.28);cx.fill()}});
