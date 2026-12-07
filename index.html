@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Our Advent Calendar</title>
+<title>Advent for Christy</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;700&family=Homemade+Apple&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -53,7 +54,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
 .au.a1{left:-10%;background:linear-gradient(90deg,transparent,#8fd3c0,#6d8fe8,transparent)}
 .au.a2{right:-15%;top:14%;background:linear-gradient(90deg,transparent,#f4a7b9,#c9b3e6,transparent);animation-delay:-6s;opacity:.38}
 @keyframes aur{to{transform:translateX(14%) scaleY(1.25)}}
-.moon{position:absolute;top:10%;right:10%;width:48px;height:48px;border-radius:50%;box-shadow:inset -15px 0 0 0 #fff8e6,0 0 40px 6px rgba(255,248,230,.35);transform:rotate(-22deg)}
+.moon{position:absolute;top:9%;right:9%;width:84px;height:84px;border-radius:50%;box-shadow:inset -26px 0 0 0 #fff8e6,0 0 70px 10px rgba(255,248,230,.35);transform:rotate(-22deg)}
 .hero-text{position:relative;z-index:4}
 .hero-text h1{font-size:clamp(2.1rem,6.4vw,4.4rem);font-weight:800;line-height:1.08;text-shadow:0 3px 22px rgba(43,58,119,.45);max-width:13em;margin:0 auto}
 .hero-text p{margin:.8rem auto 0;max-width:30em;opacity:.96;padding-bottom:0}
@@ -843,7 +844,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 
 <script>
 // ===== CONFIGURATION: edit these =====
-const GIRLFRIEND_NAME = "My Love";
+const GIRLFRIEND_NAME = "Christy";
 const MY_NAME = "Your Name";
 // Replace with a data: URI of your photo (remote image links are blocked on published pages)
 const COUPLE_PHOTO_URL = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 95"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a6e6"/><stop offset="1" stop-color="#f4a7b9"/></linearGradient></defs><rect width="100" height="95" fill="url(#g)"/><text x="50" y="48" font-size="9" text-anchor="middle" fill="#fff" font-family="sans-serif">Our photo here</text><text x="50" y="62" font-size="9" text-anchor="middle" fill="#fff" font-family="sans-serif">♥</text></svg>');
@@ -1070,7 +1071,7 @@ function castle(ox,oy){let g=`<path d='M${ox-40} ${oy+90}L${ox-6} ${oy+4}H${ox+3
  h+=`<path d='M0 560V505Q300 470 620 510T1200 495V560Z' fill='#fff'/>`;
 
  // ── pixel-art owl on rooftop ──
- const PX_OWL=`<g transform='translate(777 349.5) scale(1.5)' shape-rendering='crispEdges' aria-hidden='true'>
+ const PX_OWL=`<g transform='translate(786.5 360) scale(1.2)' shape-rendering='crispEdges' aria-hidden='true'>
   <g fill="#f1f5f9">
    <rect x="20" y="16" width="5" height="12" />
    <rect x="19" y="19" width="6" height="10" />
