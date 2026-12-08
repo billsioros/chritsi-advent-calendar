@@ -142,7 +142,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
 .inside{position:absolute;inset:0;border-radius:12px;border:4px solid #6b4428;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.45);background-color:#e9d3a0;background-image:var(--in);background-size:cover;background-position:center;display:block;padding:0;transform:none}
 .inside::before,.inside::after{content:none}
 .inside .map{position:absolute;inset:0;width:100%;height:100%}
-.inside .heart{position:absolute;left:50%;top:47%;width:60%;max-width:none;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 10px rgba(40,20,5,.5));margin:0;animation:none;z-index:1}
+.inside .heart{position:absolute;left:50%;top:47%;width:90%;max-width:none;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 10px rgba(40,20,5,.5));margin:0;animation:none;z-index:1}
 .fl{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.5,0,.2,1);z-index:3}
 .fl.l{left:0;transform-origin:left center}
 .fl.r{right:0;transform-origin:right center}
@@ -1242,7 +1242,7 @@ let casting=false;
 // The Marauder's Map theme: a few seconds of "Christmas at Hogwarts", faded in and out.
 const mapSong=new Audio("assets/sounds/christmas-at-hogwarts.mp3");
 mapSong.preload="auto";
-const SONG_VOL=.55,SONG_FADE_IN=1000,SONG_HOLD=2000,SONG_FADE_OUT=1200;
+const SONG_VOL=.55,SONG_FADE_IN=1000,SONG_HOLD=7500,SONG_FADE_OUT=1500;
 let songFade=0,songGen=0;
 function fadeSong(to,ms,done){
  clearInterval(songFade);
