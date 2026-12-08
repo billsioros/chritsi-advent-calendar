@@ -1,11 +1,13 @@
 name: Check poem links
 
 # Runs once a day at a random moment between 21:00 and 23:59 Europe/Athens.
-# In winter (EET, UTC+2) that window is 19:00-21:59 UTC, so the cron fires at
-# 19:00 UTC and the job sleeps a random 0-174 minutes before starting.
+# The cron fires at 18:00 UTC, which is 21:00 local under summer time and
+# 20:00 local under winter time, so the job itself picks a random minute
+# inside the local window and sleeps until then. That keeps the window at
+# 9-12 pm all year instead of drifting by an hour when the clocks change.
 on:
   schedule:
-    - cron: "0 19 * * *"
+    - cron: "0 18 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,19 +20,34 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
 
       - name: Wait for tonight's random start
+        if: github.event_name == 'schedule'
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "Manual run: starting now."
-            exit 0
-          fi
-          delay=$(( RANDOM % 175 ))
-          echo "Sleeping ${delay} minutes so the check lands at a random time."
-          sleep $(( delay * 60 ))
+          python3 - <<'PY'
+          import random, sys, time
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+
+          tz = ZoneInfo("Europe/Athens")
+          now = datetime.now(tz)
+          open_ = now.replace(hour=21, minute=0, second=0, microsecond=0)
+          close = now.replace(hour=23, minute=59, second=0, microsecond=0)
+
+          if now >= close:
+              print(f"{now:%H:%M} local is past tonight's window; running now.")
+              sys.exit(0)
+
+          earliest = max(now, open_)
+          minutes = int((close - earliest).total_seconds() // 60)
+          target = earliest + timedelta(minutes=random.randrange(0, minutes + 1))
+          wait = (target - now).total_seconds()
+          print(f"Now {now:%H:%M} local; starting at {target:%H:%M} ({wait/60:.0f} min).")
+          time.sleep(wait)
+          PY
 
       - name: Check the poems
         run: python3 scripts/check_poem_links.py
