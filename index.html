@@ -187,6 +187,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
 #player{display:none!important}.rv.in{opacity:1;transform:none}
 #fine{position:relative;z-index:2;text-align:center;padding:56px 20px 90px;background:var(--snow);color:var(--navy);font-size:.82rem;border-radius:50% 50% 0 0/36px 36px 0 0}
 #fine p{max-width:36em;margin:0 auto;line-height:1.6}
+#fine p+p{margin-top:.4em}
 #tools{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:50;display:flex;gap:6px;opacity:.5;transition:opacity .2s}
 #tools:hover,#tools:focus-within{opacity:1}
 #tools button{font:inherit;font-size:.72rem;padding:6px 10px;border-radius:99px;border:1px solid var(--glassb);background:var(--navy);color:var(--ink);cursor:pointer}
@@ -766,7 +767,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
  </div>
 </section>
 
-<footer id="fine"><p id="foot"></p></footer>
+<footer id="fine"><p id="foot"></p><p id="terms"></p></footer>
 <div id="tools"><button id="prev" aria-pressed="false">Preview: unlock all</button><button id="reset">Reset calendar</button></div>
 <div id="toast"></div>
 
@@ -829,7 +830,8 @@ const LETTER = [
  "Here’s to many more winters together, and to the day I get to call you my wife.",
  "Forever yours, {ME}"
 ];
-const FOOTER = "© 2026 {ME} Enterprises. Terms & Conditions: Gifts redeemable for unlimited kisses, back rubs, and zero complaints about cold feet in bed.";
+const FOOTER = "© 2026 Nenedospito.";
+const TERMS = "Terms & Conditions: Gifts redeemable for unlimited kisses, foot rubs, and zero complaints about watching “The Daughters of Areti”.";
 // ===== END CONFIGURATION =====
 
 const $=id=>document.getElementById(id),fill=s=>s.replace(/\{NAME\}/g,GIRLFRIEND_NAME).replace(/\{ME\}/g,MY_NAME);
@@ -862,6 +864,7 @@ $("photo").setAttribute("href",COUPLE_PHOTO_URL);
 $("ltitle").textContent=LETTER_TITLE;
 $("ltext").innerHTML=LETTER.map(t=>"<p>"+fill(t)+"</p>").join("");
 $("foot").textContent=fill(FOOTER);
+$("terms").textContent=fill(TERMS);
 $("heroSub").textContent="For my wife, with all my love. A little something to open every day.";
 document.title="Advent for "+GIRLFRIEND_NAME;
 
