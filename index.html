@@ -42,10 +42,11 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
 
 
 #burger{display:none;background:var(--pink);border:3px solid #fff8ee;border-radius:99px;width:52px;height:42px;color:var(--navy);font-size:1.3rem;font-weight:800;cursor:pointer;box-shadow:0 4px 0 rgba(10,15,50,.45),inset 0 3px 0 rgba(255,255,255,.5);transition:transform .3s cubic-bezier(.3,1.9,.5,1)}#burger:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(10,15,50,.45)}
-@media (max-width:700px){#nav{justify-content:flex-end}#burger{display:block}#menu{position:absolute;left:10px;right:10px;top:100%;margin-top:6px;flex-direction:column;background:var(--page);border:1px solid var(--glassb);border-radius:18px;padding:8px;display:none;box-shadow:0 14px 30px rgba(0,0,0,.35)}#menu.open{display:flex}#menu a{padding:12px 16px}}
+@media (max-width:700px){#nav,#burger,#menu{display:none}html{scroll-padding-top:env(safe-area-inset-top,0px)}#home{min-height:100vh;min-height:100svh}}
 /* hero */
 #home{position:relative;min-height:calc(100vh - 58px);min-height:calc(100svh - 58px);overflow:hidden;background:linear-gradient(var(--sky1) 0%,var(--sky2) 58%,#e8c8e8 100%);display:flex;flex-direction:column;align-items:center;padding:5vh 18px 0;text-align:center}
 #home::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--page));z-index:3;pointer-events:none}
+@media (max-width:700px){#home{min-height:100vh;min-height:100svh}}
 .layer{position:absolute;left:50%;bottom:0;width:110%;min-width:110%;transform:translateX(-50%);will-change:transform}
 #stars{position:absolute;inset:0;width:100%;height:100%}
 .st{animation:tw 3s ease-in-out infinite alternate}
@@ -422,7 +423,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 
 <header id="nav">
  <button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
- <nav id="menu" aria-label="Sections"><i id="pill"></i><a href="#home"><span>🏠</span>Home</a><a href="#calendar"><span>🎁</span>Calendar</a><a href="#story"><span>💌</span>Our story</a></nav>
+ <nav id="menu" aria-label="Sections"><i id="pill"></i><a href="#home"><span>❄️</span>Home</a><a href="#calendar"><span>🎁</span>Calendar</a><a href="#story"><span>💌</span>Our story</a></nav>
 </header>
 
 <section id="home">
@@ -785,26 +786,26 @@ const ANNOUNCEMENTS = [
 const GOAL = 300; // total of all gift amounts below (kept hidden until the globe fills)
 const ADVENT_DAYS = [
  {poem:{title:"She Walks in Beauty",author:"Lord Byron",line:"She walks in beauty, like the night / Of cloudless climes and starry skies.",url:"https://www.poetryfoundation.org/poems/43844/she-walks-in-beauty"}},
- {poem:{title:"How Do I Love Thee?",author:"Elizabeth Barrett Browning",line:"How do I love thee? Let me count the ways. / I love thee to the depth and breadth and height my soul can reach.",url:"https://www.poetryfoundation.org/poems/43742/sonnet-43-how-do-i-love-thee-let-me-count-the-ways"}},
+ {poem:{title:"How Do I Love Thee?",author:"Elizabeth Barrett Browning",line:"How do I love thee? Let me count the ways. / I love thee to the depth and breadth and height my soul can reach.",url:"https://www.poetryfoundation.org/poems/43742/sonnets-from-the-portuguese-43-how-do-i-love-thee-let-me-count-the-ways"}},
  {poem:{title:"Bright Star",author:"John Keats",line:"Bright star, would I were stedfast as thou art— / Not in lone splendour hung aloft the night.",url:"https://www.poetryfoundation.org/poems/44468/bright-star-would-i-were-stedfast-as-thou-art"}},
  {poem:{title:"Coffee date, my treat!",author:"",line:"",url:""},gift:{label:"Coffee & Treats",amount:30}},
- {poem:{title:"i carry your heart",author:"e.e. cummings",line:"i carry your heart with me (i carry it in my heart) / i am never without it.",url:"https://www.poetryfoundation.org/poems/49493/i-carry-your-heart-with-me-i-carry-it-in"}},
+ {poem:{title:"i carry your heart",author:"e.e. cummings",line:"i carry your heart with me (i carry it in my heart) / i am never without it.",url:"https://www.poetryfoundation.org/poetrymagazine/poems/49493/i-carry-your-heart-with-mei-carry-it-in"}},
  {poem:{title:"Annabel Lee",author:"Edgar Allan Poe",line:"And this maiden she lived with no other thought / Than to love and be loved by me.",url:"https://www.poetryfoundation.org/poems/44885/annabel-lee"}},
- {poem:{title:"Wild Nights – Wild Nights!",author:"Emily Dickinson",line:"Wild nights – Wild nights! / Were I with thee / Wild nights should be / Our luxury!",url:"https://www.poetryfoundation.org/poems/52737/wild-nights-wild-nights"}},
- {poem:{title:"somewhere i have never travelled",author:"e.e. cummings",line:"somewhere i have never travelled, gladly beyond / any experience, your eyes have their silence.",url:"https://www.poetryfoundation.org/poems/47511/somewhere-i-have-never-travelleddeeply-into"}},
+ {poem:{title:"Wild Nights – Wild Nights!",author:"Emily Dickinson",line:"Wild nights – Wild nights! / Were I with thee / Wild nights should be / Our luxury!",url:"https://www.poetryfoundation.org/poems/44087/wild-nights-wild-nights-269"}},
+ {poem:{title:"somewhere i have never travelled",author:"e.e. cummings",line:"somewhere i have never travelled, gladly beyond / any experience, your eyes have their silence.",url:"https://www.poetryfoundation.org/poems/153877/somewhere-i-have-never-travelledgladly-beyond"}},
  {poem:{title:"Time to sparkle.",author:"",line:"",url:""},gift:{label:"Nail Salon",amount:50}},
- {poem:{title:"Meeting at Night",author:"Robert Browning",line:"Then a mile of warm sea-scented beach; / Three fields to cross till a farm appears.",url:"https://www.poetryfoundation.org/poems/43771/meeting-at-night"}},
+ {poem:{title:"Meeting at Night",author:"Robert Browning",line:"Then a mile of warm sea-scented beach; / Three fields to cross till a farm appears.",url:"https://www.poetryfoundation.org/poems/43766/meeting-at-night"}},
  {poem:{title:"When You Are Old",author:"W.B. Yeats",line:"How many loved your moments of glad grace, / And loved your beauty with love false or true.",url:"https://www.poetryfoundation.org/poems/43283/when-you-are-old"}},
- {poem:{title:"Drink to Me Only with Thine Eyes",author:"Ben Jonson",line:"Drink to me only with thine eyes, / And I will pledge with mine.",url:"https://www.poetryfoundation.org/poems/46000/song-to-celia-drink-to-me-only-with-thine-eyes"}},
+ {poem:{title:"Drink to Me Only with Thine Eyes",author:"Ben Jonson",line:"Drink to me only with thine eyes, / And I will pledge with mine.",url:"https://www.poetryfoundation.org/poems/44464/song-to-celia-drink-to-me-only-with-thine-eyes"}},
  {poem:{title:"Sonnet 18",author:"William Shakespeare",line:"Shall I compare thee to a summer's day? / Thou art more lovely and more temperate.",url:"https://www.poetryfoundation.org/poems/45087/sonnet-18-shall-i-compare-thee-to-a-summers-day"}},
  {poem:{title:"Pamper day!",author:"",line:"",url:""},gift:{label:"Spa / Salon Treatment",amount:40}},
- {poem:{title:"The Good-Morrow",author:"John Donne",line:"I wonder, by my troth, what thou and I / Did, till we loved? Were we not weaned till then?",url:"https://www.poetryfoundation.org/poems/44093/the-good-morrow"}},
- {poem:{title:"I loved you first",author:"Christina Rossetti",line:"I loved you first: but afterwards your love / Outsoaring mine, sang such a loftier song.",url:"https://www.poetryfoundation.org/poems/45277/i-loved-you-first"}},
- {poem:{title:"Heart's Haven",author:"Dante Gabriel Rossetti",line:"Sometimes she is a child within mine arms, / Cowering beneath dark wings that love must chase.",url:"https://www.poetryfoundation.org/poems/44580/the-house-of-life-22-hearts-haven"}},
- {poem:{title:"Love's Philosophy",author:"Percy Bysshe Shelley",line:"The fountains mingle with the river, / And the rivers with the ocean.",url:"https://www.poetryfoundation.org/poems/45121/loves-philosophy"}},
+ {poem:{title:"The Good-Morrow",author:"John Donne",line:"I wonder, by my troth, what thou and I / Did, till we loved? Were we not weaned till then?",url:"https://www.poetryfoundation.org/poems/44104/the-good-morrow"}},
+ {poem:{title:"I loved you first",author:"Christina Rossetti",line:"I loved you first: but afterwards your love / Outsoaring mine, sang such a loftier song.",url:"https://www.poetryfoundation.org/poems/50507/i-loved-you-first-but-afterwards-your-love"}},
+ {poem:{title:"Heart's Haven",author:"Dante Gabriel Rossetti",line:"Sometimes she is a child within mine arms, / Cowering beneath dark wings that love must chase.",url:"https://www.poetryfoundation.org/poems/45010/the-house-of-life-22-hearts-haven"}},
+ {poem:{title:"Love's Philosophy",author:"Percy Bysshe Shelley",line:"The fountains mingle with the river, / And the rivers with the ocean.",url:"https://www.poetryfoundation.org/poems/50262/loves-philosophy"}},
  {poem:{title:"Fresh look!",author:"",line:"",url:""},gift:{label:"Hair & Blowout",amount:80}},
- {poem:{title:"Sonnet 40",author:"William Shakespeare",line:"Take all my loves, my love, yea, take them all; / What hast thou then more than thou hadst before?",url:"https://www.poetryfoundation.org/poems/45103/sonnet-40-take-all-my-loves-my-love-yea-take-them-all"}},
- {poem:{title:"Sonnet 65",author:"William Shakespeare",line:"Since brass, nor stone, nor earth, nor boundless sea, / But sad mortality o'ersways their power.",url:"https://www.poetryfoundation.org/poems/45106/sonnet-65-since-brass-nor-stone-nor-earth-nor-boundless-sea"}},
+ {poem:{title:"Sonnet 40",author:"William Shakespeare",line:"Take all my loves, my love, yea, take them all; / What hast thou then more than thou hadst before?",url:"https://www.poetryfoundation.org/poems/50426/sonnet-40-take-all-my-loves-my-love-yea-take-them-all"}},
+ {poem:{title:"Sonnet 65",author:"William Shakespeare",line:"Since brass, nor stone, nor earth, nor boundless sea, / But sad mortality o'ersways their power.",url:"https://www.poetryfoundation.org/poems/50646/sonnet-65-since-brass-nor-stone-nor-earth-nor-boundless-sea"}},
  {poem:{title:"Kubla Khan",author:"Samuel Taylor Coleridge",line:"A damsel with a dulcimer / In a vision once I saw: / It was an Abyssinian maid.",url:"https://www.poetryfoundation.org/poems/43991/kubla-khan"}},
  {poem:{title:"La Belle Dame sans Merci",author:"John Keats",line:"I met a lady in the meads, / Full beautiful—a faery's child.",url:"https://www.poetryfoundation.org/poems/44475/la-belle-dame-sans-merci-a-ballad"}},
  {poem:{title:"Treat yourself!",author:"",line:"",url:""},gift:{label:"Clothes & Shopping Spree",amount:100}}
