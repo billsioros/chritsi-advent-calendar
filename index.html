@@ -234,6 +234,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (prefers-reduced-motion:reduce){.oath .l{opacity:1!important;clip-path:none!important;filter:none!important}}.card:not(.open) .coverart {display:none;}
 .card:not(.open) .tip {display:none;}
+/* Arthur Morgan cameo: rides in from the right, fires at the viewer, then speaks */
+#arthur{position:fixed;right:max(2vw,8px);bottom:4vh;width:clamp(170px,24vw,340px);z-index:55;pointer-events:none;opacity:0;transform:translateX(115%) translateY(2%);transition:transform .5s cubic-bezier(.2,.9,.2,1),opacity .25s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+#arthur.in{opacity:1;transform:none}
+#arthur.leave{opacity:0;transform:translateX(115%) translateY(-6%);transition:transform .55s cubic-bezier(.6,0,.8,.4),opacity .4s .05s}
+#arthur svg{display:block;width:100%;height:auto;transform:scaleX(-1)}
+#arthur-zoom{transform-origin:32% 52%;transition:transform .6s cubic-bezier(.3,0,.2,1);will-change:transform}
+#arthur.firing #arthur-zoom{transform:scale(2.35);transition:transform .14s cubic-bezier(.2,.9,.2,1.15)}
+#shot-flash{position:fixed;inset:0;z-index:54;pointer-events:none;opacity:0;background:radial-gradient(circle at 74% 58%,#fff 0%,#ffe9a8 12%,rgba(255,160,60,.55) 30%,rgba(255,120,40,0) 62%)}
+#shot-flash.on{animation:shotflash .34s ease-out}
+@keyframes shotflash{0%{opacity:0}12%{opacity:.95}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -576,12 +586,145 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <div id="tools"><button id="prev" aria-pressed="false">Preview: unlock all</button><button id="reset">Reset calendar</button></div>
 <div id="toast"></div>
 
+<div id="arthur" aria-hidden="true">
+ <div id="arthur-zoom">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+   <rect x="16" y="59" width="28" height="2" fill="#2b2623" opacity="0.35"/>
+   <rect x="19" y="61" width="22" height="1" fill="#2b2623" opacity="0.2"/>
+   <rect x="22" y="45" width="7" height="12" fill="#252429"/>
+   <rect x="23" y="45" width="2" height="12" fill="#34323a"/>
+   <rect x="21" y="57" width="8" height="3" fill="#3a2316"/>
+   <rect x="21" y="56" width="7" height="1" fill="#4f3120"/>
+   <rect x="33" y="45" width="7" height="12" fill="#252429"/>
+   <rect x="34" y="45" width="2" height="12" fill="#34323a"/>
+   <rect x="33" y="57" width="8" height="3" fill="#3a2316"/>
+   <rect x="34" y="56" width="7" height="1" fill="#4f3120"/>
+   <rect x="21" y="43" width="20" height="2" fill="#4d2f1d"/>
+   <rect x="29" y="43" width="4" height="2" fill="#c99b38"/>
+   <rect x="30" y="43" width="2" height="2" fill="#e8be58"/>
+   <rect x="38" y="43" width="4" height="5" fill="#5e3922"/>
+   <rect x="39" y="44" width="2" height="3" fill="#3b2213"/>
+   <rect x="22" y="25" width="18" height="19" fill="#2b2725"/>
+   <rect x="28" y="25" width="7" height="18" fill="#486b99"/>
+   <rect x="29" y="25" width="2" height="18" fill="#5c85ba"/>
+   <rect x="33" y="25" width="2" height="18" fill="#355278"/>
+   <rect x="31" y="28" width="1" height="1" fill="#d9ccb8"/>
+   <rect x="31" y="32" width="1" height="1" fill="#d9ccb8"/>
+   <rect x="31" y="36" width="1" height="1" fill="#d9ccb8"/>
+   <rect x="31" y="40" width="1" height="1" fill="#d9ccb8"/>
+   <rect x="27" y="22" width="9" height="4" fill="#232429"/>
+   <rect x="28" y="23" width="6" height="2" fill="#34363d"/>
+   <rect x="30" y="25" width="3" height="2" fill="#1d1e24"/>
+   <rect x="25" y="23" width="2" height="2" fill="#6e4427"/>
+   <rect x="26" y="25" width="2" height="3" fill="#6e4427"/>
+   <rect x="27" y="28" width="2" height="3" fill="#6e4427"/>
+   <rect x="28" y="31" width="2" height="3" fill="#6e4427"/>
+   <rect x="29" y="34" width="2" height="3" fill="#6e4427"/>
+   <rect x="30" y="37" width="2" height="3" fill="#6e4427"/>
+   <rect x="31" y="40" width="2" height="3" fill="#6e4427"/>
+   <rect x="26" y="25" width="1" height="2" fill="#945e38"/>
+   <rect x="28" y="31" width="1" height="2" fill="#945e38"/>
+   <rect x="30" y="37" width="1" height="2" fill="#945e38"/>
+   <rect x="20" y="24" width="8" height="21" fill="#9e7647"/>
+   <rect x="21" y="25" width="5" height="19" fill="#b58954"/>
+   <rect x="22" y="26" width="2" height="15" fill="#c99b63"/>
+   <rect x="25" y="22" width="3" height="4" fill="#362c27"/>
+   <rect x="26" y="23" width="2" height="2" fill="#4a3d36"/>
+   <rect x="21" y="36" width="5" height="4" fill="#8a653a"/>
+   <rect x="21" y="36" width="5" height="1" fill="#c2945d"/>
+   <rect x="27" y="29" width="1" height="1" fill="#2e2926"/>
+   <rect x="27" y="34" width="1" height="1" fill="#2e2926"/>
+   <rect x="27" y="39" width="1" height="1" fill="#2e2926"/>
+   <rect x="35" y="24" width="7" height="21" fill="#9e7647"/>
+   <rect x="36" y="25" width="5" height="18" fill="#ab804d"/>
+   <rect x="35" y="22" width="3" height="4" fill="#362c27"/>
+   <rect x="42" y="25" width="4" height="12" fill="#9e7647"/>
+   <rect x="43" y="26" width="2" height="10" fill="#b38652"/>
+   <rect x="42" y="36" width="4" height="2" fill="#7d5b34"/>
+   <rect x="42" y="38" width="4" height="4" fill="#c99472"/>
+   <rect x="43" y="39" width="2" height="2" fill="#dba684"/>
+   <g id="arthur-head">
+    <animateTransform attributeName="transform" type="rotate" values="0 31 20; -4 31 20; 0 31 20; 0 31 20" keyTimes="0; 0.14; 0.35; 1" dur="1.6s" repeatCount="indefinite"/>
+    <rect x="29" y="20" width="5" height="3" fill="#ba8565"/>
+    <rect x="26" y="12" width="10" height="9" fill="#d49e7c"/>
+    <rect x="27" y="13" width="8" height="7" fill="#dfa988"/>
+    <rect x="25" y="12" width="2" height="5" fill="#4f3624"/>
+    <rect x="35" y="12" width="2" height="5" fill="#4f3624"/>
+    <rect x="28" y="14" width="2" height="1" fill="#3d291a"/>
+    <rect x="32" y="14" width="2" height="1" fill="#3d291a"/>
+    <rect x="28" y="15" width="2" height="1" fill="#2c3e2b"/>
+    <rect x="32" y="15" width="2" height="1" fill="#2c3e2b"/>
+    <rect x="31" y="15" width="1" height="2" fill="#c28967"/>
+    <rect x="26" y="17" width="10" height="4" fill="#5e432e"/>
+    <rect x="27" y="18" width="8" height="3" fill="#73533a"/>
+    <rect x="29" y="19" width="4" height="2" fill="#876347"/>
+    <rect x="29" y="17" width="5" height="1" fill="#6b4d35"/>
+    <rect x="24" y="4" width="14" height="5" fill="#292625"/>
+    <rect x="25" y="3" width="12" height="2" fill="#383432"/>
+    <rect x="26" y="5" width="10" height="3" fill="#332f2d"/>
+    <rect x="30" y="4" width="2" height="2" fill="#1c1918"/>
+    <rect x="24" y="8" width="14" height="1" fill="#5c3820"/>
+    <rect x="32" y="8" width="2" height="1" fill="#c99b38"/>
+    <rect x="19" y="9" width="24" height="2" fill="#292625"/>
+    <rect x="20" y="9" width="22" height="1" fill="#3d3836"/>
+    <rect x="18" y="10" width="2" height="1" fill="#1f1c1b"/>
+    <rect x="42" y="10" width="2" height="1" fill="#1f1c1b"/>
+   </g>
+   <g id="shooting-arm">
+    <animateTransform attributeName="transform" type="rotate" values="0 18 28; -16 18 28; -4 18 28; 0 18 28; 0 18 28" keyTimes="0; 0.12; 0.25; 0.42; 1" dur="1.6s" repeatCount="indefinite"/>
+    <rect x="15" y="25" width="5" height="7" fill="#9e7647"/>
+    <rect x="16" y="26" width="3" height="5" fill="#ba8d58"/>
+    <rect x="15" y="31" width="9" height="5" fill="#9e7647"/>
+    <rect x="16" y="32" width="7" height="3" fill="#c49760"/>
+    <rect x="16" y="32" width="6" height="1" fill="#d4a872"/>
+    <rect x="23" y="31" width="2" height="5" fill="#7d5b34"/>
+    <rect x="25" y="34" width="3" height="2" fill="#5c361d"/>
+    <rect x="24" y="36" width="3" height="2" fill="#7a4929"/>
+    <rect x="23" y="38" width="2" height="1" fill="#4f2d17"/>
+    <rect x="26" y="31" width="1" height="2" fill="#9ba7b5"/>
+    <rect x="27" y="34" width="2" height="2" fill="#5a6370"/>
+    <rect x="27" y="34" width="1" height="1" fill="#dce5f0"/>
+    <rect x="27" y="31" width="4" height="3" fill="#6b7685"/>
+    <rect x="28" y="32" width="2" height="2" fill="#9ba7b5"/>
+    <rect x="28" y="32" width="2" height="1" fill="#dce5f0"/>
+    <rect x="31" y="31" width="6" height="2" fill="#7d8896"/>
+    <rect x="31" y="31" width="6" height="1" fill="#c6d1de"/>
+    <rect x="37" y="32" width="2" height="2" fill="#6b7685"/>
+    <rect x="37" y="32" width="2" height="1" fill="#dce5f0"/>
+    <rect x="39" y="32" width="1" height="2" fill="#464f5c"/>
+    <rect x="38" y="31" width="1" height="1" fill="#dce5f0"/>
+    <rect x="26" y="33" width="4" height="3" fill="#c99472"/>
+    <rect x="27" y="34" width="2" height="2" fill="#dba684"/>
+    <rect x="28" y="34" width="1" height="1" fill="#b37f5e"/>
+    <g id="muzzle-flash" opacity="0">
+     <animate attributeName="opacity" values="0; 1; 0.85; 0; 0" keyTimes="0; 0.12; 0.18; 0.24; 1" dur="1.6s" repeatCount="indefinite"/>
+     <rect x="40" y="32" width="3" height="2" fill="#fff7cc"/>
+     <rect x="42" y="31" width="3" height="4" fill="#ffd24c"/>
+     <rect x="45" y="32" width="3" height="2" fill="#ff7b29"/>
+     <rect x="42" y="29" width="2" height="2" fill="#ff9e3d"/>
+     <rect x="42" y="35" width="2" height="2" fill="#ff9e3d"/>
+     <rect x="46" y="30" width="1" height="1" fill="#fff7cc"/>
+     <rect x="46" y="35" width="1" height="1" fill="#ff7b29"/>
+    </g>
+    <g id="smoke-puff" opacity="0">
+     <animate attributeName="opacity" values="0; 0; 0.75; 0.45; 0; 0" keyTimes="0; 0.14; 0.24; 0.45; 0.62; 1" dur="1.6s" repeatCount="indefinite"/>
+     <animateTransform attributeName="transform" type="translate" values="0 0; 0 0; 2 -2; 5 -5; 8 -8; 8 -8" keyTimes="0; 0.14; 0.24; 0.45; 0.62; 1" dur="1.6s" repeatCount="indefinite"/>
+     <rect x="43" y="29" width="4" height="3" fill="#d9dee6"/>
+     <rect x="45" y="27" width="4" height="3" fill="#eef2f7"/>
+     <rect x="42" y="31" width="3" height="2" fill="#bcc4d1"/>
+    </g>
+   </g>
+  </svg>
+ </div>
+</div>
+<div id="shot-flash" aria-hidden="true"></div>
+
 <script>
 // ===== CONFIGURATION: edit these =====
 const GIRLFRIEND_NAME = "Christy";
 const MY_NAME = "Vassilis";
-// Replace with a data: URI of your photo (remote image links are blocked on published pages)
-const COUPLE_PHOTO_URL = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 95"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a6e6"/><stop offset="1" stop-color="#f4a7b9"/></linearGradient></defs><rect width="100" height="95" fill="url(#g)"/><text x="50" y="48" font-size="9" text-anchor="middle" fill="#fff" font-family="sans-serif">Our photo here</text><text x="50" y="62" font-size="9" text-anchor="middle" fill="#fff" font-family="sans-serif">♥</text></svg>');
+// Our portrait, centered in the heart frame (local asset so it also works on published pages)
+const COUPLE_PHOTO_URL = "assets/img/portrait.jpeg";
 const ANNOUNCEMENTS = [
  "Exclusive: {NAME} spotted being unbearably lovely again, sources confirm",
  "Weather report: a 100% chance of cuddles tonight, says a source close to Hagrid",
@@ -1096,6 +1239,33 @@ function pick(){if(!SPOTIFY_TRACKS.length){$("spl").href="https://open.spotify.c
  let id;do{id=SPOTIFY_TRACKS[Math.floor(R()*SPOTIFY_TRACKS.length)]}while(id===lastTrack&&SPOTIFY_TRACKS.length>1);lastTrack=id;
  $("spl").href="https://open.spotify.com/track/"+id}
 let casting=false;
+// The Marauder's Map theme: a few seconds of "Christmas at Hogwarts", faded in and out.
+const mapSong=new Audio("assets/sounds/christmas-at-hogwarts.mp3");
+mapSong.preload="auto";
+const SONG_VOL=.55,SONG_FADE_IN=1000,SONG_HOLD=2000,SONG_FADE_OUT=1200;
+let songFade=0,songGen=0;
+function fadeSong(to,ms,done){
+ clearInterval(songFade);
+ const from=mapSong.volume,t0=performance.now();
+ songFade=setInterval(()=>{
+  const k=Math.min(1,(performance.now()-t0)/Math.max(1,ms));
+  mapSong.volume=Math.max(0,Math.min(1,from+(to-from)*k));
+  if(k>=1){clearInterval(songFade);if(done)done()}},40)}
+function playMapSong(){
+ const g=++songGen;clearInterval(songFade);
+ try{mapSong.pause();mapSong.currentTime=0;mapSong.volume=0;
+  const p=mapSong.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}
+ fadeSong(SONG_VOL,SONG_FADE_IN);
+ setTimeout(()=>{
+  if(g!==songGen)return;
+  fadeSong(0,SONG_FADE_OUT,()=>{if(g===songGen){mapSong.pause();mapSong.currentTime=0}});
+  setTimeout(()=>{if(g===songGen){mapSong.pause();mapSong.currentTime=0}},SONG_FADE_OUT+400)
+ },SONG_FADE_IN+SONG_HOLD)}
+function stopMapSong(){
+ const g=++songGen;clearInterval(songFade);
+ if(mapSong.paused)return;
+ fadeSong(0,400,()=>{if(g===songGen){mapSong.pause();mapSong.currentTime=0}});
+ setTimeout(()=>{if(g===songGen){mapSong.pause();mapSong.currentTime=0}},700)}
 function spark(n,burst){const r=card.getBoundingClientRect(),t=$("tip").getBoundingClientRect();
  for(let i=0;i<n;i++){const s=document.createElement("i"),a=Math.random()*6.28,d=burst?10+Math.random()*30:Math.random()*4;
   s.className="spk";s.style.left=(t.left+t.width/2-r.left+Math.cos(a)*d)+"px";s.style.top=(t.top+t.height/2-r.top+Math.sin(a)*d)+"px";
@@ -1104,6 +1274,7 @@ function spark(n,burst){const r=card.getBoundingClientRect(),t=$("tip").getBound
 function openCard(){
  if(casting||card.classList.contains("open"))return;
  casting=true;
+ playMapSong();
  pick();$("player").classList.add("on");
  const quick=matchMedia("(prefers-reduced-motion:reduce)").matches;
  card.style.setProperty("--drop",Math.round(card.offsetHeight*.2)+"px");
@@ -1120,11 +1291,53 @@ function openCard(){
  },quick?200:6100)}
 function closeCard(){
  if(casting)return;
+ stopMapSong();
  card.classList.remove("open","writing");walk(false);
  card.setAttribute("aria-expanded","false");card.setAttribute("aria-label","Open the card");
  $("player").classList.remove("on")}
 const toggle=()=>card.classList.contains("open")?closeCard():openCard();card.addEventListener("click",toggle);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
 $("shut").onclick=closeCard;
+
+// Arthur Morgan cameo: every five minutes he rides in, fires at the viewer, then says his piece.
+const arthur=$("arthur"),shotFlash=$("shot-flash"),arthurSvg=arthur.querySelector("svg");
+const shotSfx=new Audio("assets/sounds/shooting.mp3"),arthurSfx=new Audio("assets/sounds/arthur-morgan.mp3");
+shotSfx.preload=arthurSfx.preload="auto";
+let arthurTimers=[];
+const arthurLater=(ms,fn)=>arthurTimers.push(setTimeout(fn,ms));
+function arthurPlay(a){try{a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function arthurVisit(){
+ if(document.hidden)return;
+ arthurTimers.forEach(clearTimeout);arthurTimers=[];
+ shotSfx.pause();arthurSfx.pause();shotSfx.currentTime=0;arthurSfx.currentTime=0;
+ arthur.classList.remove("in","firing","leave");
+ try{arthurSvg.pauseAnimations();arthurSvg.setCurrentTime(0);arthurSvg.unpauseAnimations()}catch(e){}
+ void arthur.offsetWidth;
+ arthur.classList.add("in");
+ arthurLater(800,()=>{
+  try{arthurSvg.setCurrentTime(0)}catch(e){}
+  arthur.classList.add("firing");
+  shotFlash.classList.remove("on");void shotFlash.offsetWidth;shotFlash.classList.add("on");
+  arthurPlay(shotSfx);
+  arthurLater(2000,()=>{ // play only the first two seconds of the shot
+   try{shotSfx.pause();shotSfx.currentTime=0}catch(e){}
+   arthurPlay(arthurSfx);
+  });
+  arthurLater(650,()=>arthur.classList.remove("firing"));
+ });
+ arthurLater(5800,()=>{arthur.classList.remove("in");arthur.classList.add("leave")});
+ arthurLater(6400,()=>{arthur.classList.remove("leave");try{arthurSvg.pauseAnimations()}catch(e){}});
+}
+setInterval(arthurVisit,5*60*1000);
+// Unlock both clips on the first interaction so the timed cameo can play them.
+let arthurPrimed=false;
+function primeArthurs(){
+ if(arthurPrimed)return;arthurPrimed=true;
+ [shotSfx,arthurSfx].forEach(a=>{try{const v=a.volume;a.volume=0;const p=a.play();
+  const done=()=>{a.pause();a.currentTime=0;a.volume=v};
+  if(p&&p.then)p.then(done).catch(()=>{a.volume=v});else done()}catch(e){a.volume=1}});
+}
+addEventListener("pointerdown",primeArthurs,{once:true});
+addEventListener("keydown",primeArthurs,{once:true});
 
 // canvas: snow, sparkles, confetti
 const cv=$("fx"),cx=cv.getContext("2d");let W,H,pt=0;
