@@ -57,7 +57,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
 .moon{position:absolute;top:9%;right:9%;width:84px;height:84px;border-radius:50%;box-shadow:inset -26px 0 0 0 #fff8e6,0 0 70px 10px rgba(255,248,230,.35);transform:rotate(-22deg)}
 .hero-text{position:relative;z-index:4}
 .hero-text h1{font-size:clamp(2.1rem,6.4vw,4.4rem);font-weight:800;line-height:1.08;text-shadow:0 3px 22px rgba(43,58,119,.45);max-width:13em;margin:0 auto}
-.hero-text p{margin:.8rem auto 0;max-width:30em;opacity:.96;padding-bottom:0}
+.hero-text p{margin:.8rem auto 0;max-width:34em;opacity:.96;padding-bottom:0}
 #cd{display:flex;gap:10px;justify-content:center;margin-top:1.4rem}
 .cd{background:var(--glass);border:1px solid var(--glassb);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;padding:12px 6px;width:clamp(62px,17vw,92px)}
 .cd b{display:block;font-family:"Playfair Display",serif;font-size:clamp(1.5rem,6vw,2.5rem);line-height:1}
@@ -95,6 +95,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
 #found{margin-top:12px;font-size:.9rem;font-weight:700}
 #win{display:none;margin-top:14px;font-family:"Playfair Display",serif;color:var(--navy);background:linear-gradient(90deg,var(--gold),var(--pink),var(--mint));border-radius:14px;padding:12px;font-size:1.1rem}
 #win.on{display:block;animation:pop .6s}
+#cats{display:block;width:min(100%,280px);height:auto;margin:14px auto -14px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.3));user-select:none;-webkit-user-drag:none}
 @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 .cabinet{background:repeating-linear-gradient(90deg,rgba(150,110,60,.08) 0 2px,transparent 2px 8px),var(--wood);border:8px solid var(--wood2);border-radius:22px;padding:18px;box-shadow:0 18px 40px rgba(10,15,50,.45),inset 0 0 0 2px rgba(255,255,255,.4)}
 #grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
@@ -222,8 +223,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 @keyframes jardip{0%{transform:none}28%{transform:scale(1.07,.93) translateY(2px)}58%{transform:scale(.97,1.03) translateY(-1px)}100%{transform:none}}
 .quill{position:absolute;left:0;top:0;width:84px;height:75px;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3));transform-origin:21.7px 49.4px;transition:transform .18s cubic-bezier(.4,.05,.45,1);will-change:transform}
 .quill .qf{transform-origin:44px 100px}
-.quill.writing .qf{animation:qw .5s ease-in-out infinite alternate}
-@keyframes qw{from{transform:rotate(-1.4deg)}to{transform:rotate(1.9deg)}}
+.quill.writing .qf{animation:qw .72s ease-in-out infinite alternate}
+@keyframes qw{from{transform:rotate(-.9deg)}to{transform:rotate(1.2deg)}}
 .wl{animation:wl .55s ease-in-out infinite alternate;transform-origin:-8px -4px}@keyframes wl{from{transform:rotate(16deg)}to{transform:rotate(-22deg)}}
 .door.today{position:relative;z-index:2}
 .door.today::before{content:"";position:absolute;inset:-5px;border:3px solid var(--gold);border-radius:12px;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 18px 4px rgba(255,217,138,.85),0 0 36px 8px rgba(255,217,138,.35);animation:tp 1.4s ease-in-out infinite;pointer-events:none;z-index:1}
@@ -456,6 +457,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
     <div id="msg">Some doors hide a gift. Keep opening to fill the globe.</div>
     <div id="found"></div>
     <div id="win">🎁 All gifts unlocked! 🎁</div>
+    <img id="cats" src="assets/img/nina_and_noel.png" alt="Nina and Noel curled up together under a drift of hearts" loading="lazy">
    </aside>
    <div class="cabinet rv"><div id="grid"></div></div>
   </div>
@@ -769,7 +771,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <script>
 // ===== CONFIGURATION: edit these =====
 const GIRLFRIEND_NAME = "Christy";
-const MY_NAME = "Bill";
+const MY_NAME = "Vassilis";
 // Replace with a data: URI of your photo (remote image links are blocked on published pages)
 const COUPLE_PHOTO_URL = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 95"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a6e6"/><stop offset="1" stop-color="#f4a7b9"/></linearGradient></defs><rect width="100" height="95" fill="url(#g)"/><text x="50" y="48" font-size="9" text-anchor="middle" fill="#fff" font-family="sans-serif">Our photo here</text><text x="50" y="62" font-size="9" text-anchor="middle" fill="#fff" font-family="sans-serif">♥</text></svg>');
 const ANNOUNCEMENTS = [
@@ -858,7 +860,7 @@ $("photo").setAttribute("href",COUPLE_PHOTO_URL);
 $("ltitle").textContent=LETTER_TITLE;
 $("ltext").innerHTML=LETTER.map(t=>"<p>"+fill(t)+"</p>").join("");
 $("foot").textContent=fill(FOOTER);
-$("heroSub").textContent="For "+GIRLFRIEND_NAME+", with all my love. A little something to open every day.";
+$("heroSub").textContent="For my wife, with all my love. A little something to open every day.";
 document.title="Advent for "+GIRLFRIEND_NAME;
 
 // nav
@@ -1176,7 +1178,7 @@ $("todayBtn").onclick=()=>{const t=today();if(t<1){toast("The first door opens o
 $("gl").innerHTML=Array.from({length:22},()=>'<circle class="st" cx="'+(30+R()*140)+'" cy="'+(30+R()*150)+'" r="'+(R()*1.6+.6)+'" fill="#fff" style="animation-delay:'+(-R()*3)+'s"/>').join("");
 paint();shown=budget();setLevel(shown);if(shown>=GOAL){$("win").classList.add("on");$("msg").textContent="€"+GOAL+" in total. Every gift is yours."}
 
-// Footprints along the corridor: Bill and Christy walk side by side.
+// Footprints along the corridor: Vassilis and Christy walk side by side.
 const NS="http://www.w3.org/2000/svg",STEPS=20,DT=.36,TOT=STEPS*5*DT;let walkTimers=[];
 (function(){
  const svg=document.querySelector(".inside .map"),R=Math.random,j=a=>(R()-.5)*2*a,F=n=>n.toFixed(1);
@@ -1184,7 +1186,7 @@ const NS="http://www.w3.org/2000/svg",STEPS=20,DT=.36,TOT=STEPS*5*DT;let walkTim
  const cr=(P,i,t)=>{const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)],t2=t*t,t3=t2*t;
   return [0,1].map(k=>.5*(2*p1[k]+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3))};
  const M1=[30,125,1],M2=[100,38,1],M3=[168,128,1],M4=[100,214,1],w=(x,y)=>[x+j(4),y+j(4),0];
- const bill=[[20,232,1],w(12,192),w(22,156),M1,w(16,88),w(48,52),M2,w(132,34),w(160,70),M3,w(176,170),w(142,206),M4,w(66,232),w(34,226),[40,238,1]];
+ const mine=[[20,232,1],w(12,192),w(22,156),M1,w(16,88),w(48,52),M2,w(132,34),w(160,70),M3,w(176,170),w(142,206),M4,w(66,232),w(34,226),[40,238,1]];
  const her=[[182,234,1],w(130,240),w(60,218),w(18,170),w(22,140),M1,w(22,92),w(40,44),M2,w(150,30),w(176,84),M3,w(180,176),w(156,224),M4,w(126,236),w(160,238),[176,214,1]];
  function build(P){const idx=[];P.forEach((p,i)=>{if(p[2])idx.push(i)});const out=[];
   for(let s=0;s<idx.length-1;s++){const d=[];for(let i=idx[s];i<idx[s+1];i++)for(let k=0;k<14;k++)d.push(cr(P,i,k/14));d.push(P[idx[s+1]]);
@@ -1193,7 +1195,7 @@ const NS="http://www.w3.org/2000/svg",STEPS=20,DT=.36,TOT=STEPS*5*DT;let walkTim
    for(let n=0;n<(last?STEPS+1:STEPS);n++){const t=n/STEPS*L;while(q<c.length-2&&c[q+1]<t)q++;const f=(t-c[q])/((c[q+1]-c[q])||1);
     out.push([d[q][0]+(d[q+1][0]-d[q][0])*f,d[q][1]+(d[q+1][1]-d[q][1])*f])}}
   return out}
- [["me",bill,-1.3],["her",her,1.3]].forEach(([k,P,off])=>{
+ [["me",mine,-1.3],["her",her,1.3]].forEach(([k,P,off])=>{
   const pts=build(P),g=document.createElementNS(NS,"g");
   for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,side=(i%2?1.2:-1.2)+off;
    const u=document.createElementNS(NS,"use");u.setAttribute("href","#fp");u.setAttribute("class","fp");
@@ -1230,10 +1232,10 @@ function walk(on){
   q.style.transitionDuration=dur+"ms";q.style.transitionTimingFunction=ease||"cubic-bezier(.4,.05,.45,1)";
   q.style.transform="translate("+(x-NX).toFixed(1)+"px,"+(y-NY).toFixed(1)+"px) rotate("+(rot||0).toFixed(1)+"deg)"}
  function mouth(){const a=ij.getBoundingClientRect(),b=lr();return[a.left-b.left+a.width*.5,a.top-b.top+a.height*(21/90)]}
- function nib(i){const r=i.getBoundingClientRect(),b=lr();return[r.left-b.left+r.width*.5,r.bottom-b.top-1.5]}
+ function nib(i){const r=i.getBoundingClientRect(),b=lr();return[r.left-b.left+r.width*.5,r.bottom-b.top-5]}
  function park(){const m=mouth();place(m[0],m[1],0,0);q.style.transitionDuration="0ms"}
  park();
- const all=[...el.querySelectorAll("i")];let n=0,started=false,done=false,prev=null,prevCh="";
+ const all=[...el.querySelectorAll("i")];let n=0,started=false,done=false,prev=null,prevCh="",smoothRot=0;
  // the handwriting font changes the letter's height, so re-seat the quill once it lands
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!started)park()});
  const BASE=40,SPACE=54,PAUSE=300;
@@ -1241,15 +1243,19 @@ function walk(on){
   if(n>=all.length){putBack();return}
   const it=all[n++],ch=it.textContent,p=nib(it);
   const newLine=prev&&p[1]-prev[1]>3, gap=prev&&(newLine||prevCh===" "||Math.abs(p[0]-prev[0])>30);
-  let rot=0;if(prev){const dx=p[0]-prev[0],dy=p[1]-prev[1];rot=Math.max(-9,Math.min(9,dx*.8+dy*.7))}
+  // lean follows the stroke but is eased, so consecutive letters don't flick the quill about
+  let rot=smoothRot;if(prev){const dx=p[0]-prev[0],dy=p[1]-prev[1];
+   const want=Math.max(-6,Math.min(6,dx*.35+dy*.3))+(n%2?.7:-.7);
+   rot=smoothRot*.68+want*.32;if(Math.abs(rot)<.3)rot=0}
+  smoothRot=rot;
   const d=/[.,!?;:]/.test(ch)?PAUSE:(/\s/.test(ch)?SPACE:BASE);
   if(gap){
    // pen lifts between words and lines: up, across, then press back down
    place(p[0],p[1]-9,Math.min(110,d*.42),rot*.4,"cubic-bezier(.25,.7,.35,1)");
-   setTimeout(()=>place(p[0],p[1],Math.min(95,d*.34),rot,"cubic-bezier(.55,0,.7,.25)"),Math.min(115,d*.44));
+   setTimeout(()=>place(p[0],p[1],Math.min(95,d*.34),rot*.75,"cubic-bezier(.55,0,.7,.25)"),Math.min(115,d*.44));
   }else{
    // short stroke: the tip rides the letter as its ink appears
-   place(p[0],p[1]+1,Math.min(40,d*.5),rot,"cubic-bezier(.35,.1,.5,.9)");
+   place(p[0],p[1]+1,Math.min(46,d*.56),rot,"cubic-bezier(.35,.1,.5,.9)");
   }
   setTimeout(()=>{it.classList.add("on");prev=p;prevCh=ch;setTimeout(step,d*.8)},gap?Math.min(150,d*.72):d*.62)
  }
