@@ -6,7 +6,7 @@
 <title>Advent for Christy</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;700&family=Homemade+Apple&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;700&family=Homemade+Apple&family=Dancing+Script:wght@400;500;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{--sky1:#5b7fe0;--sky2:#b9a6e6;--ink:#fdf8f3;--navy:#2b3a77;--pink:#f4a7b9;--coral:#ef6f7a;--mint:#8fd3c0;--gold:#ffd98a;--snow:#fdf8f3;--glass:rgba(255,255,255,.14);--glassb:rgba(255,255,255,.34);--page:#2b3a77;--page2:#3a4790;--lt:#2b3a77;--nav:rgba(43,58,119,.78);--wood:#ead7b3;--wood2:#d6b98a;
 box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -95,7 +95,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
 #found{margin-top:12px;font-size:.9rem;font-weight:700}
 #win{display:none;margin-top:14px;font-family:"Playfair Display",serif;color:var(--navy);background:linear-gradient(90deg,var(--gold),var(--pink),var(--mint));border-radius:14px;padding:12px;font-size:1.1rem}
 #win.on{display:block;animation:pop .6s}
-#cats{display:block;width:min(100%,280px);height:auto;margin:14px auto -14px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.3));user-select:none;-webkit-user-drag:none}
+#cats{display:block;width:min(100%,280px);height:auto;margin:14px auto -14px;user-select:none;-webkit-user-drag:none}
 @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 .cabinet{background:repeating-linear-gradient(90deg,rgba(150,110,60,.08) 0 2px,transparent 2px 8px),var(--wood);border:8px solid var(--wood2);border-radius:22px;padding:18px;box-shadow:0 18px 40px rgba(10,15,50,.45),inset 0 0 0 2px rgba(255,255,255,.4)}
 #grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
@@ -206,7 +206,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .flap{animation:flap .45s ease-in-out infinite alternate}@keyframes flap{to{transform:scaleY(.3)}}
 .hop{animation:hop .9s ease-out infinite alternate}@keyframes hop{to{transform:translateY(-9px)}}
 @media (max-width:640px){#sleigh{width:290px}}
-.letter{background:#fffdf7 repeating-linear-gradient(transparent 0 33px,rgba(90,110,170,.16) 33px 34px);color:#1b2f8a;border-left:0;border-radius:4px;padding:30px 28px 56px;position:relative;box-shadow:0 14px 30px rgba(0,0,0,.35),0 0 0 1px rgba(150,120,70,.25)}
+.letter{background:#fffdf7 repeating-linear-gradient(transparent 0 33px,rgba(90,110,170,.16) 33px 34px);background-position:0 19px;color:#1b2f8a;border-left:0;border-radius:4px;padding:30px 28px 56px;position:relative;box-shadow:0 14px 30px rgba(0,0,0,.35),0 0 0 1px rgba(150,120,70,.25)}
 .dragon-wrap{position:absolute;top:-84px;right:-24px;width:200px;pointer-events:none;z-index:10;image-rendering:pixelated;filter:drop-shadow(0 3px 8px rgba(43,58,119,.55))}
 .dragon-wrap svg{display:block;width:100%;height:auto;overflow:visible}
 @media (max-width:900px){.dragon-wrap{top:-72px;right:0;width:170px}}
@@ -214,11 +214,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .dragon-body{animation:drgn-breathe 4s ease-in-out infinite alternate}
 @keyframes drgn-breathe{from{transform:translateY(0)}to{transform:translateY(-2px)}}
 .letter{position:relative}
-.letter h2{font-family:"Homemade Apple",cursive;color:#1b2f8a;font-size:1.45rem;margin:0 0 4px;line-height:34px;font-weight:400}
-.letter p{font-family:"Homemade Apple",cursive;font-style:normal;font-weight:400;font-size:.92rem;line-height:34px;margin:0 0 8px;color:#1b2f8a}
-.letter,.letter h2,.letter p,#ltext,#ltitle{font-family:"Homemade Apple",cursive;font-style:normal;font-weight:400}
+.letter h2{font-family:"Dancing Script",cursive;color:#1b2f8a;font-size:2rem;margin:0 0 34px;line-height:34px;font-weight:600;transform:translateY(-4px)}
+.letter p{font-family:"Dancing Script",cursive;font-style:normal;font-weight:500;font-size:1.22rem;line-height:34px;margin:0;color:#1b2f8a}
+.letter p+p{margin-top:34px}
+.letter,.letter h2,.letter p,#ltext,#ltitle{font-family:"Dancing Script",cursive;font-style:normal;font-weight:500}
 .letter i{font-style:normal;visibility:hidden}.letter i.on{visibility:visible}
-.inkjar{position:absolute;right:-8px;bottom:-10px;width:78px;height:78px;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));transform-origin:50% 62%}
+.inkjar{position:absolute;right:8px;bottom:-10px;width:78px;height:78px;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));transform-origin:50% 62%}
 .inkjar.dip{animation:jardip .8s ease-out}
 @keyframes jardip{0%{transform:none}28%{transform:scale(1.07,.93) translateY(2px)}58%{transform:scale(.97,1.03) translateY(-1px)}100%{transform:none}}
 .quill{position:absolute;left:0;top:0;width:84px;height:75px;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3));transform-origin:21.7px 49.4px;transition:transform .18s cubic-bezier(.4,.05,.45,1);will-change:transform}
@@ -421,7 +422,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 
 <header id="nav">
  <button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
- <nav id="menu" aria-label="Sections"><i id="pill"></i><a href="#home"><span>❄</span>Home</a><a href="#calendar"><span>🎁</span>Calendar</a><a href="#story"><span>♥</span>Our story</a></nav>
+ <nav id="menu" aria-label="Sections"><i id="pill"></i><a href="#home"><span>🏠</span>Home</a><a href="#calendar"><span>🎁</span>Calendar</a><a href="#story"><span>💌</span>Our story</a></nav>
 </header>
 
 <section id="home">
@@ -1058,7 +1059,7 @@ function castle(ox,oy){let g=`<path d='M${ox-40} ${oy+90}L${ox-6} ${oy+4}H${ox+3
  h+=`<path d='M0 560V505Q300 470 620 510T1200 495V560Z' fill='#fff'/>`;
 
  // ── pixel-art owl on rooftop ──
- const PX_OWL=`<g transform='translate(786.5 360) scale(1.2)' shape-rendering='crispEdges' aria-hidden='true'>
+ const PX_OWL=`<g transform='translate(794.5 368.8) scale(.95)' shape-rendering='crispEdges' aria-hidden='true'>
   <g fill="#f1f5f9">
    <rect x="20" y="16" width="5" height="12" />
    <rect x="19" y="19" width="6" height="10" />
@@ -1173,8 +1174,9 @@ function openDoor(n,b){
  if(flakeReady)snowBurst(bx,by,m);else flakeReadyP.then(()=>snowBurst(bx,by,m))}
 $("prev").onclick=e=>{preview=!preview;e.currentTarget.setAttribute("aria-pressed",preview);paint();toast(preview?"Preview on: opens aren’t saved":"Preview off")};
 $("reset").onclick=()=>{opened=[];save();shown=0;setLevel(0);$("win").classList.remove("on");$("msg").textContent="Some doors hide a gift. Keep opening to fill the globe.";paint();toast("Calendar reset")};
-$("todayBtn").onclick=()=>{const t=today();if(t<1){toast("The first door opens on December 1.");$("calendar").scrollIntoView();return}
- const n=Math.min(t,24),b=doors[n-1];b.scrollIntoView({block:"center"});setTimeout(()=>{if(!isOpen(n)&&!b.classList.contains("open"))openDoor(n,b)},700)};
+ $("todayBtn").onclick=()=>{const t=today();if(t<1){toast("The first door opens on December 1.");$("calendar").scrollIntoView();return}
+  // land exactly where the Calendar menu link lands, then open the door
+  const n=Math.min(t,24),b=doors[n-1];$("calendar").scrollIntoView({block:"start"});setTimeout(()=>{if(!isOpen(n)&&!b.classList.contains("open"))openDoor(n,b)},700)};
 $("gl").innerHTML=Array.from({length:22},()=>'<circle class="st" cx="'+(30+R()*140)+'" cy="'+(30+R()*150)+'" r="'+(R()*1.6+.6)+'" fill="#fff" style="animation-delay:'+(-R()*3)+'s"/>').join("");
 paint();shown=budget();setLevel(shown);if(shown>=GOAL){$("win").classList.add("on");$("msg").textContent="€"+GOAL+" in total. Every gift is yours."}
 
@@ -1232,13 +1234,13 @@ function walk(on){
   q.style.transitionDuration=dur+"ms";q.style.transitionTimingFunction=ease||"cubic-bezier(.4,.05,.45,1)";
   q.style.transform="translate("+(x-NX).toFixed(1)+"px,"+(y-NY).toFixed(1)+"px) rotate("+(rot||0).toFixed(1)+"deg)"}
  function mouth(){const a=ij.getBoundingClientRect(),b=lr();return[a.left-b.left+a.width*.5,a.top-b.top+a.height*(21/90)]}
- function nib(i){const r=i.getBoundingClientRect(),b=lr();return[r.left-b.left+r.width*.5,r.bottom-b.top-5]}
+ function nib(i){const r=i.getBoundingClientRect(),b=lr();return[r.left-b.left+r.width*.5,r.bottom-b.top-10]}
  function park(){const m=mouth();place(m[0],m[1],0,0);q.style.transitionDuration="0ms"}
  park();
  const all=[...el.querySelectorAll("i")];let n=0,started=false,done=false,prev=null,prevCh="",smoothRot=0;
  // the handwriting font changes the letter's height, so re-seat the quill once it lands
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!started)park()});
- const BASE=40,SPACE=54,PAUSE=300;
+ const BASE=64,SPACE=84,PAUSE=400;
  function step(){
   if(n>=all.length){putBack();return}
   const it=all[n++],ch=it.textContent,p=nib(it);
