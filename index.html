@@ -1352,7 +1352,7 @@ function arthurVisit(){
    try{arthurSvg.setCurrentTime(0)}catch(e){}
    arthur.classList.add("firing");
    shotFlash.classList.remove("on");void shotFlash.offsetWidth;shotFlash.classList.add("on");
-   arthurPlay(shotSfx);
+   shotSfx.muted=false;arthurPlay(shotSfx);
    shakeScreen();
    arthurLater(g,2000,()=>{ // play only the first two seconds of the shot
     try{shotSfx.pause();shotSfx.currentTime=0}catch(e){}
@@ -1387,18 +1387,15 @@ let arthurPrimed=false;
 function primeArthurs(){
  if(arthurPrimed)return Promise.resolve();
  arthurPrimed=true;
- // Prime within the user gesture without letting either clip actually play:
- // call play() (to register user activation for Safari/Chrome) then immediately
- // pause() so no audio leaks before the real, ordered playback.
- [shotSfx,arthurSfx].forEach(a=>{
-  try{
-   const v=a.volume;a.volume=0;a.muted=true;
-   const p=a.play();
-   a.pause();a.currentTime=0;
-   a.volume=v;a.muted=false;
-   if(p&&p.then)p.then(()=>{}).catch(()=>{})
-  }catch(e){a.volume=1;a.muted=false}
- });
+ // Only the shot needs unlocking: it plays ~3s after the tap, outside the gesture.
+ // Stay muted until play() has actually resolved, so nothing can leak.
+ try{
+  shotSfx.muted=true;
+  const p=shotSfx.play();
+  const done=()=>{shotSfx.pause();shotSfx.currentTime=0;shotSfx.muted=false};
+  if(p&&p.then)p.then(done).catch(()=>{shotSfx.muted=false});
+  else done();
+ }catch(e){shotSfx.muted=false}
  return Promise.resolve();
 }
 // Audio is unlocked lazily when an Arthur cameo is actually triggered, so nothing plays on unrelated interactions.
