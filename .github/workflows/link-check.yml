@@ -1,0 +1,36 @@
+name: Check poem links
+
+# Runs once a day at a random moment between 21:00 and 23:59 Europe/Athens.
+# In winter (EET, UTC+2) that window is 19:00-21:59 UTC, so the cron fires at
+# 19:00 UTC and the job sleeps a random 0-174 minutes before starting.
+on:
+  schedule:
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: poem-links
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wait for tonight's random start
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "Manual run: starting now."
+            exit 0
+          fi
+          delay=$(( RANDOM % 175 ))
+          echo "Sleeping ${delay} minutes so the check lands at a random time."
+          sleep $(( delay * 60 ))
+
+      - name: Check the poems
+        run: python3 scripts/check_poem_links.py
