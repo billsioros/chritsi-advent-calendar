@@ -115,12 +115,13 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
 .p1{background:radial-gradient(rgba(255,255,255,.75) 18%,transparent 20%) 0 0/14px 14px,var(--c)}
 .p2{background:repeating-linear-gradient(0deg,rgba(255,255,255,.6) 0 7px,transparent 7px 14px),var(--c)}
 .p3{background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 5px,transparent 5px 20px),repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 5px,transparent 5px 20px),var(--c)}
-.back{pointer-events:none;position:relative;transform:rotateY(180deg);background:var(--snow);color:var(--lt);padding:8px;flex-direction:column;gap:4px;font-size:clamp(.55rem,1.7vw,.72rem);line-height:1.3;font-weight:500;overflow:hidden;border-radius:8px}
+.back{pointer-events:none;transform:rotateY(180deg);background:var(--snow);color:var(--lt);padding:8px;flex-direction:column;gap:4px;font-size:clamp(.55rem,1.7vw,.72rem);line-height:1.3;font-weight:500;overflow:hidden;border-radius:8px}
 .poem-title{font-family:"Playfair Display",serif;font-size:clamp(.62rem,1.9vw,.82rem);font-weight:800;color:var(--navy);line-height:1.2;display:block;margin-bottom:1px}
 .poem-author{font-size:clamp(.5rem,1.4vw,.65rem);opacity:.7;font-style:italic;display:block;margin-bottom:3px}
 .poem-line{font-family:"IM Fell English",serif;font-style:italic;font-size:clamp(.5rem,1.5vw,.66rem);line-height:1.35;opacity:.88;display:block;margin-bottom:4px}
-.back.has-link{padding-bottom:34px}
-.poem-link{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;text-decoration:none;background:var(--gold);border-radius:99px;width:24px;height:24px;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s;position:absolute;left:50%;bottom:5px;margin-left:-12px;z-index:10;cursor:pointer}
+.back.has-link{justify-content:flex-start}
+.poem-text{display:block;flex:1 1 auto;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 14px),transparent)}
+.poem-link{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;text-decoration:none;background:var(--gold);border-radius:99px;width:24px;height:24px;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s;flex:0 0 auto;align-self:center;margin:2px 0 1px;z-index:10;cursor:pointer}
 .poem-link:hover{transform:scale(1.25) rotate(-5deg)}
 .back.gift{background:linear-gradient(160deg,#fff4d6,#ffd1dc);border-color:var(--gold)}
 .back .amt{font-family:"Playfair Display",serif;font-size:clamp(1.1rem,4vw,1.6rem);font-weight:800;color:var(--coral)}
@@ -216,11 +217,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .letter p{font-family:"Homemade Apple",cursive;font-style:normal;font-weight:400;font-size:.92rem;line-height:34px;margin:0 0 8px;color:#1b2f8a}
 .letter,.letter h2,.letter p,#ltext,#ltitle{font-family:"Homemade Apple",cursive;font-style:normal;font-weight:400}
 .letter i{font-style:normal;visibility:hidden}.letter i.on{visibility:visible}
-.inkjar{position:absolute;right:-8px;bottom:-10px;width:78px;height:78px;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
-.quill{position:absolute;left:0;top:0;width:84px;height:75px;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3));transform-origin:0 0;transition:transform .12s linear;will-change:transform}
+.inkjar{position:absolute;right:-8px;bottom:-10px;width:78px;height:78px;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));transform-origin:50% 62%}
+.inkjar.dip{animation:jardip .8s ease-out}
+@keyframes jardip{0%{transform:none}28%{transform:scale(1.07,.93) translateY(2px)}58%{transform:scale(.97,1.03) translateY(-1px)}100%{transform:none}}
+.quill{position:absolute;left:0;top:0;width:84px;height:75px;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3));transform-origin:21.7px 49.4px;transition:transform .18s cubic-bezier(.4,.05,.45,1);will-change:transform}
 .quill .qf{transform-origin:44px 100px}
-.quill.writing .qf{animation:qw .4s ease-in-out infinite alternate}
-@keyframes qw{from{transform:rotate(-1.7deg)}to{transform:rotate(2.2deg)}}
+.quill.writing .qf{animation:qw .5s ease-in-out infinite alternate}
+@keyframes qw{from{transform:rotate(-1.4deg)}to{transform:rotate(1.9deg)}}
 .wl{animation:wl .55s ease-in-out infinite alternate;transform-origin:-8px -4px}@keyframes wl{from{transform:rotate(16deg)}to{transform:rotate(-22deg)}}
 .door.today{position:relative;z-index:2}
 .door.today::before{content:"";position:absolute;inset:-5px;border:3px solid var(--gold);border-radius:12px;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 18px 4px rgba(255,217,138,.85),0 0 36px 8px rgba(255,217,138,.35);animation:tp 1.4s ease-in-out infinite;pointer-events:none;z-index:1}
@@ -1145,7 +1148,7 @@ ADVENT_DAYS.forEach((d,i)=>{const n=i+1,b=document.createElement("button");b.cla
  const backContent=d.gift
   ?`<span class="amt">€${d.gift.amount}</span><em>${d.gift.label}</em>`
   :(d.poem&&d.poem.title
-   ?`<strong class="poem-title">${d.poem.title}</strong><span class="poem-author">${d.poem.author}</span><span class="poem-line">${d.poem.line}</span>${poemLink}`
+   ?`<span class="poem-text"><strong class="poem-title">${d.poem.title}</strong><span class="poem-author">${d.poem.author}</span><span class="poem-line">${d.poem.line}</span></span>${poemLink}`
    :"");
  b.innerHTML='<div class="inner"><div class="face front p'+(i%4)+'" style="--c:'+pal[(i*3)%pal.length]+'"><b>'+n+'</b></div><div class="face back'+(d.gift?" gift":(poemLink?" has-link":""))+'">'+backContent+'</div></div>';
  b.addEventListener("click",e=>{if(e.target.closest('.poem-link'))return;openDoor(n,b)});grid.appendChild(b)});
@@ -1220,18 +1223,52 @@ function walk(on){
   q.innerHTML=`<defs><linearGradient id='qg' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#6a70e8'/><stop offset='.55' stop-color='#2f33a0'/><stop offset='1' stop-color='#171a55'/></linearGradient></defs><g class='qf'><path d='M44 100L${s0[0].toFixed(1)} ${s0[1].toFixed(1)}' stroke='#0d0e26' stroke-width='7' stroke-linecap='round'/><path d='M44 100L${s0[0].toFixed(1)} ${s0[1].toFixed(1)}' stroke='#f3e3b8' stroke-width='3.6' stroke-linecap='round'/><path d='M44 100l-5 9l9-4z' fill='#ffd98a' stroke='#0d0e26' stroke-width='2' stroke-linejoin='round'/><polygon points='${f(Lp.concat(Rp.reverse()))}' fill='url(#qg)' stroke='#0d0e26' stroke-width='3' stroke-linejoin='round'/><polyline points='${f(sp)}' fill='none' stroke='#f3e3b8' stroke-width='3' stroke-linecap='round'/><polyline points='${f(hl)}' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round' opacity='.45'/>${hl.filter((_,i)=>i%3===1).map(p=>`<circle cx='${p[0].toFixed(1)}' cy='${p[1].toFixed(1)}' r='1.8' fill='#ffd98a'/>`).join('')}</g>`})();
  const K=84/170,NX=44*K,NY=100*K;
  const letter=q.parentElement,lr=()=>letter.getBoundingClientRect();
- function place(px,py,dur){q.style.transitionDuration=dur+"ms";q.style.transform="translate("+(px-NX).toFixed(1)+"px,"+(py-NY).toFixed(1)+"px)"}
- function rest(){const a=ij.getBoundingClientRect(),b=lr();place(a.left-b.left+a.width*.5,a.top-b.top+a.height*(22/90),0)}
- function follow(i){const r=i.getBoundingClientRect(),b=lr();place(r.left-b.left+r.width*.55,r.bottom-b.top-3,110)}
- rest();
- const all=[...el.querySelectorAll("i")];let n=0,started=false,done=false;
+ q.style.transformOrigin=NX.toFixed(1)+"px "+NY.toFixed(1)+"px";
+ // The nib is the SVG point (44,100); keep it at the origin so rotation pivots on the pen tip.
+ let pen=[0,0];
+ function place(x,y,dur,rot,ease){pen=[x,y];
+  q.style.transitionDuration=dur+"ms";q.style.transitionTimingFunction=ease||"cubic-bezier(.4,.05,.45,1)";
+  q.style.transform="translate("+(x-NX).toFixed(1)+"px,"+(y-NY).toFixed(1)+"px) rotate("+(rot||0).toFixed(1)+"deg)"}
+ function mouth(){const a=ij.getBoundingClientRect(),b=lr();return[a.left-b.left+a.width*.5,a.top-b.top+a.height*(21/90)]}
+ function nib(i){const r=i.getBoundingClientRect(),b=lr();return[r.left-b.left+r.width*.5,r.bottom-b.top-1.5]}
+ function park(){const m=mouth();place(m[0],m[1],0,0);q.style.transitionDuration="0ms"}
+ park();
+ const all=[...el.querySelectorAll("i")];let n=0,started=false,done=false,prev=null,prevCh="";
+ // the handwriting font changes the letter's height, so re-seat the quill once it lands
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!started)park()});
+ const BASE=40,SPACE=54,PAUSE=300;
+ function step(){
+  if(n>=all.length){putBack();return}
+  const it=all[n++],ch=it.textContent,p=nib(it);
+  const newLine=prev&&p[1]-prev[1]>3, gap=prev&&(newLine||prevCh===" "||Math.abs(p[0]-prev[0])>30);
+  let rot=0;if(prev){const dx=p[0]-prev[0],dy=p[1]-prev[1];rot=Math.max(-9,Math.min(9,dx*.8+dy*.7))}
+  const d=/[.,!?;:]/.test(ch)?PAUSE:(/\s/.test(ch)?SPACE:BASE);
+  if(gap){
+   // pen lifts between words and lines: up, across, then press back down
+   place(p[0],p[1]-9,Math.min(110,d*.42),rot*.4,"cubic-bezier(.25,.7,.35,1)");
+   setTimeout(()=>place(p[0],p[1],Math.min(95,d*.34),rot,"cubic-bezier(.55,0,.7,.25)"),Math.min(115,d*.44));
+  }else{
+   // short stroke: the tip rides the letter as its ink appears
+   place(p[0],p[1]+1,Math.min(40,d*.5),rot,"cubic-bezier(.35,.1,.5,.9)");
+  }
+  setTimeout(()=>{it.classList.add("on");prev=p;prevCh=ch;setTimeout(step,d*.8)},gap?Math.min(150,d*.72):d*.62)
+ }
+ function putBack(){
+  done=true;q.classList.remove("writing");
+  const m=mouth(),f=pen;
+  place(f[0]+5,f[1]-13,300,-7,"cubic-bezier(.25,.7,.3,1)");                        // lift off the page
+  setTimeout(()=>place(m[0]+9,m[1]-62,640,-20,"cubic-bezier(.4,.03,.25,1)"),230);   // arc over the jar
+  setTimeout(()=>place(m[0],m[1]+6,420,-2,"cubic-bezier(.55,.02,.8,.2)"),800);      // dip into the ink
+  setTimeout(()=>{place(m[0],m[1],300,0,"cubic-bezier(.2,.9,.3,1)");ij.classList.add("dip")},1190);
+  setTimeout(()=>ij.classList.remove("dip"),2050)
+ }
  function start(){if(started)return;started=true;if(matchMedia("(prefers-reduced-motion:reduce)").matches||!all.length){all.forEach(i=>i.classList.add("on"));return}
   q.classList.add("writing");
-  follow(all[0]);
-  setTimeout(function step(){if(n>=all.length){q.classList.remove("writing");done=true;rest();return}
-   const it=all[n++];it.classList.add("on");follow(it);
-   const ch=it.textContent;setTimeout(step,/[.,!?]/.test(ch)?260:(ch===" "?30:22))},560)}
- addEventListener("resize",()=>{if(!started||done)rest()});
+  const p=nib(all[0]);
+  place(p[0],p[1]-11,760,-20,"cubic-bezier(.35,.06,.3,1)");   // lift the quill out of the jar
+  setTimeout(()=>place(p[0],p[1],260,0,"cubic-bezier(.5,0,.6,1)"),740);
+  setTimeout(step,980)}
+ addEventListener("resize",()=>{if(!started||done)park()});
  if("IntersectionObserver" in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){start();o.disconnect()}},{threshold:.4});o.observe(el)}else start()})();
 
 // photo card + music
