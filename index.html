@@ -751,7 +751,7 @@ const ANNOUNCEMENTS = [
 // another day, change its number here; the day it leaves keeps its poem.
 const GIFTS = {
  20: {label:"Camera", amount:90},
- 24: {label:"Coat, Zara Outfit, Dress, Dfyne", amount:130}
+ 24: {label:"Dfyne set", amount:130}
 };
 const GOAL = Object.values(GIFTS).reduce((s,g)=>s+g.amount,0); // kept hidden until the globe fills
 const ADVENT_DAYS = [
@@ -1148,7 +1148,7 @@ function openDoor(n,b){
   b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
   toast("Patience, my love. Door "+n+" opens on December "+n+".");
   const taps=(lockedTaps[n]=(lockedTaps[n]||0)+1);
-  if(taps>10){lockedTaps[n]=0;if(!arthur.classList.contains("in")){primeArthurs().then(()=>{if(!arthur.classList.contains("in"))arthurVisit()})}}
+  if(taps>10){lockedTaps[n]=0;if(!arthur.classList.contains("in")){primeArthurs();arthurVisit()}}
   return
  }
  const r=b.getBoundingClientRect(),g=GIFTS[n];
@@ -1387,9 +1387,19 @@ let arthurPrimed=false;
 function primeArthurs(){
  if(arthurPrimed)return Promise.resolve();
  arthurPrimed=true;
- return Promise.all([shotSfx,arthurSfx].map(a=>new Promise(resolve=>{try{const v=a.volume;a.volume=0;a.muted=true;const p=a.play();
-  const done=()=>{a.pause();a.currentTime=0;a.volume=v;a.muted=false;resolve()};
-  if(p&&p.then)p.then(done).catch(()=>{a.volume=v;a.muted=false;resolve()});else{done()}}catch(e){a.volume=1;a.muted=false;resolve()}})))
+ // Prime within the user gesture without letting either clip actually play:
+ // call play() (to register user activation for Safari/Chrome) then immediately
+ // pause() so no audio leaks before the real, ordered playback.
+ [shotSfx,arthurSfx].forEach(a=>{
+  try{
+   const v=a.volume;a.volume=0;a.muted=true;
+   const p=a.play();
+   a.pause();a.currentTime=0;
+   a.volume=v;a.muted=false;
+   if(p&&p.then)p.then(()=>{}).catch(()=>{})
+  }catch(e){a.volume=1;a.muted=false}
+ });
+ return Promise.resolve();
 }
 // Audio is unlocked lazily when an Arthur cameo is actually triggered, so nothing plays on unrelated interactions.
 
