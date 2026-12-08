@@ -1365,22 +1365,22 @@ function arthurVisit(){
 }
 // Shake the screen briefly on Arthur's shot
 function shakeScreen(){
-  try{
-    document.documentElement.animate([
-      {transform:'translate3d(0,0,0)'},
-      {transform:'translate3d(-20px,10px,0)'},
-      {transform:'translate3d(16px,-9px,0)'},
-      {transform:'translate3d(-12px,7px,0)'},
-      {transform:'translate3d(10px,-5px,0)'},
-      {transform:'translate3d(-7px,4px,0)'},
-      {transform:'translate3d(4px,-2px,0)'},
-      {transform:'translate3d(-2px,1px,0)'},
-      {transform:'translate3d(0,0,0)'}
-    ],{duration:460,easing:'cubic-bezier(.36,.07,.19,.97)',fill:'none'});
-  }catch(e){
-    document.documentElement.classList.remove('shake');void document.documentElement.offsetWidth;document.documentElement.classList.add('shake');
-    setTimeout(()=>document.documentElement.classList.remove('shake'),480);
-  }
+  const keys=[
+    {translate:'0px 0px'},
+    {translate:'-20px 10px'},
+    {translate:'16px -9px'},
+    {translate:'-12px 7px'},
+    {translate:'10px -5px'},
+    {translate:'-7px 4px'},
+    {translate:'4px -2px'},
+    {translate:'-2px 1px'},
+    {translate:'0px 0px'}
+  ];
+  const opts={duration:460,easing:'cubic-bezier(.36,.07,.19,.97)',fill:'none'};
+  Array.from(document.body.children).forEach(el=>{
+    if(el.id==='arthur')return; // keep Arthur visible & stable
+    try{el.animate(keys,opts)}catch(e){}
+  });
 }
 // Unlock both clips on the first interaction so the cameo can play them.
 let arthurPrimed=false;
