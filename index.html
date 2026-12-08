@@ -210,12 +210,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 @media (max-width:640px){#sleigh{width:290px}}
 .letter{background:url("assets/img/letter.png") center/100% 100% no-repeat;color:#111;border-left:0;border-radius:0;box-shadow:none;padding:30px 30px 56px 46px;position:relative;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
 .letter::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 33px,rgba(90,110,170,.16) 33px 34px) 0 19px;-webkit-mask:url("assets/img/letter.png") center/100% 100% no-repeat;mask:url("assets/img/letter.png") center/100% 100% no-repeat}
-.dragon-wrap{position:absolute;top:-58px;right:-24px;width:200px;pointer-events:none;z-index:10;image-rendering:pixelated;filter:drop-shadow(0 3px 8px rgba(43,58,119,.55))}
-.dragon-wrap svg{display:block;width:100%;height:auto;overflow:visible}
-@media (max-width:900px){.dragon-wrap{top:-48px;right:0;width:170px}}
-/* pixel owl blink */
-.dragon-body{animation:drgn-breathe 4s ease-in-out infinite alternate}
-@keyframes drgn-breathe{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+.dragon-wrap{position:absolute;top:-54px;right:-30px;width:230px;pointer-events:none;z-index:10;filter:drop-shadow(0 10px 16px rgba(10,16,50,.45))}
+.dragon-wrap img{display:block;width:100%;height:auto}
+@media (max-width:900px){.dragon-wrap{top:-56px;right:-12px;width:180px}}
 .letter{position:relative}
 .letter h2{font-family:"Dancing Script",cursive;color:#111;font-size:2rem;margin:0 0 34px;line-height:34px;font-weight:600;transform:translateY(-4px)}
 .letter p{font-family:"Dancing Script",cursive;font-style:normal;font-weight:500;font-size:1.22rem;line-height:34px;margin:0;color:#111}
@@ -225,10 +222,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .inkjar{position:absolute;right:32px;bottom:8px;width:78px;height:78px;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));transform-origin:50% 62%}
 .inkjar.dip{animation:jardip .8s ease-out}
 @keyframes jardip{0%{transform:none}28%{transform:scale(1.07,.93) translateY(2px)}58%{transform:scale(.97,1.03) translateY(-1px)}100%{transform:none}}
-.quill{position:absolute;left:0;top:0;width:84px;height:75px;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3));transform-origin:18.9px 54.2px;transition:transform .18s cubic-bezier(.4,.05,.45,1);will-change:transform}
+.quill{position:absolute;left:0;top:0;width:108px;height:96px;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3));transform-origin:24.3px 69.8px;transition:transform .18s cubic-bezier(.4,.05,.45,1);will-change:transform}
 .quill .qf{transform-origin:38px 110px}
-.quill.writing .qf{animation:qw .72s ease-in-out infinite alternate}
-@keyframes qw{from{transform:rotate(-.9deg)}to{transform:rotate(1.2deg)}}
+.quill.writing .qf{animation:qw 1.15s ease-in-out infinite alternate}
+@keyframes qw{from{transform:rotate(-.5deg)}to{transform:rotate(.7deg)}}
 .wl{animation:wl .55s ease-in-out infinite alternate;transform-origin:-8px -4px}@keyframes wl{from{transform:rotate(16deg)}to{transform:rotate(-22deg)}}
 .door.today{position:relative;z-index:2}
 .door.today::before{content:"";position:absolute;inset:-5px;border:3px solid var(--gold);border-radius:12px;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 18px 4px rgba(255,217,138,.85),0 0 36px 8px rgba(255,217,138,.35);animation:tp 1.4s ease-in-out infinite;pointer-events:none;z-index:1}
@@ -511,258 +508,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
     </svg><i class="tip" id="tip"></i><small>Tap the wand</small>
    </div></div>
   <div id="player"><div class="prow"><a class="sb gd" id="spl" target="_blank" rel="noopener">🎵 Play this song on Spotify</a><button class="sb" id="shut">✕ Close card</button></div><small>A new random Christmas song is picked every time you open the card.</small></div></div>
-  <div class="letter rv"><div class="dragon-wrap">
-   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 112">
-    <g fill="#2b0806">
-     <rect x="28" y="18" width="11" height="3"/>
-     <rect x="20" y="21" width="21" height="3"/>
-     <rect x="13" y="24" width="30" height="3"/>
-     <rect x="7" y="27" width="37" height="3"/>
-     <rect x="4" y="30" width="9" height="2"/>
-     <rect x="12" y="30" width="34" height="5"/>
-     <rect x="17" y="35" width="31" height="6"/>
-     <rect x="21" y="41" width="28" height="6"/>
-     <rect x="25" y="47" width="25" height="6"/>
-     <rect x="30" y="53" width="21" height="5"/>
-     <rect x="24" y="53" width="3" height="4"/>
-     <rect x="33" y="58" width="3" height="4"/>
-     <rect x="42" y="58" width="3" height="4"/>
-    </g>
-    <g fill="#7f1d1d">
-     <rect x="19" y="33" width="19" height="10"/>
-     <rect x="26" y="42" width="17" height="9"/>
-    </g>
-    <g fill="#b91c1c">
-     <rect x="13" y="24" width="7" height="1"/>
-     <rect x="7" y="27" width="6" height="1"/>
-     <rect x="23" y="31" width="2" height="22"/>
-     <rect x="32" y="36" width="2" height="22"/>
-     <rect x="41" y="41" width="2" height="18"/>
-    </g>
-    <rect x="28" y="16" width="2" height="2" fill="#f1f5f9"/>
-    <rect x="2" y="30" width="2" height="1" fill="#f1f5f9"/>
-    <g fill="#5c110d">
-     <rect x="70" y="62" width="11" height="10"/>
-     <rect x="79" y="63" width="11" height="9"/>
-     <rect x="88" y="65" width="9" height="9"/>
-     <rect x="95" y="69" width="8" height="8"/>
-     <rect x="100" y="74" width="7" height="8"/>
-     <rect x="103" y="80" width="6" height="8"/>
-     <rect x="105" y="86" width="6" height="8"/>
-     <rect x="107" y="92" width="6" height="6"/>
-     <rect x="110" y="97" width="6" height="5"/>
-     <rect x="114" y="101" width="7" height="4"/>
-     <rect x="119" y="103" width="8" height="3"/>
-     <rect x="125" y="102" width="8" height="3"/>
-     <rect x="131" y="100" width="7" height="2"/>
-     <rect x="136" y="97" width="5" height="2"/>
-     <rect x="140" y="94" width="4" height="2"/>
-    </g>
-    <g fill="#2b0806">
-     <rect x="95" y="71" width="5" height="6"/>
-     <rect x="100" y="76" width="4" height="7"/>
-     <rect x="103" y="82" width="4" height="7"/>
-     <rect x="105" y="88" width="4" height="7"/>
-     <rect x="110" y="99" width="5" height="4"/>
-     <rect x="116" y="104" width="11" height="3"/>
-     <rect x="127" y="103" width="8" height="2"/>
-    </g>
-    <g fill="#991b1b">
-     <rect x="72" y="63" width="7" height="4"/>
-     <rect x="80" y="64" width="8" height="4"/>
-     <rect x="89" y="66" width="7" height="4"/>
-     <rect x="96" y="70" width="5" height="3"/>
-     <rect x="120" y="103" width="7" height="1"/>
-     <rect x="127" y="102" width="6" height="1"/>
-     <rect x="133" y="100" width="5" height="1"/>
-    </g>
-    <g fill="#ea580c">
-     <rect x="73" y="63" width="5" height="1"/>
-     <rect x="81" y="64" width="6" height="1"/>
-     <rect x="90" y="66" width="5" height="1"/>
-    </g>
-    <g fill="#f1f5f9">
-     <rect x="72" y="60" width="1" height="2"/>
-     <rect x="75" y="60" width="1" height="2"/>
-     <rect x="78" y="61" width="1" height="2"/>
-     <rect x="81" y="61" width="1" height="2"/>
-     <rect x="84" y="62" width="1" height="2"/>
-     <rect x="87" y="63" width="1" height="2"/>
-     <rect x="91" y="64" width="1" height="2"/>
-     <rect x="95" y="67" width="1" height="2"/>
-     <rect x="99" y="72" width="1" height="2"/>
-     <rect x="102" y="78" width="1" height="2"/>
-     <rect x="104" y="84" width="1" height="2"/>
-     <rect x="106" y="90" width="1" height="2"/>
-     <rect x="109" y="95" width="1" height="2"/>
-     <rect x="113" y="99" width="1" height="2"/>
-     <rect x="118" y="101" width="1" height="2"/>
-     <rect x="124" y="101" width="1" height="1"/>
-     <rect x="143" y="93" width="3" height="2"/>
-     <rect x="145" y="91" width="2" height="2"/>
-     <rect x="145" y="95" width="2" height="1"/>
-    </g>
-    <g fill="#7f1d1d">
-     <rect x="47" y="42" width="8" height="8"/>
-     <rect x="50" y="34" width="7" height="9"/>
-     <rect x="53" y="26" width="7" height="9"/>
-     <rect x="55" y="20" width="7" height="7"/>
-     <rect x="60" y="17" width="16" height="3"/>
-     <rect x="74" y="15" width="24" height="3"/>
-     <rect x="96" y="14" width="24" height="3"/>
-     <rect x="118" y="16" width="16" height="3"/>
-     <rect x="132" y="19" width="12" height="3"/>
-     <rect x="142" y="22" width="9" height="3"/>
-     <rect x="149" y="25" width="6" height="3"/>
-     <rect x="59" y="20" width="73" height="7"/>
-     <rect x="56" y="27" width="85" height="7"/>
-     <rect x="54" y="34" width="74" height="7"/>
-     <rect x="52" y="41" width="58" height="7"/>
-     <rect x="53" y="48" width="41" height="7"/>
-     <rect x="56" y="55" width="28" height="6"/>
-     <rect x="83" y="61" width="5" height="4"/>
-     <rect x="86" y="65" width="4" height="3"/>
-     <rect x="108" y="48" width="7" height="4"/>
-     <rect x="114" y="52" width="5" height="3"/>
-     <rect x="125" y="41" width="7" height="4"/>
-     <rect x="151" y="28" width="4" height="4"/>
-    </g>
-    <g fill="#b91c1c">
-     <rect x="56" y="36" width="25" height="15"/>
-     <rect x="60" y="28" width="28" height="10"/>
-     <rect x="61" y="51" width="19" height="6"/>
-    </g>
-    <g fill="#ea580c">
-     <rect x="59" y="38" width="14" height="9"/>
-     <rect x="63" y="30" width="15" height="6"/>
-    </g>
-    <g fill="#2b0806">
-     <rect x="88" y="23" width="36" height="11"/>
-     <rect x="94" y="34" width="25" height="8"/>
-     <rect x="76" y="43" width="24" height="8"/>
-    </g>
-    <g fill="#dc2626">
-     <rect x="61" y="17" width="14" height="1"/>
-     <rect x="75" y="15" width="22" height="1"/>
-     <rect x="97" y="14" width="22" height="1"/>
-     <rect x="119" y="16" width="14" height="1"/>
-     <rect x="133" y="19" width="10" height="1"/>
-     <rect x="61" y="21" width="26" height="2"/>
-     <rect x="87" y="23" width="24" height="2"/>
-     <rect x="111" y="25" width="20" height="2"/>
-     <rect x="131" y="26" width="16" height="2"/>
-     <rect x="60" y="24" width="16" height="2"/>
-     <rect x="76" y="26" width="16" height="2"/>
-     <rect x="92" y="28" width="15" height="2"/>
-     <rect x="107" y="30" width="12" height="2"/>
-     <rect x="119" y="32" width="9" height="2"/>
-     <rect x="59" y="26" width="9" height="3"/>
-     <rect x="68" y="29" width="9" height="3"/>
-     <rect x="77" y="32" width="9" height="3"/>
-     <rect x="86" y="35" width="9" height="3"/>
-     <rect x="95" y="38" width="8" height="3"/>
-     <rect x="103" y="41" width="7" height="3"/>
-     <rect x="110" y="44" width="6" height="3"/>
-     <rect x="57" y="29" width="5" height="5"/>
-     <rect x="62" y="34" width="5" height="5"/>
-     <rect x="67" y="39" width="5" height="5"/>
-     <rect x="72" y="44" width="5" height="5"/>
-     <rect x="77" y="49" width="5" height="6"/>
-     <rect x="82" y="55" width="5" height="5"/>
-    </g>
-    <g fill="#f1f5f9">
-     <rect x="55" y="17" width="2" height="2"/>
-     <rect x="54" y="16" width="2" height="1"/>
-     <rect x="153" y="32" width="2" height="2"/>
-     <rect x="117" y="55" width="2" height="2"/>
-     <rect x="89" y="67" width="2" height="2"/>
-    </g>
-    <g fill="#fb923c">
-     <rect x="37" y="30" width="1" height="10"/>
-     <rect x="38" y="40" width="2" height="6"/>
-     <rect x="40" y="46" width="7" height="2"/>
-     <rect x="47" y="48" width="13" height="2"/>
-    </g>
-    <g fill="#5c110d">
-     <rect x="58" y="54" width="15" height="14"/>
-     <rect x="54" y="65" width="17" height="4"/>
-     <rect x="50" y="67" width="11" height="4"/>
-     <rect x="45" y="69" width="9" height="3"/>
-     <rect x="36" y="53" width="24" height="14"/>
-     <rect x="33" y="62" width="26" height="7"/>
-     <rect x="32" y="47" width="16" height="9"/>
-     <rect x="33" y="55" width="9" height="12"/>
-     <rect x="21" y="67" width="17" height="4"/>
-     <rect x="17" y="69" width="8" height="3"/>
-     <rect x="30" y="39" width="9" height="10"/>
-     <rect x="29" y="31" width="9" height="9"/>
-     <rect x="30" y="24" width="9" height="8"/>
-     <rect x="32" y="19" width="14" height="6"/>
-     <rect x="46" y="20" width="9" height="5"/>
-     <rect x="35" y="26" width="15" height="3"/>
-     <rect x="47" y="28" width="6" height="2"/>
-    </g>
-    <g fill="#2b0806">
-     <rect x="36" y="66" width="22" height="3"/>
-     <rect x="59" y="58" width="12" height="9"/>
-     <rect x="39" y="56" width="14" height="7"/>
-     <rect x="31" y="32" width="2" height="13"/>
-     <rect x="36" y="25" width="11" height="1"/>
-    </g>
-    <g fill="#991b1b">
-     <rect x="37" y="30" width="3" height="7"/>
-     <rect x="36" y="37" width="4" height="8"/>
-     <rect x="38" y="45" width="4" height="8"/>
-     <rect x="37" y="65" width="19" height="2"/>
-     <rect x="60" y="55" width="10" height="3"/>
-     <rect x="34" y="20" width="11" height="1"/>
-    </g>
-    <g fill="#ea580c">
-     <rect x="38" y="31" width="1" height="5"/>
-     <rect x="37" y="38" width="1" height="6"/>
-     <rect x="39" y="46" width="2" height="6"/>
-    </g>
-    <g fill="#f1f5f9">
-     <rect x="32" y="18" width="4" height="1"/>
-     <rect x="29" y="16" width="4" height="2"/>
-     <rect x="26" y="14" width="4" height="2"/>
-     <rect x="24" y="11" width="3" height="3"/>
-     <rect x="23" y="9" width="2" height="2"/>
-     <rect x="31" y="21" width="4" height="1"/>
-     <rect x="27" y="19" width="5" height="2"/>
-     <rect x="25" y="18" width="3" height="1"/>
-     <rect x="36" y="29" width="2" height="2"/>
-     <rect x="39" y="29" width="2" height="2"/>
-     <rect x="42" y="29" width="2" height="2"/>
-     <rect x="45" y="30" width="1" height="2"/>
-     <rect x="28" y="25" width="2" height="2"/>
-     <rect x="27" y="29" width="2" height="2"/>
-     <rect x="26" y="33" width="2" height="2"/>
-     <rect x="27" y="37" width="2" height="2"/>
-     <rect x="28" y="41" width="2" height="2"/>
-     <rect x="31" y="44" width="2" height="2"/>
-     <rect x="34" y="46" width="2" height="1"/>
-     <rect x="38" y="46" width="2" height="1"/>
-     <rect x="42" y="46" width="2" height="1"/>
-     <rect x="16" y="70" width="1" height="2"/>
-     <rect x="18" y="71" width="1" height="1"/>
-     <rect x="20" y="71" width="1" height="1"/>
-     <rect x="44" y="70" width="1" height="2"/>
-     <rect x="46" y="71" width="1" height="1"/>
-    </g>
-    <g fill="#facc15">
-     <rect x="42" y="21" width="3" height="2"/>
-    </g>
-    <rect x="43" y="21" width="1" height="1" fill="#fef9c3"/>
-    <g fill="#ffffff">
-     <rect x="48" y="25" width="1" height="2"/>
-     <rect x="51" y="25" width="1" height="2"/>
-     <rect x="53" y="25" width="1" height="1"/>
-     <rect x="49" y="27" width="1" height="1"/>
-     <rect x="52" y="27" width="1" height="1"/>
-    </g>
-   </svg>
-  </div>
+  <div class="letter rv"><div class="dragon-wrap"><img src="assets/img/saphira.png" alt="Saphira resting on the letter" width="620" height="349"></div>
   <h2 id="ltitle"></h2><div id="ltext"></div>
   <svg class="inkjar" id="inkjar" viewBox="0 0 100 100" aria-hidden="true">
    <defs>
@@ -843,32 +589,41 @@ const ANNOUNCEMENTS = [
  "Scandal! Harry Potter spotted chasing the Snitch, but only to impress {NAME}",
  "Rita’s Quick-Quotes Quill confirms: {NAME} is the love story of the season"
 ];
-const GOAL = 300; // total of all gift amounts below (kept hidden until the globe fills)
+// Gifts, keyed by the December day they hide behind (1–24). To move a gift to
+// another day, change its number here; the day it leaves keeps its poem.
+const GIFTS = {
+ 4:  {label:"Coffee & Treats", amount:30},
+ 9:  {label:"Nail Salon", amount:50},
+ 14: {label:"Spa / Salon Treatment", amount:40},
+ 19: {label:"Hair & Blowout", amount:80},
+ 24: {label:"Clothes & Shopping Spree", amount:100}
+};
+const GOAL = Object.values(GIFTS).reduce((s,g)=>s+g.amount,0); // kept hidden until the globe fills
 const ADVENT_DAYS = [
  {poem:{title:"She Walks in Beauty",author:"Lord Byron",line:"She walks in beauty, like the night / Of cloudless climes and starry skies.",url:"https://www.poetryfoundation.org/poems/43844/she-walks-in-beauty"}},
  {poem:{title:"How Do I Love Thee?",author:"Elizabeth Barrett Browning",line:"How do I love thee? Let me count the ways. / I love thee to the depth and breadth and height my soul can reach.",url:"https://www.poetryfoundation.org/poems/43742/sonnets-from-the-portuguese-43-how-do-i-love-thee-let-me-count-the-ways"}},
  {poem:{title:"Bright Star",author:"John Keats",line:"Bright star, would I were stedfast as thou art— / Not in lone splendour hung aloft the night.",url:"https://www.poetryfoundation.org/poems/44468/bright-star-would-i-were-stedfast-as-thou-art"}},
- {poem:{title:"Coffee date, my treat!",author:"",line:"",url:""},gift:{label:"Coffee & Treats",amount:30}},
+ {poem:null}, // 4
  {poem:{title:"i carry your heart",author:"e.e. cummings",line:"i carry your heart with me (i carry it in my heart) / i am never without it.",url:"https://www.poetryfoundation.org/poetrymagazine/poems/49493/i-carry-your-heart-with-mei-carry-it-in"}},
  {poem:{title:"Annabel Lee",author:"Edgar Allan Poe",line:"And this maiden she lived with no other thought / Than to love and be loved by me.",url:"https://www.poetryfoundation.org/poems/44885/annabel-lee"}},
  {poem:{title:"Wild Nights – Wild Nights!",author:"Emily Dickinson",line:"Wild nights – Wild nights! / Were I with thee / Wild nights should be / Our luxury!",url:"https://www.poetryfoundation.org/poems/44087/wild-nights-wild-nights-269"}},
  {poem:{title:"somewhere i have never travelled",author:"e.e. cummings",line:"somewhere i have never travelled, gladly beyond / any experience, your eyes have their silence.",url:"https://www.poetryfoundation.org/poems/153877/somewhere-i-have-never-travelledgladly-beyond"}},
- {poem:{title:"Time to sparkle.",author:"",line:"",url:""},gift:{label:"Nail Salon",amount:50}},
+ {poem:null}, // 9
  {poem:{title:"Meeting at Night",author:"Robert Browning",line:"Then a mile of warm sea-scented beach; / Three fields to cross till a farm appears.",url:"https://www.poetryfoundation.org/poems/43766/meeting-at-night"}},
  {poem:{title:"When You Are Old",author:"W.B. Yeats",line:"How many loved your moments of glad grace, / And loved your beauty with love false or true.",url:"https://www.poetryfoundation.org/poems/43283/when-you-are-old"}},
  {poem:{title:"Drink to Me Only with Thine Eyes",author:"Ben Jonson",line:"Drink to me only with thine eyes, / And I will pledge with mine.",url:"https://www.poetryfoundation.org/poems/44464/song-to-celia-drink-to-me-only-with-thine-eyes"}},
  {poem:{title:"Sonnet 18",author:"William Shakespeare",line:"Shall I compare thee to a summer's day? / Thou art more lovely and more temperate.",url:"https://www.poetryfoundation.org/poems/45087/sonnet-18-shall-i-compare-thee-to-a-summers-day"}},
- {poem:{title:"Pamper day!",author:"",line:"",url:""},gift:{label:"Spa / Salon Treatment",amount:40}},
+ {poem:null}, // 14
  {poem:{title:"The Good-Morrow",author:"John Donne",line:"I wonder, by my troth, what thou and I / Did, till we loved? Were we not weaned till then?",url:"https://www.poetryfoundation.org/poems/44104/the-good-morrow"}},
  {poem:{title:"I loved you first",author:"Christina Rossetti",line:"I loved you first: but afterwards your love / Outsoaring mine, sang such a loftier song.",url:"https://www.poetryfoundation.org/poems/50507/i-loved-you-first-but-afterwards-your-love"}},
  {poem:{title:"Heart's Haven",author:"Dante Gabriel Rossetti",line:"Sometimes she is a child within mine arms, / Cowering beneath dark wings that love must chase.",url:"https://www.poetryfoundation.org/poems/45010/the-house-of-life-22-hearts-haven"}},
  {poem:{title:"Love's Philosophy",author:"Percy Bysshe Shelley",line:"The fountains mingle with the river, / And the rivers with the ocean.",url:"https://www.poetryfoundation.org/poems/50262/loves-philosophy"}},
- {poem:{title:"Fresh look!",author:"",line:"",url:""},gift:{label:"Hair & Blowout",amount:80}},
+ {poem:null}, // 19
  {poem:{title:"Sonnet 40",author:"William Shakespeare",line:"Take all my loves, my love, yea, take them all; / What hast thou then more than thou hadst before?",url:"https://www.poetryfoundation.org/poems/50426/sonnet-40-take-all-my-loves-my-love-yea-take-them-all"}},
  {poem:{title:"Sonnet 65",author:"William Shakespeare",line:"Since brass, nor stone, nor earth, nor boundless sea, / But sad mortality o'ersways their power.",url:"https://www.poetryfoundation.org/poems/50646/sonnet-65-since-brass-nor-stone-nor-earth-nor-boundless-sea"}},
  {poem:{title:"Kubla Khan",author:"Samuel Taylor Coleridge",line:"A damsel with a dulcimer / In a vision once I saw: / It was an Abyssinian maid.",url:"https://www.poetryfoundation.org/poems/43991/kubla-khan"}},
  {poem:{title:"La Belle Dame sans Merci",author:"John Keats",line:"I met a lady in the meads, / Full beautiful—a faery's child.",url:"https://www.poetryfoundation.org/poems/44475/la-belle-dame-sans-merci-a-ballad"}},
- {poem:{title:"Treat yourself!",author:"",line:"",url:""},gift:{label:"Clothes & Shopping Spree",amount:100}}
+ {poem:null} // 24
 ];
 // Spotify — set SPOTIFY_PLAYLIST_ID to any public playlist ID; the button links straight to it.
 // Add individual track IDs to SPOTIFY_TRACKS for a random-pick experience instead.
@@ -1209,33 +964,33 @@ function castle(ox,oy){let g=`<path d='M${ox-40} ${oy+90}L${ox-6} ${oy+4}H${ox+3
 // calendar
 const grid=$("grid"),pal=["#f4a7b9","#ef6f7a","#7fa89b","#6d8fe8","#2b3a77","#8fd3c0","#c9b3e6","#d9577a"];
 ADVENT_DAYS.forEach((d,i)=>{const n=i+1,b=document.createElement("button");b.className="door";b.dataset.n=n;b.setAttribute("aria-label","Door "+n);
- const hasPoem=d.poem&&d.poem.title&&!d.gift;
+ const gift=GIFTS[n];
  const poemLink=d.poem&&d.poem.url?`<a class="poem-link" href="${d.poem.url}" target="_blank" rel="noopener" title="Read full poem on Poetry Foundation" onclick="event.stopPropagation();event.stopImmediatePropagation();">📖</a>`:"";
- const backContent=d.gift
-  ?`<span class="amt">€${d.gift.amount}</span><em>${d.gift.label}</em>`
+ const backContent=gift
+  ?`<span class="amt">€${gift.amount}</span><em>${gift.label}</em>`
   :(d.poem&&d.poem.title
    ?`<span class="poem-text"><strong class="poem-title">${d.poem.title}</strong><span class="poem-author">${d.poem.author}</span><span class="poem-line">${d.poem.line}</span></span>${poemLink}`
    :"");
- b.innerHTML='<div class="inner"><div class="face front p'+(i%4)+'" style="--c:'+pal[(i*3)%pal.length]+'"><b>'+n+'</b></div><div class="face back'+(d.gift?" gift":(poemLink?" has-link":""))+'">'+backContent+'</div></div>';
+ b.innerHTML='<div class="inner"><div class="face front p'+(i%4)+'" style="--c:'+pal[(i*3)%pal.length]+'"><b>'+n+'</b></div><div class="face back'+(gift?" gift":(poemLink?" has-link":""))+'">'+backContent+'</div></div>';
  b.addEventListener("click",e=>{if(e.target.closest('.poem-link'))return;openDoor(n,b)});grid.appendChild(b)});
-const doors=[...grid.children],isOpen=n=>opened.includes(n);
+const doors=[...grid.children],isOpen=n=>preview||opened.includes(n);
 function paint(){const t=today();doors.forEach(b=>{const n=+b.dataset.n;b.classList.toggle("open",isOpen(n));b.classList.toggle("lock",!preview&&n>t&&!isOpen(n));b.classList.toggle("today",n===t)});
  $("calSub").textContent=preview?"Preview mode: every door is open to peek at.":(t>=1&&t<=24?"Today is door "+t+". Every door up to today is waiting for you.":"Each door opens on its date in December.");
- const f=ADVENT_DAYS.filter((d,i)=>d.gift&&(isOpen(i+1)||doors[i].classList.contains("open"))).length;$("found").textContent=f?"Gifts found: "+f:"No gifts found yet"}
-const budget=()=>ADVENT_DAYS.reduce((s,d,i)=>s+(d.gift&&isOpen(i+1)?d.gift.amount:0),0);
+ const f=Object.keys(GIFTS).filter(n=>isOpen(+n)).length;$("found").textContent=f?"Gifts found: "+f:"No gifts found yet"}
+const budget=()=>Object.entries(GIFTS).reduce((s,[n,g])=>s+(isOpen(+n)?g.amount:0),0);
 function setLevel(v){$("liq").setAttribute("y",184-168*Math.min(1,v/GOAL));$("money").textContent="€"+Math.round(v)}
 function animMoney(){const to=budget(),from=shown,t0=performance.now();
- (function f(t){const k=Math.min(1,(t-t0)/1200),v=from+(to-from)*(1-Math.pow(1-k,3));setLevel(v);if(k<1)requestAnimationFrame(f);else{shown=to;if(to>=GOAL){$("win").classList.add("on");$("msg").textContent="€"+GOAL+" in total. Every gift is yours.";if(from<GOAL)burst(innerWidth/2,innerHeight/3,140)}}})(t0)}
+ (function f(t){const k=Math.min(1,(t-t0)/1200),v=from+(to-from)*(1-Math.pow(1-k,3));setLevel(v);if(k<1)requestAnimationFrame(f);else{shown=to;if(to>=GOAL){$("win").classList.add("on");$("msg").textContent="€"+GOAL+" in total. Every gift is yours.";if(from<GOAL)burst(innerWidth/2,innerHeight/3,140)}else{$("win").classList.remove("on");$("msg").textContent="Some doors hide a gift. Keep opening to fill the globe."}}})(t0)}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2400)}
 function openDoor(n,b){
  if(b.classList.contains("open")){b.classList.remove("open");if(isOpen(n))setTimeout(()=>b.classList.add("open"),1200);return}
  if(!preview&&n>today()){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");toast("Patience, my love. Door "+n+" opens on December "+n+".");return}
- const r=b.getBoundingClientRect(),g=ADVENT_DAYS[n-1].gift;
+ const r=b.getBoundingClientRect(),g=GIFTS[n];
  if(preview){b.classList.add("open");paint();if(g)animMoney()}else{opened.push(n);save();paint();if(g)animMoney()}
  playJingle();
  const bx=r.left+r.width/2,by=r.top+r.height/2,m=g?200:145;
  if(flakeReady)snowBurst(bx,by,m);else flakeReadyP.then(()=>snowBurst(bx,by,m))}
-$("prev").onclick=e=>{preview=!preview;e.currentTarget.setAttribute("aria-pressed",preview);paint();toast(preview?"Preview on: opens aren’t saved":"Preview off")};
+$("prev").onclick=e=>{preview=!preview;e.currentTarget.setAttribute("aria-pressed",preview);paint();animMoney();toast(preview?"Preview on: opens aren’t saved":"Preview off")};
 $("reset").onclick=()=>{opened=[];save();shown=0;setLevel(0);$("win").classList.remove("on");$("msg").textContent="Some doors hide a gift. Keep opening to fill the globe.";paint();toast("Calendar reset")};
  $("todayBtn").onclick=()=>{const t=today();if(t<1){toast("The first door opens on December 1.");$("calendar").scrollIntoView();return}
   // land exactly where the Calendar menu link lands, then open the door
@@ -1280,7 +1035,8 @@ function walk(on){
 (function(){const el=$("ltext"),paras=LETTER.map(fill);el.innerHTML="";
  paras.forEach(t=>{const p=document.createElement("p");[...t].forEach(c=>{const i=document.createElement("i");i.textContent=c;p.appendChild(i)});el.appendChild(p)});
  const q=$("quill"),ij=$("inkjar");
- const K=84/170,NX=38.2*K,NY=109.8*K;
+ // the nib's offset scales with the CSS box, so read the rendered width instead of assuming it
+ const K=(parseFloat(getComputedStyle(q).width)||108)/170,NX=38.2*K,NY=109.8*K;
  const letter=q.parentElement,lr=()=>letter.getBoundingClientRect();
  q.style.transformOrigin=NX.toFixed(1)+"px "+NY.toFixed(1)+"px";
  // The nib is the SVG point (38.2,109.8); keep it at the origin so rotation pivots on the pen tip.
@@ -1302,17 +1058,17 @@ function walk(on){
   const newLine=prev&&p[1]-prev[1]>3, gap=prev&&(newLine||prevCh===" "||Math.abs(p[0]-prev[0])>30);
   // lean follows the stroke but is eased, so consecutive letters don't flick the quill about
   let rot=smoothRot;if(prev){const dx=p[0]-prev[0],dy=p[1]-prev[1];
-   const want=Math.max(-6,Math.min(6,dx*.35+dy*.3))+(n%2?.7:-.7);
-   rot=smoothRot*.68+want*.32;if(Math.abs(rot)<.3)rot=0}
+   const want=Math.max(-5,Math.min(5,dx*.3+dy*.26))+(n%2?.3:-.3);
+   rot=smoothRot*.86+want*.14;if(Math.abs(rot)<.15)rot=0}
   smoothRot=rot;
   const d=/[.,!?;:]/.test(ch)?PAUSE:(/\s/.test(ch)?SPACE:BASE);
   if(gap){
    // pen lifts between words and lines: up, across, then press back down
-   place(p[0],p[1]-9,Math.min(110,d*.42),rot*.4,"cubic-bezier(.25,.7,.35,1)");
-   setTimeout(()=>place(p[0],p[1],Math.min(95,d*.34),rot*.75,"cubic-bezier(.55,0,.7,.25)"),Math.min(115,d*.44));
+   place(p[0],p[1]-9,Math.min(170,d*.95),rot*.4,"cubic-bezier(.32,.62,.45,1)");
+   setTimeout(()=>place(p[0],p[1],Math.min(140,d*.8),rot*.75,"cubic-bezier(.35,.35,.55,.95)"),Math.min(125,d*.5));
   }else{
    // short stroke: the tip rides the letter as its ink appears
-   place(p[0],p[1]+1,Math.min(46,d*.56),rot,"cubic-bezier(.35,.1,.5,.9)");
+   place(p[0],p[1]+1,Math.min(105,d*1.35),rot,"cubic-bezier(.32,.62,.45,1)");
   }
   setTimeout(()=>{it.classList.add("on");prev=p;prevCh=ch;setTimeout(step,d*.8)},gap?Math.min(150,d*.72):d*.62)
  }
