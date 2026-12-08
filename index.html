@@ -117,6 +117,8 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
 @keyframes ring{50%{box-shadow:0 0 0 4px var(--gold),0 0 22px 6px rgba(255,217,138,.8)}}
 .door.shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+body.shake{animation:bodysk .32s ease-out}
+@keyframes bodysk{0%{transform:translate(0,0)}15%{transform:translate(-10px,6px)}30%{transform:translate(8px,-5px)}45%{transform:translate(-6px,4px)}60%{transform:translate(5px,-3px)}75%{transform:translate(-3px,2px)}90%{transform:translate(2px,-1px)}100%{transform:translate(0,0)}}
 .p0{background:linear-gradient(90deg,rgba(255,255,255,.28) 50%,transparent 0) 0 0/18px 18px,linear-gradient(rgba(255,255,255,.28) 50%,transparent 0) 0 0/18px 18px,var(--c)}
 .p1{background:radial-gradient(rgba(255,255,255,.75) 18%,transparent 20%) 0 0/14px 14px,var(--c)}
 .p2{background:repeating-linear-gradient(0deg,rgba(255,255,255,.6) 0 7px,transparent 7px 14px),var(--c)}
@@ -792,7 +794,6 @@ const SPOTIFY_TRACKS = [
 ];
 const LETTER_TITLE = "To my wife";
 const LETTER = [
- "To my wife",
  "",
  "It’s never really been about the season for me.it’s always been about you. Through every good day and hard one, every high and low, we find a way to make it work.",
  "",
@@ -1146,7 +1147,7 @@ function openDoor(n,b){
   b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
   toast("Patience, my love. Door "+n+" opens on December "+n+".");
   const taps=(lockedTaps[n]=(lockedTaps[n]||0)+1);
-  if(taps>10){lockedTaps[n]=0;if(!arthur.classList.contains("in"))arthurVisit()}
+  if(taps>10){lockedTaps[n]=0;if(!arthur.classList.contains("in")){primeArthurs();arthurVisit()}}
   return
  }
  const r=b.getBoundingClientRect(),g=GIFTS[n];
@@ -1351,6 +1352,7 @@ function arthurVisit(){
    arthur.classList.add("firing");
    shotFlash.classList.remove("on");void shotFlash.offsetWidth;shotFlash.classList.add("on");
    arthurPlay(shotSfx);
+   shakeScreen();
    arthurLater(g,2000,()=>{ // play only the first two seconds of the shot
     try{shotSfx.pause();shotSfx.currentTime=0}catch(e){}
    });
@@ -1360,16 +1362,22 @@ function arthurVisit(){
  arthurLater(g,6600,()=>{arthur.classList.remove("in");arthur.classList.add("leave")});
  arthurLater(g,8200,()=>{arthur.classList.remove("leave");try{arthurSvg.pauseAnimations()}catch(e){};arthurBusy=false});
 }
+// Shake the screen briefly on Arthur's shot
+function shakeScreen(){
+  document.body.classList.remove('shake');
+  void document.body.offsetWidth;
+  document.body.classList.add('shake');
+  setTimeout(()=>document.body.classList.remove('shake'),320);
+}
 // Unlock both clips on the first interaction so the cameo can play them.
 let arthurPrimed=false;
 function primeArthurs(){
  if(arthurPrimed)return;arthurPrimed=true;
- [shotSfx,arthurSfx].forEach(a=>{try{const v=a.volume;a.volume=0;const p=a.play();
-  const done=()=>{a.pause();a.currentTime=0;a.volume=v};
-  if(p&&p.then)p.then(done).catch(()=>{a.volume=v});else done()}catch(e){a.volume=1}});
+ [shotSfx,arthurSfx].forEach(a=>{try{const v=a.volume;a.volume=0;a.muted=true;const p=a.play();
+  const done=()=>{a.pause();a.currentTime=0;a.volume=v;a.muted=false};
+  if(p&&p.then)p.then(done).catch(()=>{a.volume=v;a.muted=false});else done()}catch(e){a.volume=1;a.muted=false}});
 }
-addEventListener("pointerdown",primeArthurs,{once:true});
-addEventListener("keydown",primeArthurs,{once:true});
+// Audio is unlocked lazily when an Arthur cameo is actually triggered, so nothing plays on unrelated interactions.
 
 // canvas: snow, sparkles, confetti
 const cv=$("fx"),cx=cv.getContext("2d");let W,H,pt=0;
