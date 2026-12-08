@@ -115,11 +115,12 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
 .p1{background:radial-gradient(rgba(255,255,255,.75) 18%,transparent 20%) 0 0/14px 14px,var(--c)}
 .p2{background:repeating-linear-gradient(0deg,rgba(255,255,255,.6) 0 7px,transparent 7px 14px),var(--c)}
 .p3{background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 5px,transparent 5px 20px),repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 5px,transparent 5px 20px),var(--c)}
-.back{pointer-events:none;transform:rotateY(180deg);background:var(--snow);color:var(--lt);padding:8px;flex-direction:column;gap:4px;font-size:clamp(.55rem,1.7vw,.72rem);line-height:1.3;font-weight:500;overflow:hidden;border-radius:8px}
+.back{pointer-events:none;position:relative;transform:rotateY(180deg);background:var(--snow);color:var(--lt);padding:8px;flex-direction:column;gap:4px;font-size:clamp(.55rem,1.7vw,.72rem);line-height:1.3;font-weight:500;overflow:hidden;border-radius:8px}
 .poem-title{font-family:"Playfair Display",serif;font-size:clamp(.62rem,1.9vw,.82rem);font-weight:800;color:var(--navy);line-height:1.2;display:block;margin-bottom:1px}
 .poem-author{font-size:clamp(.5rem,1.4vw,.65rem);opacity:.7;font-style:italic;display:block;margin-bottom:3px}
 .poem-line{font-family:"IM Fell English",serif;font-style:italic;font-size:clamp(.5rem,1.5vw,.66rem);line-height:1.35;opacity:.88;display:block;margin-bottom:4px}
-.poem-link{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;text-decoration:none;background:var(--gold);border-radius:99px;width:24px;height:24px;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s;margin-top:3px;position:relative;z-index:10;cursor:pointer}
+.back.has-link{padding-bottom:34px}
+.poem-link{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;text-decoration:none;background:var(--gold);border-radius:99px;width:24px;height:24px;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s;position:absolute;left:50%;bottom:5px;margin-left:-12px;z-index:10;cursor:pointer}
 .poem-link:hover{transform:scale(1.25) rotate(-5deg)}
 .back.gift{background:linear-gradient(160deg,#fff4d6,#ffd1dc);border-color:var(--gold)}
 .back .amt{font-family:"Playfair Display",serif;font-size:clamp(1.1rem,4vw,1.6rem);font-weight:800;color:var(--coral)}
@@ -215,12 +216,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .letter p{font-family:"Homemade Apple",cursive;font-style:normal;font-weight:400;font-size:.92rem;line-height:34px;margin:0 0 8px;color:#1b2f8a}
 .letter,.letter h2,.letter p,#ltext,#ltitle{font-family:"Homemade Apple",cursive;font-style:normal;font-weight:400}
 .letter i{font-style:normal;visibility:hidden}.letter i.on{visibility:visible}
-.quill{position:absolute;right:-8px;bottom:-30px;width:130px;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
-.quill .qf{transform-origin:46px 100px}
-.quill.writing .qf{animation:qw .45s ease-in-out infinite alternate}
-@keyframes qw{to{transform:rotate(-7deg) translateY(2px)}}
-.quill{width:150px;right:-14px;bottom:-34px}
+.inkjar{position:absolute;right:-8px;bottom:-10px;width:78px;height:78px;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.quill{position:absolute;left:0;top:0;width:84px;height:75px;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3));transform-origin:0 0;transition:transform .12s linear;will-change:transform}
 .quill .qf{transform-origin:44px 100px}
+.quill.writing .qf{animation:qw .4s ease-in-out infinite alternate}
+@keyframes qw{from{transform:rotate(-1.7deg)}to{transform:rotate(2.2deg)}}
 .wl{animation:wl .55s ease-in-out infinite alternate;transform-origin:-8px -4px}@keyframes wl{from{transform:rotate(16deg)}to{transform:rotate(-22deg)}}
 .door.today{position:relative;z-index:2}
 .door.today::before{content:"";position:absolute;inset:-5px;border:3px solid var(--gold);border-radius:12px;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 18px 4px rgba(255,217,138,.85),0 0 36px 8px rgba(255,217,138,.35);animation:tp 1.4s ease-in-out infinite;pointer-events:none;z-index:1}
@@ -478,7 +478,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
    <div class="fl l"><div class="f"></div><div class="b"></div></div>
    <div class="fl r"><div class="f"></div><div class="b"></div></div>
    <div class="coverart"><b>The Marauder’s Map</b><span id="pres"></span></div>
-   <div class="oath" id="oath" aria-label="I solemnly swear that I am up to no good"></div>
+   <div class="oath" id="oath" aria-label="I solemnly swear that I love you"></div>
    <div class="seal">
     <svg viewBox="0 0 96 32" shape-rendering="crispEdges" aria-hidden="true">
      <g fill="#fde68a"><rect x="26" y="13" width="1" height="1"/><rect x="69" y="12" width="1" height="1"/><rect x="87" y="15" width="1" height="1"/></g>
@@ -755,7 +755,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
    </svg>
   </div>
   <h2 id="ltitle"></h2><div id="ltext"></div>
-  <svg class="quill" id="quill" viewBox="0 0 140 130" aria-hidden="true"><path d="M8 100Q8 80 28 76H46Q62 78 60 102Q58 118 38 118H28Q8 118 8 100Z" fill="#34357a" stroke="#7d83d9" stroke-width="3"/><rect x="22" y="68" width="26" height="10" rx="3" fill="#2a2a30"/><g class="qf"><path d="M46 100L126 6" stroke="#2a2a33" stroke-width="2.5" stroke-linecap="round"/><path d="M126 6C112 14 100 30 92 44C80 62 66 78 54 90L50 82C62 56 84 26 126 6Z" fill="#17171f"/><path d="M104 28l-9 4M96 42l-11 4M86 56l-11 4" stroke="#d9b86a" stroke-width="2" stroke-linecap="round"/><circle cx="108" cy="22" r="1.4" fill="#fff"/><circle cx="100" cy="36" r="1.4" fill="#fff"/><circle cx="90" cy="50" r="1.4" fill="#fff"/></g></svg></div>
+  <svg class="inkjar" id="inkjar" viewBox="0 0 90 90" aria-hidden="true"></svg><svg class="quill" id="quill" aria-hidden="true"></svg></div>
  </div>
 </section>
 
@@ -831,7 +831,7 @@ $("pres").textContent="Mr. "+MY_NAME+" & Miss "+GIRLFRIEND_NAME+" are proud to p
 // Write the oath across the cover one letter at a time.
 const oath=$("oath");
 if(oath){
- const lines=["I solemnly swear","that I am up","to no good"];
+ const lines=["I solemnly swear","that I love you"];
  let i=0;
  lines.forEach((line,li)=>{
   if(li)oath.appendChild(document.createElement("br"));
@@ -1147,7 +1147,7 @@ ADVENT_DAYS.forEach((d,i)=>{const n=i+1,b=document.createElement("button");b.cla
   :(d.poem&&d.poem.title
    ?`<strong class="poem-title">${d.poem.title}</strong><span class="poem-author">${d.poem.author}</span><span class="poem-line">${d.poem.line}</span>${poemLink}`
    :"");
- b.innerHTML='<div class="inner"><div class="face front p'+(i%4)+'" style="--c:'+pal[(i*3)%pal.length]+'"><b>'+n+'</b></div><div class="face back'+(d.gift?" gift":"")+'">'+backContent+'</div></div>';
+ b.innerHTML='<div class="inner"><div class="face front p'+(i%4)+'" style="--c:'+pal[(i*3)%pal.length]+'"><b>'+n+'</b></div><div class="face back'+(d.gift?" gift":(poemLink?" has-link":""))+'">'+backContent+'</div></div>';
  b.addEventListener("click",e=>{if(e.target.closest('.poem-link'))return;openDoor(n,b)});grid.appendChild(b)});
 const doors=[...grid.children],isOpen=n=>opened.includes(n);
 function paint(){const t=today();doors.forEach(b=>{const n=+b.dataset.n;b.classList.toggle("open",isOpen(n));b.classList.toggle("lock",!preview&&n>t&&!isOpen(n));b.classList.toggle("today",n===t)});
@@ -1209,19 +1209,30 @@ function walk(on){
 // quill-written letter (types itself out when scrolled into view)
 (function(){const el=$("ltext"),paras=LETTER.map(fill);el.innerHTML="";
  paras.forEach(t=>{const p=document.createElement("p");[...t].forEach(c=>{const i=document.createElement("i");i.textContent=c;p.appendChild(i)});el.appendChild(p)});
- (function(){const q=$("quill"),A=[44,100],C=[80,44],B=[158,8],pt=t=>[(1-t)*(1-t)*A[0]+2*(1-t)*t*C[0]+t*t*B[0],(1-t)*(1-t)*A[1]+2*(1-t)*t*C[1]+t*t*B[1]];
- const nr=t=>{const p=pt(Math.max(0,t-.01)),r=pt(Math.min(1,t+.01)),dx=r[0]-p[0],dy=r[1]-p[1],l=Math.hypot(dx,dy);return[-dy/l,dx/l]};
- const N=14,Lp=[],Rp=[];for(let i=0;i<=N;i++){const t=.16+.84*i/N,p=pt(t),n=nr(t),w=16*Math.sin(Math.PI*(.08+.9*i/N))+(i%2?3.5:0),v=w*.85+(i%2?0:3);Lp.push([p[0]+n[0]*w,p[1]+n[1]*w]);Rp.push([p[0]-n[0]*v,p[1]-n[1]*v])}
- const f=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),sp=[];for(let i=3;i<=20;i++)sp.push(pt(i/20));
- const hl=Lp.slice(2,12).map((p,j)=>{const s=pt(.16+.84*(j+2)/N);return[(p[0]+s[0])/2,(p[1]+s[1])/2]}),s0=pt(.16);
- q.setAttribute('viewBox','0 0 170 152');
- q.innerHTML=`<defs><linearGradient id='qg' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#6a70e8'/><stop offset='.55' stop-color='#2f33a0'/><stop offset='1' stop-color='#171a55'/></linearGradient><linearGradient id='ig' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#6f77ee'/><stop offset='1' stop-color='#1b1f78'/></linearGradient></defs><ellipse cx='44' cy='148' rx='32' ry='5' fill='rgba(0,0,0,.25)'/><path d='M32 96H56V106C76 110 80 126 76 138C72 148 16 148 12 138C8 126 12 110 32 106Z' fill='url(#ig)' stroke='#0d0e26' stroke-width='3' stroke-linejoin='round'/><ellipse cx='44' cy='96' rx='13' ry='4' fill='#d9c7a0' stroke='#0d0e26' stroke-width='2.5'/><path d='M20 118C17 126 19 134 24 139' stroke='#fff' stroke-width='3.5' fill='none' stroke-linecap='round' opacity='.75'/><circle cx='30' cy='113' r='2' fill='#fff' opacity='.7'/><g class='qf'><path d='M44 100L${s0[0].toFixed(1)} ${s0[1].toFixed(1)}' stroke='#0d0e26' stroke-width='7' stroke-linecap='round'/><path d='M44 100L${s0[0].toFixed(1)} ${s0[1].toFixed(1)}' stroke='#f3e3b8' stroke-width='3.6' stroke-linecap='round'/><path d='M44 100l-5 9l9-4z' fill='#ffd98a' stroke='#0d0e26' stroke-width='2' stroke-linejoin='round'/><polygon points='${f(Lp.concat(Rp.reverse()))}' fill='url(#qg)' stroke='#0d0e26' stroke-width='3' stroke-linejoin='round'/><polyline points='${f(sp)}' fill='none' stroke='#f3e3b8' stroke-width='3' stroke-linecap='round'/><polyline points='${f(hl)}' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round' opacity='.45'/>${hl.filter((_,i)=>i%3===1).map(p=>`<circle cx='${p[0].toFixed(1)}' cy='${p[1].toFixed(1)}' r='1.8' fill='#ffd98a'/>`).join('')}</g>`})();
- const all=[...el.querySelectorAll("i")];let n=0,started=false;
- function start(){if(started)return;started=true;if(matchMedia("(prefers-reduced-motion:reduce)").matches){all.forEach(i=>i.classList.add("on"));return}
-  $("quill").classList.add("writing");
-  (function step(){if(n>=all.length){$("quill").classList.remove("writing");return}
-   const c=all[n].textContent;all[n++].classList.add("on");setTimeout(step,/[.,!]/.test(c)?280:(c===" "?34:26))})()}
- if("IntersectionObserver" in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){start();o.disconnect()}},{threshold:.5});o.observe(el)}else start()})();
+ const q=$("quill"),ij=$("inkjar");
+ ij.innerHTML=`<defs><linearGradient id='ig' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#6f77ee'/><stop offset='1' stop-color='#1b1f78'/></linearGradient></defs><ellipse cx='45' cy='86' rx='30' ry='4.5' fill='rgba(0,0,0,.22)'/><path d='M32 20H58V30C78 34 82 48 78 58C74 68 16 68 12 58C8 48 12 34 32 30Z' fill='url(#ig)' stroke='#0d0e26' stroke-width='3' stroke-linejoin='round'/><ellipse cx='45' cy='20' rx='13' ry='4.5' fill='#d9c7a0' stroke='#0d0e26' stroke-width='2.5'/><path d='M20 42C17 50 19 56 24 60' stroke='#fff' stroke-width='3.5' fill='none' stroke-linecap='round' opacity='.7'/><circle cx='31' cy='36' r='2' fill='#fff' opacity='.65'/>`;
+ (function(){const A=[44,100],C=[80,44],B=[158,8],pt=t=>[(1-t)*(1-t)*A[0]+2*(1-t)*t*C[0]+t*t*B[0],(1-t)*(1-t)*A[1]+2*(1-t)*t*C[1]+t*t*B[1]];
+  const nr=t=>{const p=pt(Math.max(0,t-.01)),r=pt(Math.min(1,t+.01)),dx=r[0]-p[0],dy=r[1]-p[1],l=Math.hypot(dx,dy);return[-dy/l,dx/l]};
+  const N=14,Lp=[],Rp=[];for(let i=0;i<=N;i++){const t=.16+.84*i/N,p=pt(t),n=nr(t),w=16*Math.sin(Math.PI*(.08+.9*i/N))+(i%2?3.5:0),v=w*.85+(i%2?0:3);Lp.push([p[0]+n[0]*w,p[1]+n[1]*w]);Rp.push([p[0]-n[0]*v,p[1]-n[1]*v])}
+  const f=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),sp=[];for(let i=3;i<=20;i++)sp.push(pt(i/20));
+  const hl=Lp.slice(2,12).map((p,j)=>{const s=pt(.16+.84*(j+2)/N);return[(p[0]+s[0])/2,(p[1]+s[1])/2]}),s0=pt(.16);
+  q.setAttribute('viewBox','0 0 170 152');
+  q.innerHTML=`<defs><linearGradient id='qg' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#6a70e8'/><stop offset='.55' stop-color='#2f33a0'/><stop offset='1' stop-color='#171a55'/></linearGradient></defs><g class='qf'><path d='M44 100L${s0[0].toFixed(1)} ${s0[1].toFixed(1)}' stroke='#0d0e26' stroke-width='7' stroke-linecap='round'/><path d='M44 100L${s0[0].toFixed(1)} ${s0[1].toFixed(1)}' stroke='#f3e3b8' stroke-width='3.6' stroke-linecap='round'/><path d='M44 100l-5 9l9-4z' fill='#ffd98a' stroke='#0d0e26' stroke-width='2' stroke-linejoin='round'/><polygon points='${f(Lp.concat(Rp.reverse()))}' fill='url(#qg)' stroke='#0d0e26' stroke-width='3' stroke-linejoin='round'/><polyline points='${f(sp)}' fill='none' stroke='#f3e3b8' stroke-width='3' stroke-linecap='round'/><polyline points='${f(hl)}' fill='none' stroke='#fff' stroke-width='2.2' stroke-linecap='round' opacity='.45'/>${hl.filter((_,i)=>i%3===1).map(p=>`<circle cx='${p[0].toFixed(1)}' cy='${p[1].toFixed(1)}' r='1.8' fill='#ffd98a'/>`).join('')}</g>`})();
+ const K=84/170,NX=44*K,NY=100*K;
+ const letter=q.parentElement,lr=()=>letter.getBoundingClientRect();
+ function place(px,py,dur){q.style.transitionDuration=dur+"ms";q.style.transform="translate("+(px-NX).toFixed(1)+"px,"+(py-NY).toFixed(1)+"px)"}
+ function rest(){const a=ij.getBoundingClientRect(),b=lr();place(a.left-b.left+a.width*.5,a.top-b.top+a.height*(22/90),0)}
+ function follow(i){const r=i.getBoundingClientRect(),b=lr();place(r.left-b.left+r.width*.55,r.bottom-b.top-3,110)}
+ rest();
+ const all=[...el.querySelectorAll("i")];let n=0,started=false,done=false;
+ function start(){if(started)return;started=true;if(matchMedia("(prefers-reduced-motion:reduce)").matches||!all.length){all.forEach(i=>i.classList.add("on"));return}
+  q.classList.add("writing");
+  follow(all[0]);
+  setTimeout(function step(){if(n>=all.length){q.classList.remove("writing");done=true;rest();return}
+   const it=all[n++];it.classList.add("on");follow(it);
+   const ch=it.textContent;setTimeout(step,/[.,!?]/.test(ch)?260:(ch===" "?30:22))},560)}
+ addEventListener("resize",()=>{if(!started||done)rest()});
+ if("IntersectionObserver" in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){start();o.disconnect()}},{threshold:.4});o.observe(el)}else start()})();
 
 // photo card + music
 const card=$("card");let lastTrack="";
