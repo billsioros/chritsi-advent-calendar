@@ -84,6 +84,8 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
 .head{text-align:center;margin-bottom:40px}
 .head h2{font-size:clamp(2rem,5vw,3.2rem)}
 .head p{opacity:.85;margin:.5rem 0 0;font-size:1.05rem}
+.head p .secret{all:unset;cursor:text;-webkit-tap-highlight-color:transparent}
+.head p .secret:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:2px}
 .calwrap{display:grid;grid-template-columns:300px 1fr;gap:40px;justify-content:center;align-items:center}
 @media (max-width:1000px){.calwrap{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--glass);border:1px solid var(--glassb);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:28px;padding:28px;text-align:center}
@@ -103,6 +105,8 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
 @media (max-width:900px){#grid{grid-template-columns:repeat(6,1fr)}}
 @media (max-width:600px){#grid{grid-template-columns:repeat(4,1fr)}}
 .door{perspective:900px;aspect-ratio:1/1.15;cursor:pointer;border:0;padding:0;background:none;font:inherit;color:inherit;border-radius:10px}
+@media (max-width:400px){.door{aspect-ratio:1/1.3}}
+@media (max-width:340px){.door{aspect-ratio:1/1.6}}
 .inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
 .door.open .inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 3px 6px rgba(60,40,10,.35);border:2px solid rgba(255,255,255,.85)}
@@ -125,8 +129,9 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
 .poem-text{display:block;flex:1 1 auto;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 14px),transparent)}
 .poem-link{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;text-decoration:none;background:var(--gold);border-radius:99px;width:24px;height:24px;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s;flex:0 0 auto;align-self:center;margin:2px 0 1px;z-index:10;cursor:pointer}
 .poem-link:hover{transform:scale(1.25) rotate(-5deg)}
-.back.gift{background:linear-gradient(160deg,#fff4d6,#ffd1dc);border-color:var(--gold)}
+.back.gift{background:linear-gradient(160deg,#fff4d6,#ffd1dc);border-color:var(--gold);padding:5px 4px;gap:2px}
 .back .amt{font-family:"Playfair Display",serif;font-size:clamp(1.1rem,4vw,1.6rem);font-weight:800;color:var(--coral)}
+.back.gift .amt{font-size:clamp(1rem,4vw,1.6rem);line-height:1.05}
 .back em{font-style:normal;font-weight:700}
 /* story */
 #story{padding:100px 0 80px;position:relative;z-index:26}
@@ -192,6 +197,8 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
 #tools:hover,#tools:focus-within{opacity:1}
 #tools button{font:inherit;font-size:.72rem;padding:6px 10px;border-radius:99px;border:1px solid var(--glassb);background:var(--navy);color:var(--ink);cursor:pointer}
 #tools button[aria-pressed="true"]{background:var(--coral)}
+/* Dev controls are hidden for the final gift. Remove this rule to bring them back. */
+#tools{display:none}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #toast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,20px);background:var(--navy);border:1px solid var(--pink);padding:10px 18px;border-radius:99px;z-index:60;opacity:0;transition:.3s;pointer-events:none;font-size:.9rem;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -234,14 +241,20 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (prefers-reduced-motion:reduce){.oath .l{opacity:1!important;clip-path:none!important;filter:none!important}}.card:not(.open) .coverart {display:none;}
 .card:not(.open) .tip {display:none;}
-/* Arthur Morgan cameo: rides in from the right, fires at the viewer, then speaks */
-#arthur{position:fixed;right:max(2vw,8px);bottom:4vh;width:clamp(170px,24vw,340px);z-index:55;pointer-events:none;opacity:0;transform:translateX(115%) translateY(2%);transition:transform .5s cubic-bezier(.2,.9,.2,1),opacity .25s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+/* Arthur Morgan cameo: randomly rides in from an edge, says his piece, then fires at the viewer */
+#arthur{position:fixed;right:max(2vw,8px);bottom:4vh;width:clamp(170px,24vw,340px);z-index:70;pointer-events:none;opacity:0;transform:translateX(115%) translateY(2%);transition:transform .55s cubic-bezier(.2,.9,.2,1),opacity .25s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+#arthur.from-left{left:max(2vw,8px);right:auto;transform:translateX(-115%) translateY(2%)}
+#arthur.from-top{top:calc(env(safe-area-inset-top,0px) + 70px);bottom:auto;transform:translateY(-115%) translateX(2%)}
+#arthur.from-bottom{transform:translateY(115%) translateX(2%)}
+#arthur.from-right{transform:translateX(115%) translateY(2%)}
 #arthur.in{opacity:1;transform:none}
-#arthur.leave{opacity:0;transform:translateX(115%) translateY(-6%);transition:transform .55s cubic-bezier(.6,0,.8,.4),opacity .4s .05s}
+#arthur.leave{opacity:0;transition:transform .55s cubic-bezier(.6,0,.8,.4),opacity .4s .05s}
 #arthur svg{display:block;width:100%;height:auto;transform:scaleX(-1)}
+#arthur.from-left svg{transform:scaleX(1)}
 #arthur-zoom{transform-origin:32% 52%;transition:transform .6s cubic-bezier(.3,0,.2,1);will-change:transform}
+#arthur.from-left #arthur-zoom{transform-origin:68% 52%}
 #arthur.firing #arthur-zoom{transform:scale(2.35);transition:transform .14s cubic-bezier(.2,.9,.2,1.15)}
-#shot-flash{position:fixed;inset:0;z-index:54;pointer-events:none;opacity:0;background:radial-gradient(circle at 74% 58%,#fff 0%,#ffe9a8 12%,rgba(255,160,60,.55) 30%,rgba(255,120,40,0) 62%)}
+#shot-flash{position:fixed;inset:0;z-index:54;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--fx,74%) var(--fy,58%),#fff 0%,#ffe9a8 12%,rgba(255,160,60,.55) 30%,rgba(255,120,40,0) 62%)}
 #shot-flash.on{animation:shotflash .34s ease-out}
 @keyframes shotflash{0%{opacity:0}12%{opacity:.95}100%{opacity:0}}
 </style>
@@ -487,7 +500,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
     <svg class="heart" viewBox="-6 -6 112 108" role="img" aria-label="Our photo in a heart frame">
      <defs><path id="hp" d="M50 92C10 62 0 44 0 28C0 11 12 0 27 0C38 0 46 6 50 15C54 6 62 0 73 0C88 0 100 11 100 28C100 44 90 62 50 92Z"/><clipPath id="hc"><use href="#hp"/></clipPath></defs>
      <use href="#hp" fill="#ead7ae"/>
-     <image id="photo" x="0" y="0" width="100" height="95" preserveAspectRatio="xMidYMid slice" clip-path="url(#hc)"/>
+     <image id="photo" x="0" y="-5" width="100" height="99" preserveAspectRatio="xMidYMid slice" clip-path="url(#hc)"/>
      <g><use href="#hp" fill="none" stroke="#2b150b" stroke-width="10" stroke-linejoin="round"/><use href="#hp" fill="none" stroke="#7b1c2c" stroke-width="7.2" stroke-linejoin="round" opacity=".92"/><use href="#hp" fill="none" stroke="#e9d3a4" stroke-width=".7" stroke-dasharray="1.2 1.8" opacity=".8"/></g>
     </svg>
    </div>
@@ -735,11 +748,8 @@ const ANNOUNCEMENTS = [
 // Gifts, keyed by the December day they hide behind (1–24). To move a gift to
 // another day, change its number here; the day it leaves keeps its poem.
 const GIFTS = {
- 4:  {label:"Coffee & Treats", amount:30},
- 9:  {label:"Nail Salon", amount:50},
- 14: {label:"Spa / Salon Treatment", amount:40},
- 19: {label:"Hair & Blowout", amount:80},
- 24: {label:"Clothes & Shopping Spree", amount:100}
+ 20: {label:"Camera", amount:90},
+ 24: {label:"Coat, Zara Outfit, Dress, Dfyne", amount:130}
 };
 const GOAL = Object.values(GIFTS).reduce((s,g)=>s+g.amount,0); // kept hidden until the globe fills
 const ADVENT_DAYS = [
@@ -1116,9 +1126,9 @@ ADVENT_DAYS.forEach((d,i)=>{const n=i+1,b=document.createElement("button");b.cla
    :"");
  b.innerHTML='<div class="inner"><div class="face front p'+(i%4)+'" style="--c:'+pal[(i*3)%pal.length]+'"><b>'+n+'</b></div><div class="face back'+(gift?" gift":(poemLink?" has-link":""))+'">'+backContent+'</div></div>';
  b.addEventListener("click",e=>{if(e.target.closest('.poem-link'))return;openDoor(n,b)});grid.appendChild(b)});
-const doors=[...grid.children],isOpen=n=>preview||opened.includes(n);
+const doors=[...grid.children],isOpen=n=>preview||opened.includes(n),lockedTaps={};
 function paint(){const t=today();doors.forEach(b=>{const n=+b.dataset.n;b.classList.toggle("open",isOpen(n));b.classList.toggle("lock",!preview&&n>t&&!isOpen(n));b.classList.toggle("today",n===t)});
- $("calSub").textContent=preview?"Preview mode: every door is open to peek at.":(t>=1&&t<=24?"Today is door "+t+". Every door up to today is waiting for you.":"Each door opens on its date in December.");
+ $("calSub").innerHTML=preview?'Preview mode: every door is open, including <button type="button" class="secret" aria-label="Turn off preview mode">today</button>.':(t>=1&&t<=24?'Today is door '+t+'. Every door up to <button type="button" class="secret" aria-label="Toggle preview mode">today</button> is waiting for you.':"Each door opens on its date in December.");
  const f=Object.keys(GIFTS).filter(n=>isOpen(+n)).length;$("found").textContent=f?"Gifts found: "+f:"No gifts found yet"}
 const budget=()=>Object.entries(GIFTS).reduce((s,[n,g])=>s+(isOpen(+n)?g.amount:0),0);
 function setLevel(v){$("liq").setAttribute("y",184-168*Math.min(1,v/GOAL));$("money").textContent="€"+Math.round(v)}
@@ -1127,13 +1137,21 @@ function animMoney(){const to=budget(),from=shown,t0=performance.now();
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2400)}
 function openDoor(n,b){
  if(b.classList.contains("open")){b.classList.remove("open");if(isOpen(n))setTimeout(()=>b.classList.add("open"),1200);return}
- if(!preview&&n>today()){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");toast("Patience, my love. Door "+n+" opens on December "+n+".");return}
+ if(!preview&&n>today()){
+  b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+  toast("Patience, my love. Door "+n+" opens on December "+n+".");
+  const taps=(lockedTaps[n]=(lockedTaps[n]||0)+1);
+  if(taps>10){lockedTaps[n]=0;if(!arthur.classList.contains("in"))arthurVisit()}
+  return
+ }
  const r=b.getBoundingClientRect(),g=GIFTS[n];
  if(preview){b.classList.add("open");paint();if(g)animMoney()}else{opened.push(n);save();paint();if(g)animMoney()}
  playJingle();
  const bx=r.left+r.width/2,by=r.top+r.height/2,m=g?200:145;
  if(flakeReady)snowBurst(bx,by,m);else flakeReadyP.then(()=>snowBurst(bx,by,m))}
-$("prev").onclick=e=>{preview=!preview;e.currentTarget.setAttribute("aria-pressed",preview);paint();animMoney();toast(preview?"Preview on: opens aren’t saved":"Preview off")};
+function togglePreview(){preview=!preview;$("prev").setAttribute("aria-pressed",preview);paint();animMoney();toast(preview?"Preview on: opens aren’t saved":"Preview off")}
+$("prev").onclick=togglePreview;
+$("calSub").addEventListener("click",e=>{if(e.target.closest(".secret"))togglePreview()});
 $("reset").onclick=()=>{opened=[];save();shown=0;setLevel(0);$("win").classList.remove("on");$("msg").textContent="Some doors hide a gift. Keep opening to fill the globe.";paint();toast("Calendar reset")};
  $("todayBtn").onclick=()=>{const t=today();if(t<1){toast("The first door opens on December 1.");$("calendar").scrollIntoView();return}
   // land exactly where the Calendar menu link lands, then open the door
@@ -1298,37 +1316,44 @@ function closeCard(){
 const toggle=()=>card.classList.contains("open")?closeCard():openCard();card.addEventListener("click",toggle);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
 $("shut").onclick=closeCard;
 
-// Arthur Morgan cameo: every five minutes he rides in, fires at the viewer, then says his piece.
+// Arthur Morgan cameo: spam a locked door and he says his piece, rides in, then fires at the viewer.
 const arthur=$("arthur"),shotFlash=$("shot-flash"),arthurSvg=arthur.querySelector("svg");
 const shotSfx=new Audio("assets/sounds/shooting.mp3"),arthurSfx=new Audio("assets/sounds/arthur-morgan.mp3");
 shotSfx.preload=arthurSfx.preload="auto";
-let arthurTimers=[];
-const arthurLater=(ms,fn)=>arthurTimers.push(setTimeout(fn,ms));
+let arthurTimers=[],arthurGen=0;
+const arthurLater=(g,ms,fn)=>arthurTimers.push(setTimeout(()=>{if(g===arthurGen)fn()},ms));
 function arthurPlay(a){try{a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+const ARTHUR_SIDES=["top","bottom","left","right"];
+const ARTHUR_FLASH={top:["74%","28%"],bottom:["74%","72%"],left:["26%","58%"],right:["74%","58%"]};
 function arthurVisit(){
- if(document.hidden)return;
+ const g=++arthurGen;
  arthurTimers.forEach(clearTimeout);arthurTimers=[];
  shotSfx.pause();arthurSfx.pause();shotSfx.currentTime=0;arthurSfx.currentTime=0;
- arthur.classList.remove("in","firing","leave");
- try{arthurSvg.pauseAnimations();arthurSvg.setCurrentTime(0);arthurSvg.unpauseAnimations()}catch(e){}
- void arthur.offsetWidth;
- arthur.classList.add("in");
- arthurLater(800,()=>{
-  try{arthurSvg.setCurrentTime(0)}catch(e){}
-  arthur.classList.add("firing");
-  shotFlash.classList.remove("on");void shotFlash.offsetWidth;shotFlash.classList.add("on");
-  arthurPlay(shotSfx);
-  arthurLater(2000,()=>{ // play only the first two seconds of the shot
-   try{shotSfx.pause();shotSfx.currentTime=0}catch(e){}
-   arthurPlay(arthurSfx);
+ arthur.classList.remove("in","firing","leave","from-top","from-bottom","from-left","from-right");
+ const side=ARTHUR_SIDES[Math.floor(Math.random()*ARTHUR_SIDES.length)];
+ arthur.classList.add("from-"+side);
+ const at=ARTHUR_FLASH[side];shotFlash.style.setProperty("--fx",at[0]);shotFlash.style.setProperty("--fy",at[1]);
+ try{arthurSvg.pauseAnimations();arthurSvg.setCurrentTime(0)}catch(e){}
+ arthurPlay(arthurSfx);
+ arthurLater(g,2600,()=>{ // let his line land before he rides in
+  try{arthurSvg.setCurrentTime(0);arthurSvg.unpauseAnimations()}catch(e){}
+  void arthur.offsetWidth;
+  arthur.classList.add("in");
+  arthurLater(g,800,()=>{
+   try{arthurSvg.setCurrentTime(0)}catch(e){}
+   arthur.classList.add("firing");
+   shotFlash.classList.remove("on");void shotFlash.offsetWidth;shotFlash.classList.add("on");
+   arthurPlay(shotSfx);
+   arthurLater(g,2000,()=>{ // play only the first two seconds of the shot
+    try{shotSfx.pause();shotSfx.currentTime=0}catch(e){}
+   });
+   arthurLater(g,650,()=>arthur.classList.remove("firing"));
   });
-  arthurLater(650,()=>arthur.classList.remove("firing"));
  });
- arthurLater(5800,()=>{arthur.classList.remove("in");arthur.classList.add("leave")});
- arthurLater(6400,()=>{arthur.classList.remove("leave");try{arthurSvg.pauseAnimations()}catch(e){}});
+ arthurLater(g,7600,()=>{arthur.classList.remove("in");arthur.classList.add("leave")});
+ arthurLater(g,8200,()=>{arthur.classList.remove("leave");try{arthurSvg.pauseAnimations()}catch(e){}});
 }
-setInterval(arthurVisit,5*60*1000);
-// Unlock both clips on the first interaction so the timed cameo can play them.
+// Unlock both clips on the first interaction so the cameo can play them.
 let arthurPrimed=false;
 function primeArthurs(){
  if(arthurPrimed)return;arthurPrimed=true;
