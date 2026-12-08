@@ -208,10 +208,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .flap{animation:flap .45s ease-in-out infinite alternate}@keyframes flap{to{transform:scaleY(.3)}}
 .hop{animation:hop .9s ease-out infinite alternate}@keyframes hop{to{transform:translateY(-9px)}}
 @media (max-width:640px){#sleigh{width:290px}}
-.letter{background:repeating-linear-gradient(transparent 0 33px,rgba(90,110,170,.16) 33px 34px) 0 19px,url("assets/img/letter.png") center/100% 100% no-repeat,#e7d3ad;color:#111;border-left:0;border-radius:4px;padding:30px 28px 56px;position:relative;box-shadow:0 14px 30px rgba(0,0,0,.35),0 0 0 1px rgba(150,120,70,.25)}
-.dragon-wrap{position:absolute;top:-84px;right:-24px;width:200px;pointer-events:none;z-index:10;image-rendering:pixelated;filter:drop-shadow(0 3px 8px rgba(43,58,119,.55))}
+.letter{background:url("assets/img/letter.png") center/100% 100% no-repeat;color:#111;border-left:0;border-radius:0;box-shadow:none;padding:30px 28px 56px;position:relative}
+.letter::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 33px,rgba(90,110,170,.16) 33px 34px) 0 19px;-webkit-mask:url("assets/img/letter.png") center/100% 100% no-repeat;mask:url("assets/img/letter.png") center/100% 100% no-repeat}
+.dragon-wrap{position:absolute;top:-58px;right:-24px;width:200px;pointer-events:none;z-index:10;image-rendering:pixelated;filter:drop-shadow(0 3px 8px rgba(43,58,119,.55))}
 .dragon-wrap svg{display:block;width:100%;height:auto;overflow:visible}
-@media (max-width:900px){.dragon-wrap{top:-72px;right:0;width:170px}}
+@media (max-width:900px){.dragon-wrap{top:-48px;right:0;width:170px}}
 /* pixel owl blink */
 .dragon-body{animation:drgn-breathe 4s ease-in-out infinite alternate}
 @keyframes drgn-breathe{from{transform:translateY(0)}to{transform:translateY(-2px)}}
@@ -221,7 +222,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .letter p+p{margin-top:34px}
 .letter,.letter h2,.letter p,#ltext,#ltitle{font-family:"Dancing Script",cursive;font-style:normal;font-weight:500}
 .letter i{font-style:normal;visibility:hidden}.letter i.on{visibility:visible}
-.inkjar{position:absolute;right:18px;bottom:-4px;width:78px;height:78px;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));transform-origin:50% 62%}
+.inkjar{position:absolute;right:32px;bottom:8px;width:78px;height:78px;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));transform-origin:50% 62%}
 .inkjar.dip{animation:jardip .8s ease-out}
 @keyframes jardip{0%{transform:none}28%{transform:scale(1.07,.93) translateY(2px)}58%{transform:scale(.97,1.03) translateY(-1px)}100%{transform:none}}
 .quill{position:absolute;left:0;top:0;width:84px;height:75px;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3));transform-origin:21.7px 49.4px;transition:transform .18s cubic-bezier(.4,.05,.45,1);will-change:transform}
