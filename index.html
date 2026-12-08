@@ -1320,12 +1320,14 @@ $("shut").onclick=closeCard;
 const arthur=$("arthur"),shotFlash=$("shot-flash"),arthurSvg=arthur.querySelector("svg");
 const shotSfx=new Audio("assets/sounds/shooting.mp3"),arthurSfx=new Audio("assets/sounds/arthur-morgan.mp3");
 shotSfx.preload=arthurSfx.preload="auto";
-let arthurTimers=[],arthurGen=0;
+let arthurTimers=[],arthurGen=0,arthurBusy=false;
 const arthurLater=(g,ms,fn)=>arthurTimers.push(setTimeout(()=>{if(g===arthurGen)fn()},ms));
 function arthurPlay(a){try{a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 const ARTHUR_SIDES=["top","bottom","left","right"];
 const ARTHUR_FLASH={top:["74%","28%"],bottom:["74%","72%"],left:["26%","58%"],right:["74%","58%"]};
 function arthurVisit(){
+ if(arthurBusy)return;
+ arthurBusy=true;
  const g=++arthurGen;
  arthurTimers.forEach(clearTimeout);arthurTimers=[];
  shotSfx.pause();arthurSfx.pause();shotSfx.currentTime=0;arthurSfx.currentTime=0;
@@ -1351,7 +1353,7 @@ function arthurVisit(){
   });
  });
  arthurLater(g,6600,()=>{arthur.classList.remove("in");arthur.classList.add("leave")});
- arthurLater(g,8200,()=>{arthur.classList.remove("leave");try{arthurSvg.pauseAnimations()}catch(e){}});
+ arthurLater(g,8200,()=>{arthur.classList.remove("leave");try{arthurSvg.pauseAnimations()}catch(e){};arthurBusy=false});
 }
 // Unlock both clips on the first interaction so the cameo can play them.
 let arthurPrimed=false;
