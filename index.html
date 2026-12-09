@@ -217,7 +217,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .flap{animation:flap .45s ease-in-out infinite alternate}@keyframes flap{to{transform:scaleY(.3)}}
 .hop{pointer-events:all;cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2024%2024'%3E%3Crect%20x='11'%20y='2'%20width='5'%20height='2'%20fill='%233a3f4d'/%3E%3Crect%20x='12'%20y='2'%20width='3'%20height='1'%20fill='%236b7287'/%3E%3Crect%20x='11'%20y='4'%20width='5'%20height='1'%20fill='%232b2f3b'/%3E%3Crect%20x='11'%20y='5'%20width='5'%20height='7'%20fill='%234e5569'/%3E%3Crect%20x='12'%20y='5'%20width='1'%20height='7'%20fill='%23636b82'/%3E%3Crect%20x='14'%20y='5'%20width='1'%20height='7'%20fill='%23636b82'/%3E%3Crect%20x='13'%20y='5'%20width='1'%20height='7'%20fill='%233d4252'/%3E%3Crect%20x='10'%20y='11'%20width='4'%20height='3'%20fill='%233a3f4d'/%3E%3Crect%20x='11'%20y='11'%20width='2'%20height='2'%20fill='%23555c73'/%3E%3Crect%20x='10'%20y='13'%20width='2'%20height='1'%20fill='%232b2f3b'/%3E%3Crect%20x='6'%20y='14'%20width='8'%20height='4'%20fill='%234e5569'/%3E%3Crect%20x='7'%20y='14'%20width='6'%20height='2'%20fill='%23636b82'/%3E%3Crect%20x='7'%20y='16'%20width='2'%20height='2'%20fill='%237c85a1'/%3E%3Crect%20x='6'%20y='18'%20width='8'%20height='1'%20fill='%23323745'/%3E%3Crect%20x='5'%20y='15'%20width='2'%20height='3'%20fill='%233a3f4d'/%3E%3Crect%20x='5'%20y='16'%20width='1'%20height='1'%20fill='%23555c73'/%3E%3Crect%20x='5'%20y='18'%20width='2'%20height='1'%20fill='%23252730'/%3E%3Crect%20x='6'%20y='21'%20width='12'%20height='1'%20fill='%23252730'%20opacity='.24'/%3E%3C/svg%3E") 7 21,pointer;transform-box:fill-box;transform-origin:50% 100%;transition:transform .22s cubic-bezier(.3,.05,.2,1.4)}
 .hop:hover{transform:scale(1.25) rotate(-6deg)}
-.hop-in{animation:hop .9s ease-out infinite alternate}@keyframes hop{to{transform:translateY(-9px)}}
+.hop-in{transform-box:fill-box;transform-origin:50% 100%;animation:wiggle 2.6s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+.hop:hover .hop-in{animation:none;transform:none}
 @media (max-width:640px){#sleigh{width:290px}}
 .letter{background:url("assets/img/letter.png") center/100% 100% no-repeat;color:#111;border-left:0;border-radius:0;box-shadow:none;padding:30px 30px 56px 46px;position:relative;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
 .letter::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 33px,rgba(90,110,170,.16) 33px 34px) 0 19px;-webkit-mask:url("assets/img/letter.png") center/100% 100% no-repeat;mask:url("assets/img/letter.png") center/100% 100% no-repeat}
@@ -742,9 +744,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 </div>
 <div id="dobby" aria-hidden="true">
  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="22" y="59" width="22" height="2" fill="#383028" opacity="0.25" />
-  <rect x="25" y="60" width="16" height="1" fill="#383028" opacity="0.15" />
-
+  <g transform="translate(32, 32) scale(1.14) translate(-32, -32)">
   <rect x="24" y="47" width="3" height="11" fill="#c49a78" />
   <rect x="25" y="48" width="1" height="9" fill="#d9b28f" />
   <rect x="22" y="56" width="5" height="3" fill="#b38764" />
@@ -880,6 +880,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
     <rect x="56" y="15" width="1" height="1" fill="#ffd966" />
     <rect x="48" y="25" width="1" height="1" fill="#fff2cc" />
    </g>
+  </g>
   </g>
  </svg>
 </div>
@@ -1201,7 +1202,7 @@ function castle(ox,oy){let g=`<path d='M${ox-40} ${oy+90}L${ox-6} ${oy+4}H${ox+3
  +`<path d='${lane}' stroke='#e1e6f4' stroke-width='34' fill='none' stroke-linecap='round'/>`+items.map(i=>i[1]).join('');
  [['#c0334d',44,0],['#ffd98a',52,-14],['#6d8fe8',60,-30],['#5fb59f',48,-22]].forEach(w=>h+=`<g>${person(w[0])}<animateMotion dur='${w[1]}s' begin='${w[2]}s' repeatCount='indefinite' path='${lane}'/></g>`);
  h+=`<ellipse cx='955' cy='492' rx='32' ry='6' fill='rgba(43,58,119,.18)'/>${px(HAGRID,3.4,HGP,930,490-17*3.4)}<g transform='translate(930 ${490-17*3.4})'><path d='M41 36V-4' stroke='#6b4428' stroke-width='2'/><path d='M19 -2Q41 -30 63 -2Q52 -8 41 -2Q30 -8 19 -2Z' fill='#f4a7b9'/><path d='M28 -10Q41 -25 54 -10Q41 -16 28 -10Z' fill='#fff'/></g>`;
- h+=`<ellipse cx='640' cy='501' rx='14' ry='4' fill='rgba(43,58,119,.18)'/><g transform='translate(625 469)'><g class='hop' id='dobbyHop'><g class='hop-in'>${DOBBY_SVG}</g></g></g>`;
+ h+=`<ellipse cx='640' cy='451' rx='14' ry='4' fill='rgba(43,58,119,.18)'/><g transform='translate(625 420)'><g class='hop' id='dobbyHop'><g class='hop-in'>${DOBBY_SVG}</g></g></g>`;
  h+=`<path d='M0 560V505Q300 470 620 510T1200 495V560Z' fill='#fff'/>`;
 
  // ── pixel-art owl on rooftop ──
