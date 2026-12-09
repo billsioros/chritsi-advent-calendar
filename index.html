@@ -215,7 +215,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .zig{animation:zig .9s ease-in-out infinite}@keyframes zig{0%,100%{transform:translateY(-8px)}50%{transform:translateY(8px)}}
 .wf{animation:wf .12s linear infinite alternate}@keyframes wf{to{transform:scaleY(.35)}}
 .flap{animation:flap .45s ease-in-out infinite alternate}@keyframes flap{to{transform:scaleY(.3)}}
-.hop{pointer-events:all;cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Cpath%20d='M9%202h8v5H9z'%20fill='%23cdd3e0'%20stroke='%2316181f'%20stroke-width='1.4'/%3E%3Cpath%20d='M9%207h8v11c0%203%201%204%204%205l3%201c4%201%206%203%206%206%200%203-2%204-5%204H9c-2%200-2-1-2-2V9c0-1%201-2%202-2z'%20fill='%234d5366'%20stroke='%2316181f'%20stroke-width='1.4'/%3E%3Cpath%20d='M9%2015h8M9%2021h8'%20stroke='%23e6e9f2'%20stroke-width='2'/%3E%3C/svg%3E") 10 3,pointer;transform-box:fill-box;transform-origin:50% 100%;transition:transform .22s cubic-bezier(.3,.05,.2,1.4)}
+.hop{pointer-events:all;cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2024%2024'%3E%3Crect%20x='11'%20y='2'%20width='5'%20height='2'%20fill='%233a3f4d'/%3E%3Crect%20x='12'%20y='2'%20width='3'%20height='1'%20fill='%236b7287'/%3E%3Crect%20x='11'%20y='4'%20width='5'%20height='1'%20fill='%232b2f3b'/%3E%3Crect%20x='11'%20y='5'%20width='5'%20height='7'%20fill='%234e5569'/%3E%3Crect%20x='12'%20y='5'%20width='1'%20height='7'%20fill='%23636b82'/%3E%3Crect%20x='14'%20y='5'%20width='1'%20height='7'%20fill='%23636b82'/%3E%3Crect%20x='13'%20y='5'%20width='1'%20height='7'%20fill='%233d4252'/%3E%3Crect%20x='10'%20y='11'%20width='4'%20height='3'%20fill='%233a3f4d'/%3E%3Crect%20x='11'%20y='11'%20width='2'%20height='2'%20fill='%23555c73'/%3E%3Crect%20x='10'%20y='13'%20width='2'%20height='1'%20fill='%232b2f3b'/%3E%3Crect%20x='6'%20y='14'%20width='8'%20height='4'%20fill='%234e5569'/%3E%3Crect%20x='7'%20y='14'%20width='6'%20height='2'%20fill='%23636b82'/%3E%3Crect%20x='7'%20y='16'%20width='2'%20height='2'%20fill='%237c85a1'/%3E%3Crect%20x='6'%20y='18'%20width='8'%20height='1'%20fill='%23323745'/%3E%3Crect%20x='5'%20y='15'%20width='2'%20height='3'%20fill='%233a3f4d'/%3E%3Crect%20x='5'%20y='16'%20width='1'%20height='1'%20fill='%23555c73'/%3E%3Crect%20x='5'%20y='18'%20width='2'%20height='1'%20fill='%23252730'/%3E%3Crect%20x='6'%20y='21'%20width='12'%20height='1'%20fill='%23252730'%20opacity='.24'/%3E%3C/svg%3E") 7 21,pointer;transform-box:fill-box;transform-origin:50% 100%;transition:transform .22s cubic-bezier(.3,.05,.2,1.4)}
 .hop:hover{transform:scale(1.25) rotate(-6deg)}
 .hop-in{animation:hop .9s ease-out infinite alternate}@keyframes hop{to{transform:translateY(-9px)}}
 @media (max-width:640px){#sleigh{width:290px}}
@@ -262,7 +262,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 #arthur.firing #arthur-zoom{transform:scale(2.35);transition:transform .14s cubic-bezier(.2,.9,.2,1.15)}
 #shot-flash{position:fixed;inset:0;z-index:54;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--fx,74%) var(--fy,58%),#fff 0%,#ffe9a8 12%,rgba(255,160,60,.55) 30%,rgba(255,120,40,0) 62%)}
 /* Dobby cameo: tap the freed elf on the snow mound and he is free again (with the sock). */
-#dobby{position:fixed;left:50%;top:50%;width:clamp(190px,32vw,320px);z-index:76;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.55);transition:opacity .28s,transform .5s cubic-bezier(.2,1.35,.4,1);filter:drop-shadow(0 16px 28px rgba(0,0,0,.45))}
+#dobby{position:fixed;left:50%;top:50%;width:clamp(210px,35vw,350px);z-index:76;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.55);transition:opacity .28s,transform .5s cubic-bezier(.2,1.35,.4,1);filter:drop-shadow(0 16px 28px rgba(0,0,0,.45))}
 #dobby.in{opacity:1;transform:translate(-50%,-50%) scale(1)}
 #dobby svg{display:block;width:100%;height:auto}
 #shot-flash.on{animation:shotflash .34s ease-out}
@@ -832,26 +832,25 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
    <rect x="47" y="15" width="2" height="2" fill="#c49a78" />
    <g id="dobby-sock">
     <animateTransform attributeName="transform" type="rotate" values="0 48 16; 11 48 16; -9 48 16; 7 48 16; 0 48 16" keyTimes="0; 0.22; 0.48; 0.75; 1" dur="1.8s" repeatCount="indefinite" />
-    <rect x="46" y="16" width="5" height="2" fill="#424654" />
-    <rect x="47" y="16" width="3" height="1" fill="#676c7d" />
-    <rect x="46" y="17" width="5" height="1" fill="#30333d" />
-    <rect x="46" y="18" width="5" height="8" fill="#4d5366" />
-    <rect x="47" y="18" width="1" height="8" fill="#5f667d" />
-    <rect x="49" y="18" width="1" height="8" fill="#5f667d" />
-    <rect x="48" y="18" width="1" height="8" fill="#3d4252" />
-    <rect x="50" y="18" width="1" height="8" fill="#3d4252" />
-    <rect x="44" y="25" width="4" height="3" fill="#424654" />
-    <rect x="45" y="25" width="2" height="2" fill="#53596b" />
-    <rect x="43" y="26" width="2" height="1" fill="#30333d" />
-    <rect x="44" y="27" width="6" height="5" fill="#4d5366" />
-    <rect x="45" y="27" width="4" height="4" fill="#5f667d" />
-    <rect x="44" y="31" width="5" height="1" fill="#353945" />
-    <rect x="44" y="32" width="4" height="2" fill="#383d4a" />
-    <rect x="45" y="32" width="2" height="1" fill="#4d5366" />
-    <rect x="44" y="33" width="3" height="1" fill="#252730" />
-    <rect x="46" y="21" width="3" height="1" fill="#383d4a" />
-    <rect x="47" y="24" width="2" height="1" fill="#383d4a" />
-    <rect x="45" y="28" width="3" height="1" fill="#383d4a" />
+    <g transform="translate(37, 14)">
+     <rect x="11" y="2" width="5" height="2" fill="#3a3f4d" />
+     <rect x="12" y="2" width="3" height="1" fill="#6b7287" />
+     <rect x="11" y="4" width="5" height="1" fill="#2b2f3b" />
+     <rect x="11" y="5" width="5" height="7" fill="#4e5569" />
+     <rect x="12" y="5" width="1" height="7" fill="#636b82" />
+     <rect x="14" y="5" width="1" height="7" fill="#636b82" />
+     <rect x="13" y="5" width="1" height="7" fill="#3d4252" />
+     <rect x="10" y="11" width="4" height="3" fill="#3a3f4d" />
+     <rect x="11" y="11" width="2" height="2" fill="#555c73" />
+     <rect x="10" y="13" width="2" height="1" fill="#2b2f3b" />
+     <rect x="6" y="14" width="8" height="4" fill="#4e5569" />
+     <rect x="7" y="14" width="6" height="2" fill="#636b82" />
+     <rect x="7" y="16" width="2" height="2" fill="#7c85a1" />
+     <rect x="6" y="18" width="8" height="1" fill="#323745" />
+     <rect x="5" y="15" width="2" height="3" fill="#3a3f4d" />
+     <rect x="5" y="16" width="1" height="1" fill="#555c73" />
+     <rect x="5" y="18" width="2" height="1" fill="#252730" />
+    </g>
    </g>
   </g>
 
@@ -1202,7 +1201,7 @@ function castle(ox,oy){let g=`<path d='M${ox-40} ${oy+90}L${ox-6} ${oy+4}H${ox+3
  +`<path d='${lane}' stroke='#e1e6f4' stroke-width='34' fill='none' stroke-linecap='round'/>`+items.map(i=>i[1]).join('');
  [['#c0334d',44,0],['#ffd98a',52,-14],['#6d8fe8',60,-30],['#5fb59f',48,-22]].forEach(w=>h+=`<g>${person(w[0])}<animateMotion dur='${w[1]}s' begin='${w[2]}s' repeatCount='indefinite' path='${lane}'/></g>`);
  h+=`<ellipse cx='955' cy='492' rx='32' ry='6' fill='rgba(43,58,119,.18)'/>${px(HAGRID,3.4,HGP,930,490-17*3.4)}<g transform='translate(930 ${490-17*3.4})'><path d='M41 36V-4' stroke='#6b4428' stroke-width='2'/><path d='M19 -2Q41 -30 63 -2Q52 -8 41 -2Q30 -8 19 -2Z' fill='#f4a7b9'/><path d='M28 -10Q41 -25 54 -10Q41 -16 28 -10Z' fill='#fff'/></g>`;
- h+=`<ellipse cx='575' cy='501' rx='14' ry='4' fill='rgba(43,58,119,.18)'/><g transform='translate(560 469)'><g class='hop' id='dobbyHop'><g class='hop-in'>${DOBBY_SVG}</g></g></g>`;
+ h+=`<ellipse cx='640' cy='501' rx='14' ry='4' fill='rgba(43,58,119,.18)'/><g transform='translate(625 469)'><g class='hop' id='dobbyHop'><g class='hop-in'>${DOBBY_SVG}</g></g></g>`;
  h+=`<path d='M0 560V505Q300 470 620 510T1200 495V560Z' fill='#fff'/>`;
 
  // ── pixel-art owl on rooftop ──
@@ -1588,7 +1587,7 @@ function dobbyVisit(){
  try{const p=dobbySfx.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}
  dobby.classList.add("in");
  const secs=isFinite(dobbySfx.duration)&&dobbySfx.duration>1?dobbySfx.duration:4.5;
- dobbyLater(g,secs*1000+400,()=>{
+ dobbyLater(g,secs*1000+1400,()=>{ // hold him a beat longer than the clip
   dobby.classList.remove("in");
   dobbyLater(g,320,()=>{try{dobbySvg.pauseAnimations()}catch(e){};dobbyBusy=false});
  });
