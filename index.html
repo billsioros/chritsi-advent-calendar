@@ -244,6 +244,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (prefers-reduced-motion:reduce){.oath .l{opacity:1!important;clip-path:none!important;filter:none!important}}
 .card:not(.open) .tip {display:none;}
+.card:not(.open) .coverart {display:none;}
 /* Arthur Morgan cameo: randomly rides in from an edge, says his piece, then fires at the viewer */
 #arthur{position:fixed;right:max(2vw,8px);bottom:4vh;width:clamp(170px,24vw,340px);z-index:70;pointer-events:none;opacity:0;transform:translateX(115%) translateY(2%);transition:transform .55s cubic-bezier(.2,.9,.2,1),opacity .25s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
 #arthur.from-left{left:max(2vw,8px);right:auto;transform:translateX(-115%) translateY(2%)}
