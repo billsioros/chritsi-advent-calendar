@@ -224,9 +224,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .letter{background:url("assets/img/letter.png") center/100% 100% no-repeat;color:#111;border-left:0;border-radius:0;box-shadow:none;padding:30px 30px 56px 46px;position:relative;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
 .letter::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 33px,rgba(90,110,170,.16) 33px 34px) 0 19px;-webkit-mask:url("assets/img/letter.png") center/100% 100% no-repeat;mask:url("assets/img/letter.png") center/100% 100% no-repeat}
 .dragon-wrap{position:absolute;top:-71px;right:-30px;width:230px;pointer-events:none;z-index:10;filter:drop-shadow(0 10px 16px rgba(10,16,50,.45))}
-.dragon-wrap img{display:block;width:100%;height:auto;pointer-events:auto;cursor:url("assets/fire-cursor.png") 16 16,pointer;-webkit-user-drag:none;user-select:none}
-.dragon-wrap img:hover{filter:drop-shadow(0 0 8px rgba(255,168,52,.55)) drop-shadow(0 0 24px rgba(255,96,18,.3));animation:saphiraHint 2s ease-in-out infinite alternate}
-@keyframes saphiraHint{from{filter:drop-shadow(0 0 7px rgba(255,168,52,.45)) drop-shadow(0 0 18px rgba(255,96,18,.25))}to{filter:drop-shadow(0 0 15px rgba(255,184,62,.95)) drop-shadow(0 0 40px rgba(255,96,18,.6))}}
+.dragon-wrap img{display:block;width:100%;height:auto;pointer-events:auto;cursor:url("assets/fire-cursor.png") 24 24,pointer;-webkit-user-drag:none;user-select:none}
+.dragon-wrap img:hover,.dragon-wrap img:focus-visible{filter:drop-shadow(0 0 12px rgba(255,176,60,.85)) drop-shadow(0 0 34px rgba(255,96,18,.55)) drop-shadow(0 0 64px rgba(255,60,8,.3));animation:saphiraHint 4s ease-in-out infinite alternate}
+.dragon-wrap img:focus-visible{outline:2px solid #ffa832;outline-offset:3px}
+@keyframes saphiraHint{from{filter:drop-shadow(0 0 9px rgba(255,168,52,.55)) drop-shadow(0 0 24px rgba(255,96,18,.3)) drop-shadow(0 0 46px rgba(255,60,8,.12))}to{filter:drop-shadow(0 0 20px rgba(255,196,80,1)) drop-shadow(0 0 58px rgba(255,104,22,.75)) drop-shadow(0 0 96px rgba(255,60,8,.42))}}
 @media (max-width:900px){.dragon-wrap{top:-52px;right:-12px;width:180px}}
 @media (max-width:700px){.dragon-wrap{display:none}}
 .letter{position:relative}
@@ -565,7 +566,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
     </svg><i class="tip" id="tip"></i><small>Tap the wand</small>
    </div></div>
   <div id="player"><div class="prow"><a class="sb gd" id="spl" target="_blank" rel="noopener">🎵 Play this song on Spotify</a><button class="sb" id="shut">✕ Close card</button></div><small>A new random Christmas song is picked every time you open the card.</small></div></div>
-  <div class="letter rv"><div class="dragon-wrap"><img src="assets/img/saphira.png" alt="Saphira resting on the letter" width="620" height="349"></div>
+  <div class="letter rv"><div class="dragon-wrap"><img src="assets/img/saphira.png" alt="Saphira resting on the letter" width="620" height="349" tabindex="0" role="button"></div>
   <h2 id="ltitle"></h2><div id="ltext"></div>
   <svg class="inkjar" id="inkjar" viewBox="0 0 100 100" aria-hidden="true">
    <defs>
@@ -1700,7 +1701,7 @@ function frame(t){const dt=Math.min(.05,pt?(t-pt)/1000:1/60);pt=t;cx.clearRect(0
  cx.globalAlpha=1;requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 
-// Saphira: right-click the dragon on the letter and she rears up breathing fire; the blast swallows the click menu.
+// Saphira: click the dragon on the letter and she rears up breathing fire.
 const saphiraFire=$("saphira-fire"),saphiraDragon=document.querySelector(".dragon-wrap");
 const saphiraImg=saphiraFire&&saphiraFire.querySelector("img");
 const saphiraLoad=()=>{if(saphiraImg&&!saphiraImg.getAttribute("src"))saphiraImg.src=saphiraImg.getAttribute("data-src")};
@@ -1710,7 +1711,6 @@ const saphiraSfx=new Audio("assets/saphira.mp3");saphiraSfx.preload="auto";
 let saphiraTimers=[],saphiraGen=0,saphiraBusy=false;
 const saphiraLater=(g,ms,fn)=>saphiraTimers.push(setTimeout(()=>{if(g===saphiraGen)fn()},ms));
 function saphiraRoar(e){
- if(e)e.preventDefault(); // the browser menu never opens; the fire gets it instead
  if(saphiraBusy||!saphiraFire)return;
  saphiraBusy=true;
  const g=++saphiraGen;
@@ -1735,7 +1735,8 @@ function saphiraRoar(e){
  });
 }
 if(saphiraDragon){
- saphiraDragon.addEventListener("contextmenu",saphiraRoar);
+ saphiraDragon.addEventListener("click",saphiraRoar);
+ saphiraDragon.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();saphiraRoar()}});
  saphiraDragon.addEventListener("dragstart",e=>e.preventDefault());
 }
 </script>
