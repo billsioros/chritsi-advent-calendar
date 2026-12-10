@@ -1701,7 +1701,7 @@ function frame(t){const dt=Math.min(.05,pt?(t-pt)/1000:1/60);pt=t;cx.clearRect(0
  cx.globalAlpha=1;requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 
-// Saphira: click the dragon on the letter and she rears up breathing fire.
+// Saphira: hover the dragon until it burns white-hot and she rears up breathing fire (a click does it right away).
 const saphiraFire=$("saphira-fire"),saphiraDragon=document.querySelector(".dragon-wrap");
 const saphiraImg=saphiraFire&&saphiraFire.querySelector("img");
 const saphiraLoad=()=>{if(saphiraImg&&!saphiraImg.getAttribute("src"))saphiraImg.src=saphiraImg.getAttribute("data-src")};
@@ -1738,6 +1738,7 @@ if(saphiraDragon){
  saphiraDragon.addEventListener("click",saphiraRoar);
  saphiraDragon.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();saphiraRoar()}});
  saphiraDragon.addEventListener("dragstart",e=>e.preventDefault());
+ saphiraDragon.addEventListener("animationend",e=>{if(e.animationName!=="saphiraHint")return;const r=e.target.getBoundingClientRect();saphiraRoar({clientX:r.left+r.width/2,clientY:r.top+r.height/2})});
 }
 </script>
 </body>
