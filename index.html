@@ -224,7 +224,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .letter{background:url("assets/img/letter.png") center/100% 100% no-repeat;color:#111;border-left:0;border-radius:0;box-shadow:none;padding:30px 30px 56px 46px;position:relative;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
 .letter::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 33px,rgba(90,110,170,.16) 33px 34px) 0 19px;-webkit-mask:url("assets/img/letter.png") center/100% 100% no-repeat;mask:url("assets/img/letter.png") center/100% 100% no-repeat}
 .dragon-wrap{position:absolute;top:-71px;right:-30px;width:230px;pointer-events:none;z-index:10;filter:drop-shadow(0 10px 16px rgba(10,16,50,.45))}
-.dragon-wrap img{display:block;width:100%;height:auto}
+.dragon-wrap img{display:block;width:100%;height:auto;pointer-events:auto;cursor:context-menu;-webkit-user-drag:none;user-select:none}
 @media (max-width:900px){.dragon-wrap{top:-52px;right:-12px;width:180px}}
 @media (max-width:700px){.dragon-wrap{display:none}}
 .letter{position:relative}
@@ -269,6 +269,26 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 #dobby svg{display:block;width:100%;height:auto}
 #shot-flash.on{animation:shotflash .34s ease-out}
 @keyframes shotflash{0%{opacity:0}12%{opacity:.95}100%{opacity:0}}
+/* Saphira fire cameo: right-click the dragon and she rears up breathing fire; the blast swallows the click menu. */
+#saphira-fire{position:fixed;inset:0;z-index:78;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .22s}
+#saphira-fire.on{opacity:1;visibility:visible}
+#saphira-fire.out{opacity:0;transition:opacity .45s}
+#saphira-fire .sf-wash{position:absolute;inset:0;background:radial-gradient(circle at 50% 58%,rgba(255,146,42,.42),rgba(255,64,10,.16) 42%,transparent 70%);opacity:0}
+#saphira-fire.on .sf-wash{animation:sfWash .9s ease-out both}
+#saphira-fire .sf-glow{position:absolute;width:min(92vw,780px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,186,70,.6) 0%,rgba(255,110,30,.4) 32%,rgba(180,36,8,.16) 58%,transparent 72%);filter:blur(10px);opacity:.7}
+#saphira-fire.on .sf-glow{animation:sfHeat .42s ease-in-out infinite alternate}
+#saphira-fire .sf-stage{position:relative;display:flex;align-items:center;justify-content:center;will-change:transform}
+#saphira-fire.on .sf-stage{animation:sfEntry .5s cubic-bezier(.2,1.7,.35,1) both,sfRage .17s linear .5s infinite}
+#saphira-fire img{display:block;width:clamp(320px,66vw,760px);height:auto;transform-origin:50% 62%;filter:drop-shadow(0 0 18px rgba(255,168,52,.9)) drop-shadow(0 0 52px rgba(255,96,18,.62)) drop-shadow(0 20px 34px rgba(20,0,0,.55));-webkit-user-drag:none;user-select:none}
+#saphira-fire.on img{animation:sfFlare .5s ease-in-out infinite alternate}
+#saphira-fire .sf-burn{position:absolute;left:var(--mx,50%);top:var(--my,50%);width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#ffe08a 16%,#ff9a2e 42%,rgba(255,64,10,.55) 60%,transparent 72%);opacity:0;transform:translate(-50%,-50%) scale(.2);filter:blur(1px)}
+#saphira-fire.on .sf-burn{animation:sfBurn .85s ease-out .06s both}
+@keyframes sfWash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+@keyframes sfHeat{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.1)}}
+@keyframes sfEntry{0%{opacity:0;scale:.34;rotate:-7deg}55%{opacity:1;scale:1.12;rotate:2.5deg}100%{opacity:1;scale:1;rotate:0deg}}
+@keyframes sfRage{0%,100%{translate:0 0}20%{translate:-5px 2px}40%{translate:4px -3px}60%{translate:-3px 3px}80%{translate:5px -2px}}
+@keyframes sfFlare{from{scale:1.01;rotate:-.7deg}to{scale:1.07;rotate:.7deg}}
+@keyframes sfBurn{0%{opacity:0;transform:translate(-50%,-50%) scale(.15)}15%{opacity:1}55%{opacity:.95;transform:translate(-50%,-50%) scale(5)}100%{opacity:0;transform:translate(-50%,-50%) scale(9)}}
 </style>
 </head>
 <body>
@@ -883,6 +903,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   </g>
   </g>
  </svg>
+</div>
+<div id="saphira-fire" aria-hidden="true">
+ <div class="sf-wash"></div>
+ <div class="sf-glow"></div>
+ <div class="sf-stage"><img data-src="assets/img/saphira (fire).png" alt="" decoding="async" width="1344" height="756"></div>
+ <div class="sf-burn"></div>
 </div>
 <div id="shot-flash" aria-hidden="true"></div>
 
@@ -1602,6 +1628,7 @@ size();addEventListener("resize",size);
 const flakes=Array.from({length:innerWidth<640?55:100},()=>({x:R()*2000,y:R()*1200,r:R()*2.4+.8,s:R()*.7+.3,p:R()*6}));
 let parts=[];
 function burst(x,y,n){const c=["#ffd98a","#f4a7b9","#8fd3c0","#fff","#ef6f7a","#6d8fe8"];for(let i=0;i<n;i++){const a=R()*6.28,v=R()*6+2;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,life:1,d:.014+R()*.01,c:c[i%c.length],r:R()*3+1.5,g:.18})}}
+function fireBurst(x,y,n){const c=["#fff3c4","#ffd27a","#ff9d3c","#ff6a1e","#ff3d0a"];for(let i=0;i<n;i++){const a=R()*6.28,v=R()*9+2;parts.push({x:x+(R()-.5)*38,y:y+(R()-.5)*38,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,life:1,d:.018+R()*.022,c:c[i%c.length],r:R()*3+1.6,g:-.12-R()*.1,star:R()>.78})}}
 const FLAKE_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><g id="a"><polygon points="98.2,100 98.2,18 100,8 101.8,18 101.8,100" fill="#82ccf2"/><polygon points="100,100 100,8 101.8,18 101.8,100" fill="#68b6e0"/><polygon points="100,8 106,18 100,28 94,18" fill="#82ccf2"/><polygon points="100,8 106,18 100,28" fill="#5da8d4"/><polygon points="100,32 86,20 84,22 98,35" fill="#82ccf2"/><polygon points="100,32 114,20 116,22 102,35" fill="#68b6e0"/><polygon points="100,44 80,27 78,29 98,47" fill="#82ccf2"/><polygon points="100,44 120,27 122,29 102,47" fill="#68b6e0"/><polygon points="100,56 76,36 74,38 98,59" fill="#82ccf2"/><polygon points="100,56 124,36 126,38 102,59" fill="#68b6e0"/><polyline points="82,66 100,51 118,66" fill="none" stroke="#74bfe8" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/></g><g id="b"><line x1="100" y1="68" x2="100" y2="34" stroke="#7bc5ed" stroke-width="3"/><polygon points="100,30 104.5,37 100,44 95.5,37" fill="#68b6e0"/><polyline points="90,50 100,42 110,50" fill="none" stroke="#82ccf2" stroke-width="2.5"/></g></defs><use href="#a"/><use href="#a" transform="rotate(60 100 100)"/><use href="#a" transform="rotate(120 100 100)"/><use href="#a" transform="rotate(180 100 100)"/><use href="#a" transform="rotate(240 100 100)"/><use href="#a" transform="rotate(300 100 100)"/><use href="#b" transform="rotate(30 100 100)"/><use href="#b" transform="rotate(90 100 100)"/><use href="#b" transform="rotate(150 100 100)"/><use href="#b" transform="rotate(210 100 100)"/><use href="#b" transform="rotate(270 100 100)"/><use href="#b" transform="rotate(330 100 100)"/><circle cx="100" cy="100" r="24" fill="none" stroke="#5da8d4" stroke-width="4"/><circle cx="100" cy="100" r="18" fill="none" stroke="#82ccf2" stroke-width="2.5"/><g stroke="#68b6e0" stroke-width="2.2"><line x1="100" y1="76" x2="100" y2="124"/><line x1="79.2" y1="88" x2="120.8" y2="112"/><line x1="79.2" y1="112" x2="120.8" y2="88"/></g><polygon points="100,93 106,96.5 106,103.5 100,107 94,103.5 94,96.5" fill="#3b5266"/></svg>';
 const flakeImg=new Image();let flakeReady=false,flakeSpr=null;
 // Rasterise the SVG once: drawing the SVG-backed image per particle is ~15x slower than a small bitmap.
@@ -1670,6 +1697,45 @@ function frame(t){const dt=Math.min(.05,pt?(t-pt)/1000:1/60);pt=t;cx.clearRect(0
   if(q.star){cx.fillRect(q.x-q.r,q.y-.5,q.r*2,1);cx.fillRect(q.x-.5,q.y-q.r,1,q.r*2)}else{cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.28);cx.fill()}});
  cx.globalAlpha=1;requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
+
+// Saphira: right-click the dragon on the letter and she rears up breathing fire; the blast swallows the click menu.
+const saphiraFire=$("saphira-fire"),saphiraDragon=document.querySelector(".dragon-wrap");
+const saphiraImg=saphiraFire&&saphiraFire.querySelector("img");
+const saphiraLoad=()=>{if(saphiraImg&&!saphiraImg.getAttribute("src"))saphiraImg.src=saphiraImg.getAttribute("data-src")};
+if(innerWidth>700)saphiraLoad(); // desktop-only cameo: don't fetch the 1.9 MB frame on phones
+addEventListener("resize",()=>{if(innerWidth>700)saphiraLoad()},{passive:true});
+const saphiraSfx=new Audio("assets/saphira.mp3");saphiraSfx.preload="auto";
+let saphiraTimers=[],saphiraGen=0,saphiraBusy=false;
+const saphiraLater=(g,ms,fn)=>saphiraTimers.push(setTimeout(()=>{if(g===saphiraGen)fn()},ms));
+function saphiraRoar(e){
+ if(e)e.preventDefault(); // the browser menu never opens; the fire gets it instead
+ if(saphiraBusy||!saphiraFire)return;
+ saphiraBusy=true;
+ const g=++saphiraGen;
+ saphiraTimers.forEach(clearTimeout);saphiraTimers=[];
+ const mx=e&&typeof e.clientX==="number"?e.clientX:innerWidth/2;
+ const my=e&&typeof e.clientY==="number"?e.clientY:innerHeight/2;
+ saphiraFire.style.setProperty("--mx",mx+"px");
+ saphiraFire.style.setProperty("--my",my+"px");
+ saphiraLoad();
+ try{saphiraSfx.pause();saphiraSfx.currentTime=0}catch(err){}
+ saphiraFire.classList.remove("on","out");
+ void saphiraFire.offsetWidth;
+ saphiraFire.classList.add("on");
+ fireBurst(mx,my,70);
+ saphiraLater(g,180,()=>fireBurst(innerWidth/2,innerHeight*.62,45));
+ try{const p=saphiraSfx.play();if(p&&p.catch)p.catch(()=>{})}catch(err){}
+ const secs=isFinite(saphiraSfx.duration)&&saphiraSfx.duration>1?saphiraSfx.duration:9;
+ saphiraLater(g,secs*1000+120,()=>{ // hold her on screen for the whole roar
+  try{saphiraSfx.pause()}catch(err){}
+  saphiraFire.classList.add("out");
+  saphiraLater(g,500,()=>{saphiraFire.classList.remove("on","out");saphiraBusy=false});
+ });
+}
+if(saphiraDragon){
+ saphiraDragon.addEventListener("contextmenu",saphiraRoar);
+ saphiraDragon.addEventListener("dragstart",e=>e.preventDefault());
+}
 </script>
 </body>
 </html>
